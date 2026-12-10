@@ -8,7 +8,7 @@ export const ahri: Champion = {
   couleur: "#d9508f",
   difficulte: 1,
   pitch:
-    "Ahri est mobile, sûre et utile dans toutes les parties. C'est un excellent choix pour apprendre le mid : son charme t'apprend à viser, et son ultime pardonne beaucoup d'erreurs.",
+    "Ahri est mobile et utile dans toutes les parties. C’est un excellent choix pour apprendre le mid : son charme t’entraîne à viser, et son ultime pardonne beaucoup d’erreurs.",
   forces: [
     "Très mobile grâce à son ultime en trois ruées.",
     "Son charme (E) lance les combats ou arrête un assassin.",
@@ -17,28 +17,28 @@ export const ahri: Champion = {
   ],
   faiblesses: [
     "Son charme est bloqué par les sbires.",
-    "Dégâts moins explosifs que les vrais assassins.",
+    "Dégâts moins explosifs que ceux des vrais assassins.",
     "Sans ultime, elle est vulnérable aux assassins.",
     "Elle doit toucher ses sorts pour être efficace.",
   ],
   sorts: [
     {
       touche: "P",
-      nom: "Vol d'essence",
+      nom: "Vol d’essence",
       resume: "Après avoir tué un certain nombre de sbires ou de monstres, Ahri récupère des PV. Les éliminations de champions la soignent aussi.",
-      conseil: "Ce soin t'aide à rester en voie : farme régulièrement plutôt que de rentrer à la base trop tôt.",
+      conseil: "Ce soin t’aide à rester en voie : farme régulièrement plutôt que de rentrer à la base trop tôt.",
     },
     {
       touche: "A",
       nom: "Orbe illusoire",
-      resume: "Ahri lance un orbe qui part en ligne droite puis revient vers elle. Il inflige des dégâts à l'aller et au retour.",
-      conseil: "Place-toi pour que l'orbe touche à l'aller et au retour. Le retour fait très mal.",
+      resume: "Ahri lance un orbe qui part en ligne droite puis revient vers elle. Il inflige des dégâts à l’aller et au retour.",
+      conseil: "Place-toi pour que l’orbe touche à l’aller et au retour. Le retour fait très mal.",
     },
     {
       touche: "Z",
       nom: "Feu de renard",
       resume: "Ahri invoque des flammes qui attaquent les ennemis proches et gagne un court bonus de vitesse.",
-      conseil: "Utilise-le quand tu es au contact d'un champion, ou pour fuir grâce au bonus de vitesse.",
+      conseil: "Utilise-le quand tu es au contact d’un champion, ou pour fuir grâce au bonus de vitesse.",
     },
     {
       touche: "E",
@@ -60,7 +60,7 @@ export const ahri: Champion = {
       nom: "Électrocution (agressive)",
       principale: "Domination",
       cle: "Électrocution",
-      lignes: ["Goût du sang", "Rune de vision au choix", "Chasseur ultime"],
+      lignes: ["Goût du sang", "Collection de globes oculaires", "Chasseur ultime"],
       secondaire: "Sorcellerie",
       lignesSecondaires: ["Bande de mana", "Transcendance"],
       fragments: ["Force adaptative", "Force adaptative", "PV croissants"],
@@ -76,7 +76,7 @@ export const ahri: Champion = {
       lignesSecondaires: ["Livraison de biscuits", "Perspicacité cosmique"],
       fragments: ["Force adaptative", "Force adaptative", "PV croissants"],
       pourquoi:
-        "Pour un matchup difficile où tu veux toucher l'adversaire de loin avec ton A sans prendre de risques.",
+        "Pour un matchup difficile où tu veux toucher l’adversaire de loin avec ton A sans prendre de risques.",
     },
   ],
   builds: [
@@ -90,7 +90,7 @@ export const ahri: Champion = {
     },
     {
       nom: "Contre assassins",
-      quand: "Quand Zed, Talon, Katarina ou d'autres assassins cherchent à te tuer.",
+      quand: "Quand Zed, Talon, Katarina ou d’autres assassins cherchent à te tuer.",
       objetsDepart: ["anneau-doran", "potion"],
       objetsCoeur: ["compagnon-luden", "sablier-zhonya", "voile-banshee"],
       bottes: "bottes-lucidite",
@@ -101,7 +101,7 @@ export const ahri: Champion = {
     {
       nom: "Poke de base",
       touches: "A (aller-retour)",
-      quand: "Quand l'adversaire s'approche pour prendre un sbire.",
+      quand: "Quand l’adversaire s’approche pour prendre un sbire.",
       difficulte: 1,
     },
     {
@@ -119,24 +119,24 @@ export const ahri: Champion = {
     {
       nom: "Charme surprise",
       touches: "E > Saut éclair",
-      quand: "Le charme part depuis ta nouvelle position : idéal pour surprendre une cible. Demande de l'entraînement.",
+      quand: "Lance le charme puis Saut éclair pendant l’animation : le charme part de ta nouvelle position. Idéal pour surprendre une cible, demande de l’entraînement.",
       difficulte: 3,
     },
   ],
   phases: [
     {
       phase: "Début de partie",
-      objectif: "Farmer avec ton A et poke l'adversaire sans gaspiller ton mana.",
+      objectif: "Farmer avec ton A et harceler l’adversaire sans gaspiller ton mana.",
       conseils: [
-        "Utilise ton A pour toucher plusieurs sbires et l'adversaire en même temps.",
-        "Ne lance ton E que lorsque l'adversaire est à découvert.",
-        "Surveille ton mana : à moins d'un tiers, joue plus prudemment.",
+        "Utilise ton A pour toucher plusieurs sbires et l’adversaire en même temps.",
+        "Ne lance ton E que lorsque l’adversaire est à découvert.",
+        "Surveille ton mana : à moins d’un tiers, joue plus prudemment.",
         "Garde ton Z pour les échanges, pas pour farmer.",
       ],
     },
     {
       phase: "Milieu de partie",
-      objectif: "Roam avec ton ultime et aider ton équipe.",
+      objectif: "Roamer avec ton ultime et aider ton équipe.",
       conseils: [
         "Après le niveau 6, pousse ta vague et va aider une voie voisine.",
         "Ton charme depuis une brousse est un engagement parfait.",
@@ -149,9 +149,9 @@ export const ahri: Champion = {
       objectif: "Charmer les cibles importantes et rester en vie.",
       conseils: [
         "Reste derrière ton tank et cherche à charmer le premier ennemi qui avance.",
-        "Garde une ruée de ton R pour t'éloigner du danger.",
+        "Garde une ruée de ton R pour t’éloigner du danger.",
         "Choisis le bon moment : charme un carry isolé, ou protège ton tireur.",
-        "Ne fais pas la voie latérale seule sans vision.",
+        "Ne pousse pas une voie latérale en solo sans vision.",
       ],
     },
   ],
@@ -159,7 +159,7 @@ export const ahri: Champion = {
     {
       adversaire: "Zed",
       difficulte: 2,
-      resume: "Il veut te tuer d'un coup : ton charme et ton ultime sont tes protections.",
+      resume: "Il veut te tuer d’un coup : ton charme et ton ultime sont tes protections.",
       niveaux1a5: "Farme avec ton A. Charme-le quand il passe par ses ombres pour échanger.",
       dangers: [
         "Son ultime (R), qui le rapproche et marque sa cible.",
@@ -182,27 +182,27 @@ export const ahri: Champion = {
       ],
       fenetres: [
         "Quand elle a raté son E.",
-        "Au niveau 6, utilise ton ultime pour l'approcher et la charmer.",
+        "Au niveau 6, utilise ton ultime pour l’approcher et la charmer.",
       ],
     },
     {
       adversaire: "Katarina",
       difficulte: 1,
-      resume: "Ton charme interrompt son ultime : c'est un bon matchup pour toi.",
+      resume: "Ton charme interrompt son ultime : c’est un bon matchup pour toi.",
       niveaux1a5: "Pousse ta vague avec ton A et évite ses dagues au sol.",
       dangers: [
-        "Son ultime (R), qui touche tout autour d'elle.",
+        "Son ultime (R), qui touche tout autour d’elle.",
         "Ses dagues au sol, qui infligent de gros dégâts.",
       ],
       fenetres: [
-        "Quand elle lance son R : charme-la pour l'interrompre.",
+        "Quand elle lance son R : charme-la pour l’interrompre.",
         "Quand elle saute sur un sbire proche de toi.",
       ],
     },
     {
       adversaire: "Yasuo",
       difficulte: 2,
-      resume: "Son mur de vent bloque tes sorts : attends qu'il l'utilise.",
+      resume: "Son mur de vent bloque tes sorts : attends qu’il l’utilise.",
       niveaux1a5: "Pousse avec ton A et garde tes distances avec sa tornade (troisième A).",
       dangers: [
         "Son mur de vent (Z), qui bloque ton A et ton E.",
@@ -216,7 +216,7 @@ export const ahri: Champion = {
     {
       adversaire: "Viktor",
       difficulte: 2,
-      resume: "Il domine les combats longs : échange court et évite sa zone d'étourdissement.",
+      resume: "Il domine les combats longs : échange court et évite sa zone d’étourdissement.",
       niveaux1a5: "Pousse avec ton A. Ne reste pas dans sa zone gravitationnelle (Z).",
       dangers: [
         "Sa zone gravitationnelle (Z), qui étourdit si tu restes dedans.",
@@ -224,13 +224,13 @@ export const ahri: Champion = {
       ],
       fenetres: [
         "Quand son Z est en temps de recharge.",
-        "Utilise ton charme quand il s'avance pour farmer.",
+        "Utilise ton charme quand il s’avance pour farmer.",
       ],
     },
     {
       adversaire: "Veigar",
       difficulte: 1,
-      resume: "Il est lent et doit farmer : punis-le dès qu'il rate sa cage.",
+      resume: "Il est lent et doit farmer : punis-le dès qu’il rate sa cage.",
       niveaux1a5: "Poke avec ton A quand il prend un sbire. Évite sa cage (E).",
       dangers: [
         "Sa cage (E), qui étourdit si tu touches le bord.",
@@ -238,7 +238,7 @@ export const ahri: Champion = {
       ],
       fenetres: [
         "Quand sa cage est en temps de recharge.",
-        "Ton ultime te permet de sortir de la cage avant qu'elle se ferme.",
+        "Ton ultime te permet de sortir de la cage avant qu’elle se ferme.",
       ],
     },
     {
@@ -251,7 +251,7 @@ export const ahri: Champion = {
         "Ses roams vers les autres voies.",
       ],
       fenetres: [
-        "Quand il s'approche pour échanger : charme-le.",
+        "Quand il s’approche pour échanger : charme-le.",
         "Quand il part en roam, signale-le et pousse ta vague.",
       ],
       objets: "Sablier de Zhonya ou Voile de la banshee contre son burst.",
@@ -260,27 +260,27 @@ export const ahri: Champion = {
       adversaire: "Orianna",
       difficulte: 2,
       resume: "Elle pousse et poke très bien : farme proprement et attends ton niveau 6.",
-      niveaux1a5: "Pousse avec ton A et évite sa balle. Ne t'avance pas quand sa balle est juste devant toi.",
+      niveaux1a5: "Pousse avec ton A et évite sa balle. Ne t’avance pas quand sa balle est juste devant toi.",
       dangers: [
         "Sa zone de dissonance (Z), qui te ralentit.",
-        "Son ultime (R), qui t'attire vers la balle.",
+        "Son ultime (R), qui t’attire vers la balle.",
       ],
       fenetres: [
-        "Quand elle a placé sa balle loin d'elle.",
+        "Quand elle a placé sa balle loin d’elle.",
         "Au niveau 6, approche-toi avec ton R et charme-la.",
       ],
     },
     {
       adversaire: "LeBlanc",
       difficulte: 2,
-      resume: "Elle te harcèle avec sa ruée : charme-la avant qu'elle reparte.",
+      resume: "Elle te harcèle avec sa ruée : charme-la avant qu’elle reparte.",
       niveaux1a5: "Farme avec ton A. Quand elle saute sur toi avec son Z, réponds tout de suite avec ton charme.",
       dangers: [
         "Sa ruée (Z), qui la ramène ensuite à sa position.",
-        "Sa chaîne (E), qui t'immobilise si tu ne t'éloignes pas.",
+        "Sa chaîne (E), qui t’immobilise si tu ne t’éloignes pas.",
       ],
       fenetres: [
-        "Quand elle a utilisé son Z : elle ne peut plus fuir.",
+        "Quand elle a utilisé son Z et sa réactivation : elle ne peut plus revenir en arrière.",
         "Charme-la quand elle revient à son point de départ.",
       ],
       objets: "Sablier de Zhonya contre son burst.",
@@ -288,7 +288,7 @@ export const ahri: Champion = {
     {
       adversaire: "Akali",
       difficulte: 2,
-      resume: "Ton charme l'arrête, mais pas pendant son voile : attends qu'elle sorte.",
+      resume: "Ton charme l’arrête, mais pas pendant son voile : attends qu’elle sorte.",
       niveaux1a5: "Poke avec ton A quand elle prend un sbire. Ne gaspille pas ton charme dans son voile.",
       dangers: [
         "Son voile (Z), qui la rend invisible.",
@@ -307,7 +307,7 @@ export const ahri: Champion = {
       resume: "Il veut le combat long : poke de loin et ne reste pas au contact.",
       niveaux1a5: "Poke avec ton A. Évite sa chaîne (E) en restant derrière tes sbires.",
       dangers: [
-        "Sa chaîne (E), qui t'attire vers lui.",
+        "Sa chaîne (E), qui t’attire vers lui.",
         "Son soin (Z), plus fort quand il a peu de PV.",
         "Son ultime (R), qui peut voler ton ultime.",
       ],
@@ -319,8 +319,8 @@ export const ahri: Champion = {
     {
       adversaire: "Fizz",
       difficulte: 2,
-      resume: "Il esquive ton charme avec son saut : attends qu'il l'utilise.",
-      niveaux1a5: "Tu gagnes les premiers niveaux : poke-le avec ton A quand il s'approche des sbires.",
+      resume: "Il esquive ton charme avec son saut : attends qu’il l’utilise.",
+      niveaux1a5: "Tu gagnes les premiers niveaux : poke-le avec ton A quand il s’approche des sbires.",
       dangers: [
         "Son saut (E), qui le rend intouchable.",
         "Son ultime (R), un requin qui fait très mal au niveau 6.",
@@ -334,10 +334,10 @@ export const ahri: Champion = {
     {
       adversaire: "Yone",
       difficulte: 2,
-      resume: "Il est faible en début de partie : poke-le avant qu'il ait ses objets.",
+      resume: "Il est faible en début de partie : poke-le avant qu’il ait ses objets.",
       niveaux1a5: "Poke avec ton A. Recule quand sa troisième version de A est prête.",
       dangers: [
-        "Sa troisième version de A, qui fonce et projette en l'air.",
+        "Sa troisième version de A, qui fonce et projette en l’air.",
         "Son ultime (R), qui te rejoint de loin.",
       ],
       fenetres: [
@@ -350,12 +350,12 @@ export const ahri: Champion = {
     "Lancer le charme à travers les sbires : il sera bloqué.",
     "Utiliser les trois ruées du R pour attaquer, sans en garder pour fuir.",
     "Gaspiller tout son mana en début de partie.",
-    "Rester en voie sans aider l'équipe après le niveau 6.",
-    "Mal se placer en combat d'équipe : trop près des ennemis.",
+    "Rester en voie sans aider l’équipe après le niveau 6.",
+    "Mal se placer en combat d’équipe : trop près des ennemis.",
   ],
   exercices: [
-    "Outil d'entraînement, 10 min : touche le mannequin avec l'aller et le retour de ton A 20 fois.",
-    "Outil d'entraînement, 5 min : réussis 10 fois le combo E > Saut éclair.",
-    "En partie, sur 3 parties : compte tes charmes réussis. Objectif : au moins 1 charme sur 2 touche sa cible.",
+    "Outil d’entraînement, 10 min : touche le mannequin avec l’aller et le retour de ton A 20 fois.",
+    "Outil d’entraînement, 5 min : réussis 10 fois le combo E > Saut éclair.",
+    "En partie, sur 3 parties : compte tes charmes lancés et tes charmes réussis. Objectif : toucher au moins 1 charme sur 2.",
   ],
 }

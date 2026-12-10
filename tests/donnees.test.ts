@@ -38,3 +38,16 @@ describe('intégrité des données', () => {
     expect(zones.map((z) => z.id).sort()).toEqual(attendues.sort())
   })
 })
+
+import { runes, sortsInvocateur } from '../src/data'
+describe('runes et sorts des guides', () => {
+  it('chaque rune citée dans un guide existe dans le catalogue', () => {
+    const noms = new Set(runes.map((r) => r.nom))
+    for (const c of champions)
+      for (const p of c.runes) for (const n of [p.cle, ...p.lignes, ...p.lignesSecondaires]) expect(noms.has(n), `${c.id}: ${n}`).toBe(true)
+  })
+  it('chaque sort d’invocateur cité existe', () => {
+    const noms = new Set(sortsInvocateur.map((s) => s.nom))
+    for (const c of champions) for (const s of c.sortsInvocateur) expect(noms.has(s), `${c.id}: ${s}`).toBe(true)
+  })
+})
