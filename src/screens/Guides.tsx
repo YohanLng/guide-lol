@@ -24,11 +24,9 @@ export function ListeGuides() {
 
 export function CarteChampion({ c }: { c: Champion }) {
   return (
+    <div className="tuile-cadre">
     <a className="tuile" href={lien('guides', c.id)} style={{ ['--accent' as string]: c.couleur, padding: 22 }}>
-      <div className="ligne" style={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
-        <Blason nom={c.nom} couleur={c.couleur} taille={68} />
-        <BoutonFavori cle={`champion:${c.id}`} libelle={c.nom} />
-      </div>
+      <Blason nom={c.nom} couleur={c.couleur} taille={68} />
       <h2 style={{ margin: '14px 0 2px' }}>{c.nom}</h2>
       <div className="tres-discret" style={{ marginBottom: 10 }}>{c.titre} · {c.role}</div>
       <p className="discret" style={{ fontSize: '0.93rem' }}>{c.pitch}</p>
@@ -37,6 +35,8 @@ export function CarteChampion({ c }: { c: Champion }) {
         <span className="etiquette">{c.matchups.length} matchups</span>
       </div>
     </a>
+    <BoutonFavori cle={`champion:${c.id}`} libelle={c.nom} />
+    </div>
   )
 }
 
@@ -248,14 +248,14 @@ function Matchups({ c, cible }: { c: Champion; cible?: string }) {
       <p className="discret">Choisis l'adversaire de ta voie. Un matchup à la fois : relis la fiche juste avant la partie.</p>
       <div className="grille grille-3">
         {tries.map((m) => (
-          <a key={m.adversaire} className="tuile" href={lien('guides', c.id, 'matchups', m.adversaire)}>
-            <div className="ligne" style={{ justifyContent: 'space-between' }}>
-              <h3 style={{ margin: 0 }}>{c.nom} contre {m.adversaire}</h3>
-              <BoutonFavori cle={`matchup:${c.id}/${slug(m.adversaire)}`} libelle={`${c.nom} contre ${m.adversaire}`} />
-            </div>
+          <div key={m.adversaire} className="tuile-cadre">
+          <a className="tuile" href={lien('guides', c.id, 'matchups', m.adversaire)}>
+            <h3 style={{ margin: 0 }}>{c.nom} contre {m.adversaire}</h3>
             <div style={{ margin: '8px 0' }}><Difficulte niveau={m.difficulte} /></div>
             <p className="discret" style={{ margin: 0, fontSize: '0.92rem' }}>{m.resume}</p>
           </a>
+          <BoutonFavori cle={`matchup:${c.id}/${slug(m.adversaire)}`} libelle={`${c.nom} contre ${m.adversaire}`} />
+          </div>
         ))}
       </div>
     </>

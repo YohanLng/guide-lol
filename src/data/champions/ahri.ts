@@ -256,6 +256,95 @@ export const ahri: Champion = {
       ],
       objets: "Sablier de Zhonya ou Voile de la banshee contre son burst.",
     },
+    {
+      adversaire: "Orianna",
+      difficulte: 2,
+      resume: "Elle pousse et poke très bien : farme proprement et attends ton niveau 6.",
+      niveaux1a5: "Pousse avec ton A et évite sa balle. Ne t'avance pas quand sa balle est juste devant toi.",
+      dangers: [
+        "Sa zone de dissonance (Z), qui te ralentit.",
+        "Son ultime (R), qui t'attire vers la balle.",
+      ],
+      fenetres: [
+        "Quand elle a placé sa balle loin d'elle.",
+        "Au niveau 6, approche-toi avec ton R et charme-la.",
+      ],
+    },
+    {
+      adversaire: "LeBlanc",
+      difficulte: 2,
+      resume: "Elle te harcèle avec sa ruée : charme-la avant qu'elle reparte.",
+      niveaux1a5: "Farme avec ton A. Quand elle saute sur toi avec son Z, réponds tout de suite avec ton charme.",
+      dangers: [
+        "Sa ruée (Z), qui la ramène ensuite à sa position.",
+        "Sa chaîne (E), qui t'immobilise si tu ne t'éloignes pas.",
+      ],
+      fenetres: [
+        "Quand elle a utilisé son Z : elle ne peut plus fuir.",
+        "Charme-la quand elle revient à son point de départ.",
+      ],
+      objets: "Sablier de Zhonya contre son burst.",
+    },
+    {
+      adversaire: "Akali",
+      difficulte: 2,
+      resume: "Ton charme l'arrête, mais pas pendant son voile : attends qu'elle sorte.",
+      niveaux1a5: "Poke avec ton A quand elle prend un sbire. Ne gaspille pas ton charme dans son voile.",
+      dangers: [
+        "Son voile (Z), qui la rend invisible.",
+        "Son shuriken (E), qui la ramène sur toi.",
+        "Son ultime (R), deux ruées très puissantes.",
+      ],
+      fenetres: [
+        "Quand elle sort de son voile : charme-la.",
+        "Quand son voile est en temps de recharge.",
+      ],
+      objets: "Sablier de Zhonya pour éviter la deuxième ruée de son ultime.",
+    },
+    {
+      adversaire: "Sylas",
+      difficulte: 2,
+      resume: "Il veut le combat long : poke de loin et ne reste pas au contact.",
+      niveaux1a5: "Poke avec ton A. Évite sa chaîne (E) en restant derrière tes sbires.",
+      dangers: [
+        "Sa chaîne (E), qui t'attire vers lui.",
+        "Son soin (Z), plus fort quand il a peu de PV.",
+        "Son ultime (R), qui peut voler ton ultime.",
+      ],
+      fenetres: [
+        "Quand sa chaîne est en temps de recharge.",
+        "Charme-le quand il fonce sur toi avec son premier E.",
+      ],
+    },
+    {
+      adversaire: "Fizz",
+      difficulte: 2,
+      resume: "Il esquive ton charme avec son saut : attends qu'il l'utilise.",
+      niveaux1a5: "Tu gagnes les premiers niveaux : poke-le avec ton A quand il s'approche des sbires.",
+      dangers: [
+        "Son saut (E), qui le rend intouchable.",
+        "Son ultime (R), un requin qui fait très mal au niveau 6.",
+      ],
+      fenetres: [
+        "Quand son E est utilisé : charme-le, il ne peut plus esquiver.",
+        "Esquive son requin avec ton R, puis riposte.",
+      ],
+      objets: "Sablier de Zhonya contre son ultime.",
+    },
+    {
+      adversaire: "Yone",
+      difficulte: 2,
+      resume: "Il est faible en début de partie : poke-le avant qu'il ait ses objets.",
+      niveaux1a5: "Poke avec ton A. Recule quand sa troisième version de A est prête.",
+      dangers: [
+        "Sa troisième version de A, qui fonce et projette en l'air.",
+        "Son ultime (R), qui te rejoint de loin.",
+      ],
+      fenetres: [
+        "Quand il revient à son corps après son E : charme-le à cet endroit.",
+        "Quand sa troisième version de A est utilisée.",
+      ],
+    },
   ],
   erreursFrequentes: [
     "Lancer le charme à travers les sbires : il sera bloqué.",

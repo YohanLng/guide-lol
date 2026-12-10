@@ -62,11 +62,13 @@ export function Favoris() {
       ) : (
         <div className="grille" style={{ gap: 8 }} data-testid="liste-favoris">
           {liste.map((f) => (
-            <a key={f.cle} className="tuile ligne" href={f.href} style={{ flexWrap: 'nowrap', padding: 14 }}>
-              <span className="etiquette" style={{ width: 86, justifyContent: 'center' }}>{f.type}</span>
-              <strong style={{ flex: 1 }}>{f.titre}</strong>
+            <div key={f.cle} className="tuile-cadre centre">
+              <a className="tuile ligne" href={f.href} style={{ flexWrap: 'nowrap', padding: 14 }}>
+                <span className="etiquette" style={{ width: 86, justifyContent: 'center' }}>{f.type}</span>
+                <strong style={{ flex: 1 }}>{f.titre}</strong>
+              </a>
               <BoutonFavori cle={f.cle} libelle={f.titre} />
-            </a>
+            </div>
           ))}
           <button className="bouton-icone" style={{ justifySelf: 'start', marginTop: 10 }} onClick={() => {
             if (!confirmer) return setConfirmer(true)

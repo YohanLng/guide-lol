@@ -131,8 +131,9 @@ export function Etape({ id }: { id: string }) {
 }
 
 export function Macro({ id }: { id?: string }) {
-  const { estFait, marquer, basculer } = useProgression()
+  const { estFait, marquer } = useProgression()
   const [reponses, setReponses] = useState<Record<string, number>>({})
+  const [rates, setRates] = useState<Record<string, boolean>>({}) // scénarios ratés pendant cette visite
   const liste = id ? scenarios.filter((s) => s.id === id) : scenarios
   if (id && liste.length === 0) return <NonTrouve quoi="ce scénario" />
   return (
@@ -170,7 +171,8 @@ export function Macro({ id }: { id?: string }) {
                       }}
                       onClick={() => {
                         setReponses((r) => ({ ...r, [s.id]: k }))
-                        if (o.correct) marquer('macro:' + s.id)
+                        if (o.correct && !rates[s.id]) marquer('macro:' + s.id)
+                        if (!o.correct) setRates((r) => ({ ...r, [s.id]: true }))
                       }}
                     >
                       <div className="ligne" style={{ flexWrap: 'nowrap' }}>
@@ -193,7 +195,6 @@ export function Macro({ id }: { id?: string }) {
                         delete c[s.id]
                         return c
                       })
-                      if (estFait('macro:' + s.id) && !s.options[choix].correct) basculer('macro:' + s.id)
                     }}
                   >
                     <RotateCcw size={15} /> Rejouer

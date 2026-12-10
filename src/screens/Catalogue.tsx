@@ -57,6 +57,7 @@ export function Catalogue() {
 
 function TuileObjet({ o }: { o: Objet }) {
   return (
+    <div className="tuile-cadre">
     <a className="tuile" href={lien('catalogue', o.id)}>
       <div className="ligne" style={{ alignItems: 'flex-start', flexWrap: 'nowrap' }}>
         <IconeObjet nom={o.nom} categorie={o.categorie} />
@@ -64,10 +65,11 @@ function TuileObjet({ o }: { o: Objet }) {
           <h3 style={{ margin: 0 }}>{o.nom}</h3>
           <span className="tres-discret">{o.categorie} · {o.cout} or</span>
         </div>
-        <BoutonFavori cle={`objet:${o.id}`} libelle={o.nom} />
       </div>
       <p className="discret" style={{ margin: '10px 0 0', fontSize: '0.9rem' }}>{o.effet}</p>
     </a>
+    <BoutonFavori cle={`objet:${o.id}`} libelle={o.nom} />
+    </div>
   )
 }
 

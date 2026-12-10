@@ -165,7 +165,98 @@ export const progression: EtapeProgression[] = [
     termes: ["trade", "cooldown", "mana", "skillshot", "poke", "all-in"]
   },
 
+  {
+    id: "bases-sorts-invocateur",
+    niveau: "Bases",
+    titre: "Tes sorts d'invocateur",
+    objectif: "Savoir quand utiliser Saut éclair, Embrasement ou Téléportation, et suivre ceux de l'adversaire.",
+    lecon: [
+      "Tes deux sorts d'invocateur (touches D et F par défaut) sont choisis avant la partie. En mid, on prend presque toujours Saut éclair, avec Embrasement ou Téléportation.",
+      "Saut éclair te téléporte sur une courte distance. Il sert surtout à survivre : garde-le pour éviter une mort, pas pour poursuivre un ennemi déjà presque mort.",
+      "Embrasement brûle un ennemi et réduit ses soins. Il est fort pour finir un all-in en voie, quand l'adversaire est à portée et bas en vie.",
+      "Ces sorts ont un long cooldown. Quand l'adversaire utilise son Saut éclair, il est beaucoup plus vulnérable pendant plusieurs minutes : c'est le moment d'attaquer avec ton jungler.",
+      "Pour suivre les sorts adverses, ouvre le tableau des scores (Tab) ou écris dans le chat l'heure à laquelle il les a utilisés."
+    ],
+    exercices: [
+      {
+        id: "ex-flash-defensif",
+        titre: "Saut éclair pour survivre",
+        duree: "2 parties",
+        consigne: "N'utilise Saut éclair que pour éviter une mort. Après la partie, note chaque utilisation : « m'a sauvé » ou « gaspillé ».",
+        reussite: "Aucun Saut éclair gaspillé à poursuivre un ennemi dans les 2 parties."
+      },
+      {
+        id: "ex-suivre-flash-adverse",
+        titre: "Suivre le Saut éclair adverse",
+        duree: "2 parties",
+        consigne: "Quand ton adversaire de voie utilise Saut éclair, signale-le à ton équipe et joue plus agressif dans les minutes qui suivent.",
+        reussite: "Au moins 1 Saut éclair adverse signalé par partie, et au moins une action offensive tentée pendant son cooldown."
+      }
+    ],
+    termes: ["sorts-invocateur", "saut-eclair", "embrasement", "teleportation", "cooldown", "all-in"]
+  },
+
   // ───────────── INTERMÉDIAIRE ─────────────
+  {
+    id: "inter-gestion-vague",
+    niveau: "Intermédiaire",
+    titre: "Gérer sa vague : freeze, slow push, reset",
+    objectif: "Contrôler la position de ta vague pour farmer en sécurité ou préparer un roam.",
+    lecon: [
+      "Tu sais déjà lire ta vague. Maintenant, tu vas la diriger. Trois outils : le freeze, le slow push et le reset.",
+      "Le freeze : tu maintiens ta vague juste devant ta tour en ne faisant que des last hits. L'adversaire doit s'avancer pour farmer, ce qui l'expose aux ganks de ton jungler.",
+      "Le slow push : tu laisses ta vague grossir sur plusieurs vagues, puis elle crashe d'un coup sous la tour adverse. Parfait avant un recall ou un roam.",
+      "Le reset : après un crash, la vague revient vers le milieu. Si tu rentres juste après un crash, tu ne perds presque rien.",
+      "Ne freeze pas si tu es en retard en vie face à un adversaire agressif proche de ta tour : tu dois quand même pouvoir farmer. Choisis l'outil selon ton état et celui de l'adversaire."
+    ],
+    exercices: [
+      {
+        id: "ex-freeze",
+        titre: "Tenir un freeze",
+        duree: "2 parties",
+        consigne: "Une fois par partie, quand ta vague est près de ta tour, maintiens-la à cet endroit pendant au moins 2 vagues en ne faisant que des last hits.",
+        reussite: "Freeze tenu 2 vagues sans perdre de sbire ni mourir."
+      },
+      {
+        id: "ex-crash-roam",
+        titre: "Slow push puis roam",
+        duree: "2 parties",
+        consigne: "Construis un slow push sur 2 vagues, laisse-le crasher sous la tour adverse, puis va aider une autre voie ou la rivière.",
+        reussite: "Au moins un roam par partie lancé après un crash, sans vague perdue à ton retour."
+      }
+    ],
+    termes: ["freeze", "slow-push", "reset-vague", "crash", "vague", "gank", "roam"]
+  },
+  {
+    id: "inter-matchup",
+    niveau: "Intermédiaire",
+    titre: "Connaître son matchup",
+    objectif: "Savoir quand ton champion est plus fort ou plus faible que l'adversaire en face, et jouer en conséquence.",
+    lecon: [
+      "Un matchup, c'est l'affrontement entre ton champion et celui d'en face. Certains te sont favorables, d'autres non (un counter).",
+      "Chaque champion a des niveaux forts : souvent le niveau 2, le niveau 3 et le niveau 6 avec l'ultime. Le premier à atteindre le niveau 2 peut lancer un échange gagnant.",
+      "Repère le sort clé adverse : celui qui le rend dangereux ou qui lui permet de fuir. Quand il est en cooldown, c'est ta fenêtre.",
+      "Dans un matchup difficile, ton but n'est pas de gagner la voie mais de ne pas la perdre : farme, évite les échanges, attends ton power spike ou ton jungler.",
+      "Travaille un seul matchup à la fois. Après la partie, note ce qui a marché et ce qui t'a fait perdre des PV."
+    ],
+    exercices: [
+      {
+        id: "ex-fiche-matchup",
+        titre: "Fiche matchup",
+        duree: "2 parties",
+        consigne: "Avant la partie, lis la fiche du matchup sur la page de ton champion. Écris en une phrase son sort clé et son niveau fort.",
+        reussite: "Fiche remplie pour 2 matchups, et un trade réussi pendant le cooldown du sort clé dans chaque partie."
+      },
+      {
+        id: "ex-niveau-2",
+        titre: "Course au niveau 2",
+        duree: "2 parties",
+        consigne: "Le niveau 2 arrive après la première vague et 3 sbires de la deuxième. Sois en voie à temps et atteins le niveau 2 avant ton adversaire.",
+        reussite: "Niveau 2 atteint en premier dans au moins une des 2 parties, avec un échange tenté juste après."
+      }
+    ],
+    termes: ["matchup", "counter", "power-spike", "level-up", "xp", "cooldown", "trade"]
+  },
   {
     id: "inter-stats-objets",
     niveau: "Intermédiaire",
@@ -384,5 +475,42 @@ export const progression: EtapeProgression[] = [
       }
     ],
     termes: ["baron", "dragon", "ame-dragon", "timer", "vision", "focus", "engage", "objectif"]
+  },
+  {
+    id: "avance-teamfight",
+    niveau: "Avancé",
+    titre: "Ton rôle en teamfight",
+    objectif: "Te placer et choisir ta cible pour faire tes dégâts sans mourir en premier.",
+    lecon: [
+      "Un teamfight, c'est un combat à plusieurs joueurs de chaque côté. Le mid fait souvent beaucoup de dégâts : ton équipe a besoin que tu restes en vie.",
+      "Ne lance pas le combat toi-même si tu es fragile. Laisse ton tank ou ton support faire l'engage, puis entre quand les sorts adverses sont utilisés.",
+      "Vise la cible fragile qui fait le plus de dégâts : le tireur ou le mage adverse. Un combo complet sur le tank ne change presque rien.",
+      "Un assassin comme Fizz attend sur le côté pour plonger au bon moment. Un mage comme Ahri reste derrière ses alliés et touche ce qui est à portée.",
+      "Avant de lancer ton ultime, demande-toi : qui peut me contrôler (cc) ? S'il a encore son sort, attends ou change d'angle."
+    ],
+    exercices: [
+      {
+        id: "ex-entrer-second",
+        titre: "Entrer en second",
+        duree: "2 parties",
+        consigne: "Dans chaque teamfight, attends que ton équipe ou l'adversaire ait engagé avant d'utiliser tes sorts principaux.",
+        reussite: "Tu n'es pas le premier mort de ton équipe dans au moins 2 teamfights sur 3."
+      },
+      {
+        id: "ex-cible-fragile",
+        titre: "Viser la bonne cible",
+        duree: "2 parties",
+        consigne: "Avant chaque teamfight, repère le tireur ou le mage adverse. Revois tes combats après la partie et note sur qui tu as lancé ton ultime.",
+        reussite: "Au moins 2 ultimes par partie lancés sur une cible fragile, pas sur le tank."
+      },
+      {
+        id: "ex-cc-adverse",
+        titre: "Repérer le contrôle adverse",
+        duree: "2 parties",
+        consigne: "Pour chaque teamfight, nomme à voix haute le champion adverse qui a le contrôle le plus dangereux, et reste hors de sa portée tant qu'il ne l'a pas utilisé.",
+        reussite: "Moins de morts en teamfight dans la 2e partie que dans la 1re."
+      }
+    ],
+    termes: ["teamfight", "engage", "focus", "burst", "cc", "peel", "assassin", "mage"]
   }
 ]

@@ -258,6 +258,94 @@ export const yone: Champion = {
         "Quand elle s'avance pour farmer près de toi.",
       ],
     },
+    {
+      adversaire: "Orianna",
+      difficulte: 2,
+      resume: "Elle te poke de loin : farme, puis punis-la quand sa balle est loin d'elle.",
+      niveaux1a5: "Reste derrière tes sbires. Charge ton A sur les sbires et engage quand sa balle est de l'autre côté.",
+      dangers: [
+        "Sa zone de dissonance (Z), qui te ralentit.",
+        "Son ultime (R), qui t'attire et t'arrête en plein E.",
+      ],
+      fenetres: [
+        "Quand elle a lancé sa balle loin pour farmer.",
+        "Quand son ultime est en temps de recharge : ton ultime la touche facilement.",
+      ],
+    },
+    {
+      adversaire: "Viktor",
+      difficulte: 2,
+      resume: "Il te poke et t'étourdit, mais il ne peut pas fuir ta troisième version de A.",
+      niveaux1a5: "Farme prudemment. Ne te bats jamais dans sa zone gravitationnelle (Z).",
+      dangers: [
+        "Sa zone gravitationnelle (Z), qui étourdit si tu restes dedans.",
+        "Son laser (E), qui te poke derrière tes sbires.",
+      ],
+      fenetres: [
+        "Quand sa zone est en temps de recharge.",
+        "Quand ta troisième version de A est prête et qu'il s'avance pour farmer.",
+      ],
+    },
+    {
+      adversaire: "Sylas",
+      difficulte: 2,
+      resume: "Duel de combattants : il se soigne beaucoup, donc évite les échanges trop longs.",
+      niveaux1a5: "Échanges courts avec A et Z. Garde ton E pour éviter son engagement avec sa chaîne.",
+      dangers: [
+        "Sa chaîne (E), qui t'attire vers lui.",
+        "Son soin (Z), très fort quand il a peu de PV.",
+        "Son ultime (R), qui peut voler ton ultime.",
+      ],
+      fenetres: [
+        "Quand sa chaîne est en temps de recharge.",
+        "Quand son soin vient d'être utilisé : c'est le moment de le finir.",
+      ],
+      objets: "Lame du roi déchu si les combats durent souvent longtemps.",
+    },
+    {
+      adversaire: "Galio",
+      difficulte: 2,
+      resume: "Il résiste à tes dégâts magiques et te provoque : ne force pas le kill en voie.",
+      niveaux1a5: "Farme et pousse. Ne reste pas au contact quand il charge sa provocation (Z).",
+      dangers: [
+        "Sa provocation (Z), qui t'attire vers lui.",
+        "Son ultime (R), qui lui permet de rejoindre une autre voie.",
+      ],
+      fenetres: [
+        "Quand il part aider une autre voie : pousse ta vague ou va prendre un objectif.",
+        "En fin de partie, ignore-le et vise ses alliés fragiles.",
+      ],
+    },
+    {
+      adversaire: "Vex",
+      difficulte: 3,
+      resume: "Ses sorts punissent tes ruées : c'est un des matchups les plus durs pour toi.",
+      niveaux1a5: "Farme sous ta tour si besoin. Ne fonce pas sur elle quand son passif est chargé : tu seras apeuré.",
+      dangers: [
+        "Son passif chargé, qui t'apeure avec son prochain sort.",
+        "Tes ruées (A, E, R) te marquent : son prochain sort te fait plus mal et t'apeure.",
+        "Son bouclier (Z), qui l'aide à survivre à ton engagement.",
+      ],
+      fenetres: [
+        "Juste après qu'elle a utilisé son passif chargé.",
+        "Quand son Z est en temps de recharge.",
+      ],
+      objets: "Sandales de Mercure pour réduire la durée de sa peur.",
+    },
+    {
+      adversaire: "Diana",
+      difficulte: 2,
+      resume: "Elle plonge sur toi après avoir touché son croissant : évite-le et tu gagnes.",
+      niveaux1a5: "Bouge pour éviter son croissant (A). Échange quand elle l'a raté.",
+      dangers: [
+        "Son croissant (A), qui marque et lui permet de plonger deux fois.",
+        "Son ultime (R), qui t'attire vers elle.",
+      ],
+      fenetres: [
+        "Quand elle a raté son croissant.",
+        "Quand son bouclier d'orbes (Z) est tombé.",
+      ],
+    },
   ],
   erreursFrequentes: [
     "Gaspiller la troisième version du A sur les sbires au lieu de la garder pour engager.",

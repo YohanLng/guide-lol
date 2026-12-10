@@ -247,6 +247,95 @@ export const fizz: Champion = {
         "Utilise ton E pour sortir de la zone de la cage avant qu'elle se ferme.",
       ],
     },
+    {
+      adversaire: "Orianna",
+      difficulte: 2,
+      resume: "Elle te poke avec sa balle, mais elle est fragile et lente une fois que tu es sur elle.",
+      niveaux1a5: "Farme derrière tes sbires et ne reste pas près de sa balle. Échange quand elle a lancé sa balle loin d'elle.",
+      dangers: [
+        "Sa zone de dissonance (Z), qui te ralentit et l'accélère.",
+        "Son bouclier (E), qui envoie la balle sur elle ou un allié.",
+        "Son ultime (R), qui attire tous les ennemis autour de la balle.",
+      ],
+      fenetres: [
+        "Quand sa balle est loin d'elle : saute sur elle avec ton A.",
+        "Garde ton E pour esquiver son ultime, puis lance ton combo.",
+      ],
+    },
+    {
+      adversaire: "Viktor",
+      difficulte: 2,
+      resume: "Il gagne de loin, mais il n'a presque pas de fuite : à toi le niveau 6.",
+      niveaux1a5: "Farme prudemment, il te poke avec son laser. Ne reste jamais dans sa zone gravitationnelle.",
+      dangers: [
+        "Sa zone gravitationnelle (Z), qui étourdit si tu restes dedans.",
+        "Son laser (E), qui te touche même derrière tes sbires.",
+      ],
+      fenetres: [
+        "Quand il a posé sa zone ailleurs : il ne peut plus t'arrêter.",
+        "Au niveau 6 : requin, puis A et E pour sortir de sa zone si besoin.",
+      ],
+    },
+    {
+      adversaire: "Lux",
+      difficulte: 1,
+      resume: "Elle est fragile et sans fuite : esquive sa racine et elle meurt.",
+      niveaux1a5: "Bouge sans cesse pour éviter sa racine (A). Prends son poke avec patience, ton tour vient au niveau 6.",
+      dangers: [
+        "Sa racine (A), qui t'immobilise pendant son combo.",
+        "Son bouclier (Z), qui absorbe une partie de ton burst.",
+      ],
+      fenetres: [
+        "Quand elle a raté sa racine : saute sur elle.",
+        "Quand elle a utilisé son ultime pour farmer ou aider une autre voie.",
+      ],
+    },
+    {
+      adversaire: "Akali",
+      difficulte: 3,
+      resume: "Elle te bat souvent au corps à corps : joue la sécurité et laisse-la venir.",
+      niveaux1a5: "Farme sans prendre de risques. Ne la suis pas dans son voile : tu ne peux pas la cibler avec ton A.",
+      dangers: [
+        "Son voile (Z), qui la rend invisible et intouchable.",
+        "Son anneau passif, qui renforce son attaque suivante.",
+        "Son ultime (R), deux ruées qui achèvent les cibles blessées.",
+      ],
+      fenetres: [
+        "Quand elle a utilisé son voile : elle est visible et sans protection.",
+        "Garde ton E pour esquiver la deuxième ruée de son ultime.",
+      ],
+      objets: "Sablier de Zhonya tôt si son ultime te tue.",
+    },
+    {
+      adversaire: "Sylas",
+      difficulte: 2,
+      resume: "Il se soigne en combat long : frappe vite et repars, ne reste pas au contact.",
+      niveaux1a5: "Échanges courts uniquement. Évite sa chaîne (E) en restant derrière tes sbires.",
+      dangers: [
+        "Sa chaîne (E), qui t'attire et t'étourdit.",
+        "Son soin (Z), plus fort quand il a peu de PV.",
+        "Son ultime (R), qui peut te voler ton requin.",
+      ],
+      fenetres: [
+        "Quand sa chaîne est en temps de recharge.",
+        "Après ton combo, recule avec E pour éviter sa riposte et son soin.",
+      ],
+      objets: "Fléau de la liche et Sablier de Zhonya restent les bons choix.",
+    },
+    {
+      adversaire: "LeBlanc",
+      difficulte: 2,
+      resume: "Elle frappe vite et repart à sa position : ne la poursuis pas à l'aveugle.",
+      niveaux1a5: "Elle gagne les échanges courts. Farme et évite sa chaîne (E) qui t'immobilise si tu restes près d'elle.",
+      dangers: [
+        "Sa ruée (Z), qui la rapproche puis la ramène en sécurité.",
+        "Sa chaîne (E), qui t'immobilise si tu ne t'éloignes pas vite.",
+      ],
+      fenetres: [
+        "Quand elle a utilisé son Z pour échanger : elle ne peut plus fuir.",
+        "Utilise ton E pour casser la chaîne avant qu'elle t'immobilise.",
+      ],
+    },
   ],
   erreursFrequentes: [
     "Utiliser le E pour farmer ou pour faire des dégâts, puis ne plus pouvoir esquiver.",

@@ -212,3 +212,9 @@ button.tuile { text-align: left; width: 100%; cursor: pointer; }
 @media (max-width: 860px) { .pied { padding-bottom: calc(var(--barre-bas) + 30px); } }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* Tuile cliquable + bouton favori à côté (pas de bouton dans un lien) */
+.tuile-cadre { position: relative; }
+.tuile-cadre > .tuile { height: 100%; padding-right: 60px; }
+.tuile-cadre > .fav { position: absolute; top: 14px; right: 14px; }
+.tuile-cadre.centre > .fav { top: 50%; transform: translateY(-50%); }

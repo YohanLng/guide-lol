@@ -43,16 +43,14 @@ export function Dictionnaire() {
 
 function TuileTerme({ t }: { t: TermeDictionnaire }) {
   return (
-    <a className="tuile" href={lien('dictionnaire', t.id)}>
-      <div className="ligne" style={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
-        <div>
-          <h3 style={{ margin: 0 }}>{t.terme}</h3>
-          <span className="tres-discret">{t.categorie}</span>
-        </div>
-        <BoutonFavori cle={`terme:${t.id}`} libelle={t.terme} />
-      </div>
-      <p className="discret" style={{ margin: '8px 0 0', fontSize: '0.93rem' }}>{t.definition}</p>
-    </a>
+    <div className="tuile-cadre">
+      <a className="tuile" href={lien('dictionnaire', t.id)}>
+        <h3 style={{ margin: 0 }}>{t.terme}</h3>
+        <span className="tres-discret">{t.categorie}</span>
+        <p className="discret" style={{ margin: '8px 0 0', fontSize: '0.93rem' }}>{t.definition}</p>
+      </a>
+      <BoutonFavori cle={`terme:${t.id}`} libelle={t.terme} />
+    </div>
   )
 }
 
