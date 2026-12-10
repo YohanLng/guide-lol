@@ -300,5 +300,299 @@ export const scenarios: ScenarioMacro[] = [
       }
     ],
     aRetenir: "Un objectif majeur se prépare une minute avant : vague, vision, regroupement."
+  },
+  {
+    id: "vague-avant-recall",
+    titre: "Assez d'or pour rentrer",
+    situation: "Il est 7 minutes. Tu as l'or pour ton premier gros composant. Ta vague est au milieu de la voie et une nouvelle vague alliée arrive derrière toi.",
+    question: "Comment prépares-tu ton retour à la base ?",
+    options: [
+      {
+        texte: "Je lance mon recall tout de suite, là où je suis.",
+        correct: false,
+        explication: "Tes sbires vont se faire pousser vers ta tour pendant ton absence. Tu perds une partie de la vague et l'adversaire prend la priorité."
+      },
+      {
+        texte: "Je pousse vite les deux vagues jusqu'à sa tour, puis je rentre.",
+        correct: true,
+        explication: "Une grosse vague qui crashe met longtemps à revenir. Ton adversaire doit la gérer pendant que tu achètes, tu ne perds presque rien."
+      },
+      {
+        texte: "J'attends d'avoir encore plus d'or pour acheter l'objet entier.",
+        correct: false,
+        explication: "Garder de l'or en poche ne te rend pas plus fort. Ton composant t'aide déjà dans la voie."
+      }
+    ],
+    aRetenir: "Avant un recall : pousse, crashe, puis rentre. La vague travaille pour toi pendant ton absence."
+  },
+  {
+    id: "roam-ou-plaques",
+    titre: "Roam ou plaques ?",
+    situation: "Ta vague vient de crasher sous la tour adverse. Ton adversaire est rentré à la base. Au bot, l'ennemi s'est avancé sans ward, ton bot a toute sa vie. Ton jungler est au top.",
+    question: "Que fais-tu ?",
+    options: [
+      {
+        texte: "Je reste taper les plaques de la tour mid.",
+        correct: false,
+        explication: "Les plaques rapportent de l'or, mais ta vague est déjà morte sous la tour. Tu ne pourras taper que quelques secondes."
+      },
+      {
+        texte: "Je descends au bot par la rivière pour un gank à 3 contre 2.",
+        correct: true,
+        explication: "Vague crashée et adversaire absent : tu peux bouger sans rien perdre. Une voie avancée sans ward est la cible idéale."
+      },
+      {
+        texte: "Je vais au top aider mon jungler.",
+        correct: false,
+        explication: "Ton jungler est déjà au top. Tu doublerais l'aide sur une voie au lieu d'en créer une nouvelle."
+      },
+      {
+        texte: "J'envahis la jungle adverse seul.",
+        correct: false,
+        explication: "Sans information sur le jungler adverse, entrer seul dans sa jungle est risqué et rapporte peu."
+      }
+    ],
+    aRetenir: "Roam quand ta vague est crashée et qu'une cible facile t'attend ailleurs."
+  },
+  {
+    id: "dive-sous-tour",
+    titre: "Ils plongent sous ta tour",
+    situation: "Tu es niveau 4 avec la moitié de ta vie. Le mid et le jungler adverses arrivent sous ta tour pour te tuer. Ta vague alliée est sous ta tour avec toi.",
+    question: "Comment réagis-tu ?",
+    options: [
+      {
+        texte: "Je reste sous la tour, je recule vers l'arrière et j'utilise Saut éclair si je suis attrapé.",
+        correct: true,
+        explication: "La tour frappe celui qui t'attaque. Plus tu restes longtemps en vie sous elle, plus le plongeon leur coûte cher."
+      },
+      {
+        texte: "Je fonce sur le mid adverse pour le tuer en premier.",
+        correct: false,
+        explication: "À 1 contre 2 avec la moitié de ta vie, tu quittes la protection de la tour et tu offres le kill."
+      },
+      {
+        texte: "Je sors de la tour pour fuir dans la rivière.",
+        correct: false,
+        explication: "La rivière est loin de ta tour et sans protection. Ils te rattrapent facilement à deux."
+      }
+    ],
+    aRetenir: "Sous ta tour, chaque seconde de survie coûte des PV à l'adversaire. Reste dans sa portée."
+  },
+  {
+    id: "heraut-timer",
+    titre: "Le héraut arrive",
+    situation: "Le héraut apparaît dans une minute côté top. Ta vague va crasher chez l'adversaire. Ton jungler est à côté de la fosse, le jungler adverse a été vu au bot.",
+    question: "Que fais-tu ?",
+    options: [
+      {
+        texte: "Je rentre à la base acheter et je reviens en voie.",
+        correct: false,
+        explication: "Tu laisses ton jungler seul au moment où il a besoin d'aide. Le héraut va plus vite à deux."
+      },
+      {
+        texte: "Je crashe ma vague, je pose une ward côté top et j'aide mon jungler au héraut.",
+        correct: true,
+        explication: "Ta vague crashée te libère, le jungler adverse est loin. C'est l'occasion de prendre le héraut vite et en sécurité."
+      },
+      {
+        texte: "Je vais au bot pour surveiller le jungler adverse.",
+        correct: false,
+        explication: "Le jungler adverse est loin du héraut : c'est justement le moment de le prendre, pas de partir dans l'autre sens."
+      }
+    ],
+    aRetenir: "Objectif proche, vague crashée, jungler adverse loin : aide ton jungler tout de suite."
+  },
+  {
+    id: "baron-apres-combat",
+    titre: "Combat gagné près du baron",
+    situation: "Il est 27 minutes. Ton équipe vient de gagner un combat près du baron : 3 adversaires sont morts pour 30 secondes. Ton équipe est à 4 avec la moitié de sa vie.",
+    question: "Quelle est la meilleure suite ?",
+    options: [
+      {
+        texte: "On prend le baron tout de suite, puis on pousse avec le buff.",
+        correct: true,
+        explication: "Avec 3 ennemis morts, personne ne peut contester. Le baron renforce tes sbires pour casser des tours ensuite."
+      },
+      {
+        texte: "On rentre tous à la base pour acheter.",
+        correct: false,
+        explication: "Tu gaspilles l'avantage du combat. Les ennemis reviendront en jeu avant que tu aies converti quoi que ce soit."
+      },
+      {
+        texte: "Je pars farmer une voie de côté pendant que mon équipe décide.",
+        correct: false,
+        explication: "Ton équipe a besoin de tes dégâts pour prendre le baron vite. Farmer maintenant, c'est ralentir l'objectif."
+      }
+    ],
+    aRetenir: "Après un combat gagné, convertis tout de suite en objectif. Le baron d'abord, les achats après."
+  },
+  {
+    id: "side-lane-ennemis-absents",
+    titre: "Seul en voie de côté",
+    situation: "Il est 22 minutes. Tu farmes une vague au top, seul. Sur la minimap, tu ne vois que 2 ennemis, au bot. Ta vague approche de la tour adverse.",
+    question: "Que fais-tu ?",
+    options: [
+      {
+        texte: "Je continue à pousser jusqu'à la tour, elle est presque à moi.",
+        correct: false,
+        explication: "Trois ennemis peuvent t'attendre en brousse. Un mid fragile seul loin de son équipe est une proie facile."
+      },
+      {
+        texte: "Je prends les sbires sans dépasser le milieu de la voie, puis je reviens vers mon équipe.",
+        correct: true,
+        explication: "Tu gardes l'or de la vague sans t'exposer. Trois ennemis invisibles, c'est un piège possible."
+      },
+      {
+        texte: "J'entre dans la jungle adverse pour poser des wards seul.",
+        correct: false,
+        explication: "Entrer seul dans une zone sans vision quand trois ennemis manquent, c'est la mort évitable typique."
+      }
+    ],
+    aRetenir: "Plus il manque d'ennemis sur la minimap, moins tu avances en voie de côté."
+  },
+  {
+    id: "mia-vague-poussee",
+    titre: "MIA pendant que tu pousses",
+    situation: "Ta vague pousse vers la tour adverse. Ton bot ping MIA : le support et le jungler adverses ont disparu. Tu n'as pas de ward dans la rivière.",
+    question: "Comment réagis-tu ?",
+    options: [
+      {
+        texte: "Je recule de mon côté de la rivière et je finis de farmer à distance.",
+        correct: true,
+        explication: "Deux ennemis disparus peuvent venir au mid. Reculer te met hors de portée et tu perds au pire quelques sbires."
+      },
+      {
+        texte: "J'ignore le ping, ils vont sûrement au dragon.",
+        correct: false,
+        explication: "Tu n'en sais rien. Un ping MIA ignoré est la cause la plus courante des ganks réussis."
+      },
+      {
+        texte: "Je m'avance pour finir la vague plus vite sous leur tour.",
+        correct: false,
+        explication: "Sous leur tour, tu es loin de chez toi et sans vision : la pire position face à deux ennemis invisibles."
+      }
+    ],
+    aRetenir: "Ping MIA = recule d'abord, réfléchis ensuite. Quelques sbires perdus valent moins qu'une mort."
+  },
+  {
+    id: "kill-pv-bas",
+    titre: "Kill gagné, vie presque vide",
+    situation: "Tu viens de tuer le mid adverse mais il te reste très peu de vie. Ta vague est au milieu de la voie. Le jungler adverse n'a pas été vu depuis une minute.",
+    question: "Que fais-tu ?",
+    options: [
+      {
+        texte: "Je vais taper les plaques de sa tour.",
+        correct: false,
+        explication: "Avec si peu de vie, le jungler adverse peut te tuer en quelques coups. Ton kill serait annulé."
+      },
+      {
+        texte: "Je rentre à la base tout de suite pour dépenser l'or du kill.",
+        correct: true,
+        explication: "Ton adversaire est mort, tu ne perds presque rien en voie. Tu reviens plus fort et en pleine vie."
+      },
+      {
+        texte: "Je reste farmer en voie, je n'ai rien à craindre.",
+        correct: false,
+        explication: "Le jungler adverse est invisible. Rester bas en vie, c'est lui offrir un kill gratuit."
+      }
+    ],
+    aRetenir: "Après un kill, si tu es bas en vie, rentre. Un kill ne vaut que si tu ne meurs pas juste après."
+  },
+  {
+    id: "retard-en-voie",
+    titre: "En retard dans la voie",
+    situation: "Il est 9 minutes. Tu es mort deux fois, ton adversaire a un objet d'avance. Sa vague pousse vers ta tour.",
+    question: "Comment joues-tu ?",
+    options: [
+      {
+        texte: "Je cherche un all-in pour récupérer mon retard.",
+        correct: false,
+        explication: "Avec un objet de retard, l'all-in tourne presque toujours en sa faveur. Tu lui donnerais encore plus d'avance."
+      },
+      {
+        texte: "Je farme sous ma tour, j'évite les échanges et je préviens mon jungler.",
+        correct: true,
+        explication: "Ta tour t'aide à farmer en sécurité. Tu limites l'écart, et ton jungler peut profiter d'un adversaire qui s'avance."
+      },
+      {
+        texte: "Je quitte ma voie pour aller aider le top.",
+        correct: false,
+        explication: "Ta vague mourrait sous ta tour et tu prendrais encore plus de retard en or et en expérience."
+      }
+    ],
+    aRetenir: "En retard : farme en sécurité, évite les échanges et attends l'aide ou ton power spike."
+  },
+  {
+    id: "objet-contre-assassins-ad",
+    titre: "Trois assassins physiques",
+    situation: "Tu joues Ahri. L'équipe adverse a trois menaces qui font des dégâts physiques et sautent sur toi en combat. Tu as fini ton premier objet.",
+    question: "Quel objet ajoutes-tu en priorité ?",
+    options: [
+      {
+        texte: "Le Sablier de Zhonya.",
+        correct: true,
+        explication: "Il donne de l'armure et un actif qui te rend intouchable quelques secondes. Idéal contre des assassins physiques qui plongent sur toi."
+      },
+      {
+        texte: "Le Voile de la banshee.",
+        correct: false,
+        explication: "Il protège surtout contre les dégâts magiques. Ici, la menace est physique."
+      },
+      {
+        texte: "La Coiffe de Rabadon, pour faire encore plus de dégâts.",
+        correct: false,
+        explication: "Plus de dégâts ne servent à rien si tu meurs avant d'avoir lancé tes sorts."
+      }
+    ],
+    aRetenir: "Regarde d'où viennent les dégâts adverses : armure contre le physique, résistance magique contre le magique."
+  },
+  {
+    id: "objet-anti-soin",
+    titre: "L'équipe adverse se soigne beaucoup",
+    situation: "L'équipe adverse a un support qui soigne et un combattant qui récupère beaucoup de vie en combat. Tes dégâts ne suffisent plus à les tuer.",
+    question: "Que changes-tu dans ton achat ?",
+    options: [
+      {
+        texte: "J'achète des potions en plus.",
+        correct: false,
+        explication: "Les potions te soignent toi. Elles ne réduisent pas les soins adverses."
+      },
+      {
+        texte: "J'achète un objet d'anti-soin, comme le Morellonomicon.",
+        correct: true,
+        explication: "L'anti-soin réduit les soins des ennemis que tu touches. Tes dégâts redeviennent suffisants pour finir tes cibles."
+      },
+      {
+        texte: "Je ne change rien, mes dégâts finiront par suffire.",
+        correct: false,
+        explication: "Tant que leurs soins compensent tes dégâts, ils gagnent les combats longs. Il faut répondre avec un objet."
+      }
+    ],
+    aRetenir: "Beaucoup de soins en face = anti-soin tôt. Un seul membre de l'équipe peut suffire à l'apporter."
+  },
+  {
+    id: "timer-dragon-annonce",
+    titre: "Le dragon vient d'être pris",
+    situation: "Il est 10 minutes. L'équipe adverse vient de prendre le dragon. Un nouveau dragon apparaît 5 minutes après.",
+    question: "Que fais-tu de cette information ?",
+    options: [
+      {
+        texte: "Rien, mon jungler s'en occupe.",
+        correct: false,
+        explication: "Ton jungler a beaucoup à suivre. Si personne n'annonce le timer, ton équipe arrivera en retard."
+      },
+      {
+        texte: "J'annonce « dragon à 15 min » dans le chat et je prépare ma vague et ma vision vers 14 min.",
+        correct: true,
+        explication: "Le timer annoncé aide toute l'équipe. Une minute de préparation te permet d'arriver en avance avec ta vague poussée."
+      },
+      {
+        texte: "Je vais attendre devant la fosse dès maintenant.",
+        correct: false,
+        explication: "Cinq minutes d'attente, c'est beaucoup d'or et d'expérience perdus en voie."
+      }
+    ],
+    aRetenir: "Objectif pris = note l'heure, annonce le retour, prépare-toi une minute avant."
+
   }
 ]

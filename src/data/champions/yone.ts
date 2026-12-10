@@ -36,19 +36,19 @@ export const yone: Champion = {
     },
     {
       touche: "Z",
-      nom: "Fente de l'esprit",
+      nom: "Fendoir spirituel",
       resume: "Taillade en cône devant toi qui inflige des dégâts et te donne un bouclier si tu touches un champion.",
       conseil: "Utilise-le au milieu d'un échange pour encaisser la riposte grâce au bouclier.",
     },
     {
       touche: "E",
-      nom: "Âme libérée",
+      nom: "Libération spirituelle",
       resume: "Yone quitte son corps et avance sous forme d'esprit. À la fin, il revient à son corps et inflige une partie des dégâts infligés pendant l'effet.",
       conseil: "Avant d'engager, repère où se trouve ton corps : c'est là que tu reviendras. Tu peux réactiver le sort pour revenir plus tôt.",
     },
     {
       touche: "R",
-      nom: "Sceau du destin",
+      nom: "Destin scellé",
       resume: "Yone fonce en ligne, frappe tous les ennemis sur son passage et les attire vers son point d'arrivée en les projetant en l'air.",
       conseil: "Vise plusieurs ennemis alignés, ou un carry isolé. Enchaîne immédiatement avec ton combo.",
     },

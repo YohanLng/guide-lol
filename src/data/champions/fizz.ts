@@ -25,8 +25,8 @@ export const fizz: Champion = {
     {
       touche: "P",
       nom: "Combattant agile",
-      resume: "Fizz traverse les unités et subit moins de dégâts des attaques de base.",
-      conseil: "Ce passif t'aide à tenir en voie contre les champions qui frappent surtout avec leurs attaques de base.",
+      resume: "Fizz traverse les unités et subit un peu moins de dégâts.",
+      conseil: "Ce passif t'aide à tenir en voie et te permet de traverser les sbires pour coller ou fuir ta cible.",
     },
     {
       touche: "A",
@@ -36,19 +36,19 @@ export const fizz: Champion = {
     },
     {
       touche: "Z",
-      nom: "Trident de pierre marine",
+      nom: "Trident marin",
       resume: "Tes attaques font saigner la cible. À l'activation, ta prochaine attaque est renforcée.",
       conseil: "Active-le juste avant une attaque de base pour un échange court, ou pour achever un sbire de canon.",
     },
     {
       touche: "E",
-      nom: "Farceur",
+      nom: "Joueur / Filou",
       resume: "Fizz saute sur son trident et devient intouchable un court instant, puis retombe en infligeant des dégâts. Il peut réactiver pour se déplacer à nouveau.",
       conseil: "C'est ton sort le plus précieux. Utilise-le pour esquiver un sort clé adverse, pas juste pour faire des dégâts.",
     },
     {
       touche: "R",
-      nom: "Appât à requin",
+      nom: "Pêche au gros",
       resume: "Fizz lance un poisson qui s'accroche au premier champion touché (ou tombe au sol). Après un délai, un requin surgit et projette les ennemis en l'air.",
       conseil: "Plus le poisson voyage loin, plus le requin est gros. Lance-le de loin sur une cible qui ne peut pas l'esquiver.",
     },
