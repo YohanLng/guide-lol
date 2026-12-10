@@ -1,4 +1,4 @@
-import { useId } from 'react'
+import { useId, useState } from 'react'
 import type { CategorieObjet } from '../data'
 import { Sparkles, Footprints, Wand2, Swords, Shield, Crosshair, HeartHandshake, Puzzle, Flag, Skull } from 'lucide-react'
 
@@ -78,5 +78,30 @@ export function Logo() {
       <path d="M9 31 L31 9" stroke="url(#lg)" strokeWidth="3" strokeLinecap="round" />
       <circle cx="20" cy="20" r="4" fill="#f0d595" />
     </svg>
+  )
+}
+
+/**
+ * Portrait officiel Riot (Data Dragon). Dimensions réservées avant chargement, chargement différé hors écran,
+ * et repli sur le blason si l'image ne charge pas (hors ligne, version retirée…).
+ */
+export function Portrait({ riot, nom, url, taille = 64, couleur = '#d8b46a', prioritaire = false, className = '' }: {
+  riot: string; nom: string; url: string; taille?: number; couleur?: string; prioritaire?: boolean; className?: string
+}) {
+  const [echec, setEchec] = useState<string | null>(null)
+  if (echec === riot) return <span className={'portrait portrait-repli ' + className} style={{ width: taille, height: taille }}><Blason nom={nom} couleur={couleur} taille={taille} /></span>
+  return (
+    <span className={'portrait ' + className} style={{ width: taille, height: taille, ['--accent-portrait' as string]: couleur }}>
+      <img
+        src={url}
+        alt=""
+        width={taille}
+        height={taille}
+        loading={prioritaire ? 'eager' : 'lazy'}
+        decoding="async"
+        draggable={false}
+        onError={() => setEchec(riot)}
+      />
+    </span>
   )
 }

@@ -97,7 +97,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'bottes-sorcier',
-    nom: 'Chaussures du sorcier',
+    nom: 'Chaussures de sorcier',
     categorie: 'Bottes',
     cout: 1100,
     stats: ['+12 pénétration magique', '+45 vitesse de déplacement'],
@@ -108,7 +108,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'bottes-lucidite',
-    nom: 'Bottes ioniennes de lucidité',
+    nom: 'Bottes de lucidité',
     categorie: 'Bottes',
     cout: 900,
     stats: ['+10 accélération de compétence', '+45 vitesse de déplacement'],
@@ -130,7 +130,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'bottes-acier',
-    nom: 'Coques en acier renforcé (Plated Steelcaps)',
+    nom: 'Coques en acier',
     categorie: 'Bottes',
     cout: 1200,
     stats: ['+25 armure', '+45 vitesse de déplacement'],
@@ -141,7 +141,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'jambieres-berserker',
-    nom: 'Jambières du berserker',
+    nom: 'Jambières du berzerker',
     categorie: 'Bottes',
     cout: 1100,
     stats: ['+25 % vitesse d’attaque', '+45 vitesse de déplacement'],
@@ -154,7 +154,7 @@ export const objets: Objet[] = [
   // ───────────── Mage ─────────────
   {
     id: 'ceinture-hextech',
-    nom: 'Ceinture-roquette hextech',
+    nom: 'Ceinture-roquette Hextech',
     categorie: 'Mage',
     cout: 2600,
     stats: ['+70 puissance', '+350 PV', '+15 accélération de compétence'],
@@ -165,7 +165,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'compagnon-luden',
-    nom: 'Compagnon de Luden',
+    nom: 'Écho de Luden',
     categorie: 'Mage',
     cout: 2750,
     stats: ['+90 puissance', '+600 mana', '+20 accélération de compétence'],
@@ -242,7 +242,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'malignance',
-    nom: 'Malignance',
+    nom: 'Malfaisance',
     categorie: 'Mage',
     cout: 2700,
     stats: ['+80 puissance', '+600 mana', '+20 accélération de compétence'],
@@ -285,7 +285,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'propulsion-cosmique',
-    nom: 'Propulsion cosmique',
+    nom: 'Volonté cosmique',
     categorie: 'Mage',
     cout: 3000,
     stats: ['+70 puissance', '+350 PV', '+25 accélération de compétence', '+4 % vitesse de déplacement'],
@@ -296,7 +296,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'tempete',
-    nom: 'Tempête (Stormsurge)',
+    nom: 'Onde orageuse',
     categorie: 'Mage',
     cout: 2800,
     stats: ['+90 puissance', '+10 pénétration magique', '+6 % vitesse de déplacement'],
@@ -317,7 +317,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'sceptre-rylai',
-    nom: 'Sceptre de cristal de Rylai',
+    nom: 'Sceptre de Rylai',
     categorie: 'Mage',
     cout: 2600,
     stats: ['+65 puissance', '+400 PV'],
@@ -351,7 +351,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'shiv-statikk',
-    nom: 'Poignard de Statikk (Statikk Shiv)',
+    nom: 'Poignard de Statikk',
     categorie: 'Tireur',
     cout: 2900,
     stats: ['+45 dégâts d’attaque', '+30 % vitesse d’attaque', '+4 % vitesse de déplacement'],
@@ -417,7 +417,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'lame-navori',
-    nom: 'Tremblelame Navori (Navori Flickerblade)',
+    nom: 'Tremblelame navori',
     categorie: 'Tireur',
     cout: 2650,
     stats: ['+40 % vitesse d’attaque', '+25 % chances de coup critique', '+4 % vitesse de déplacement'],
@@ -450,7 +450,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'pourfendeur-kraken',
-    nom: 'Pourfendeur de Kraken',
+    nom: 'Tueur de krakens',
     categorie: 'Tireur',
     cout: 3100,
     stats: ['+45 dégâts d’attaque', '+40 % vitesse d’attaque', '+4 % vitesse de déplacement'],
@@ -507,25 +507,14 @@ export const objets: Objet[] = [
   },
   {
     id: 'codex-diabolique',
-    nom: 'Codex diabolique',
+    nom: 'Codex méphitique',
     categorie: 'Composant',
     cout: 850,
     stats: ['+25 puissance', '+10 accélération de compétence'],
     effet: 'Aucun effet : composant de plusieurs objets de mage.',
     pourQui: 'Les mages qui veulent relancer leurs sorts plus souvent.',
-    quandAcheter: 'Au retour pour avancer un objet comme Malignance ou Fléau de liche (selon sa recette du patch).',
+    quandAcheter: 'Au retour pour avancer un objet comme Malfaisance ou Fléau de liche (selon sa recette du patch).',
     champions: ['ahri', 'fizz'],
-  },
-  {
-    id: 'sablier-brise',
-    nom: 'Chronomètre (Stopwatch)',
-    categorie: 'Composant',
-    cout: 750,
-    stats: ['Aucune statistique'],
-    effet: 'Actif à usage unique : stase de 2,5 secondes, comme le Sablier de Zhonya. Une fois utilisé, il devient un chronomètre brisé qui sert encore de composant.',
-    pourQui: 'Les mages qui craignent un assassin ou une ultime précise.',
-    quandAcheter: 'Au premier retour contre un assassin qui peut te tuer d’un combo (Zed, Talon). Il évolue ensuite en Sablier de Zhonya.',
-    champions: ['fizz', 'ahri'],
   },
   {
     id: 'orbe-oubli',
@@ -540,7 +529,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'brassard-chercheur',
-    nom: 'Brassard du chercheur',
+    nom: 'Protège-bras du savant',
     categorie: 'Composant',
     cout: 1600,
     stats: ['+45 puissance', '+25 armure'],
@@ -677,7 +666,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'appel-bourreau',
-    nom: 'Appel du bourreau',
+    nom: 'Marque du bourreau',
     categorie: 'Composant',
     cout: 800,
     stats: ['Dégâts d’attaque'],
@@ -688,7 +677,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'manteau-nullite',
-    nom: 'Manteau de nullité magique',
+    nom: 'Cape de néant',
     categorie: 'Composant',
     cout: 400,
     stats: ['Résistance magique'],
@@ -699,7 +688,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'armure-tissu',
-    nom: 'Armure de tissu',
+    nom: 'Armure d’étoffe',
     categorie: 'Composant',
     cout: 300,
     stats: ['Armure'],
@@ -707,5 +696,45 @@ export const objets: Objet[] = [
     pourQui: 'Tout le monde, contre un mid AD (Zed, Talon, Yone…).',
     quandAcheter: 'Au retour avec peu d’or contre un assassin AD. Elle sert ensuite de composant pour des objets d’armure (selon les recettes du patch).',
     champions: ['fizz', 'yone', 'ahri'],
+  },
+  {
+    id: 'tresor-mondes',
+    nom: 'Trésor des mondes',
+    categorie: 'Départ',
+    cout: 400,
+    stats: ['+200 PV', '+75 % régénération de base des PV', '+75 % régénération de base du mana', '+5 or toutes les 10 s'],
+    effet: 'L’objet de départ des supports : il te rapporte de l’or sans prendre les sbires, s’améliore gratuitement plus tard et finit par poser des balises camouflées (4 charges).',
+    pourQui: 'Les supports, comme Lux support.',
+    quandAcheter: 'Au tout début de la partie, si tu joues support.',
+  },
+  {
+    id: 'compagnon-jungle',
+    nom: 'Compagnon de jungle',
+    categorie: 'Départ',
+    cout: 450,
+    stats: ['Renforce Châtiment'],
+    effet: 'Trois choix officiels : Bébé Chardent (ton attaque ou sort renforcé brûle et ralentit), Bébé Saute-nuages (vitesse dans les hautes herbes) ou Bébé Ixamandre (bouclier hors combat). Il grandit avec les monstres tués.',
+    pourQui: 'Tous les junglers, comme Gwen jungle.',
+    quandAcheter: 'Au tout début de la partie, avec Châtiment.',
+  },
+  {
+    id: 'dent-nashor',
+    nom: 'Dent de Nashor',
+    categorie: 'Mage',
+    cout: 2900,
+    stats: ['+80 puissance', '+50 % vitesse d’attaque', '+15 accélération de compétence'],
+    effet: 'Tes attaques infligent des dégâts magiques bonus à l’impact.',
+    pourQui: 'Les champions qui frappent souvent avec des attaques de base et de la puissance, comme Gwen.',
+    quandAcheter: 'En premier objet quand tes attaques font une grande partie de tes dégâts.',
+  },
+  {
+    id: 'createur-failles',
+    nom: 'Créateur de failles',
+    categorie: 'Mage',
+    cout: 3100,
+    stats: ['+70 puissance', '+350 PV', '+15 accélération de compétence'],
+    effet: 'Plus le combat contre des champions dure, plus tu infliges de dégâts (jusqu’à +8 %), puis tu gagnes de l’omnivampirisme. Tu gagnes aussi de la puissance selon tes PV bonus.',
+    pourQui: 'Les combattants à puissance qui restent longtemps au contact, comme Gwen.',
+    quandAcheter: 'Quand tes combats durent plusieurs secondes et que tu as besoin de PV.',
   },
 ]

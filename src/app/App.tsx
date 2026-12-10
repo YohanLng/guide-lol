@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { Search, Star } from 'lucide-react'
-import { PATCH, champions, dictionnaire, objets, progression, zones } from '../data'
+import { PATCH, dictionnaire, objets, progression, zones } from '../data'
+import { championParId, rolePrincipal } from '../data/guides'
+import { estRole, roleParId } from '../data/roles'
 import { lien, useRoute } from '../lib/router'
 import { useFavoris } from '../lib/stockage'
 import { Accueil, SECTIONS } from '../screens/Accueil'
@@ -9,7 +11,7 @@ import { Carte } from '../screens/Carte'
 import { Carnet } from '../screens/Carnet'
 import { Dictionnaire, FicheTerme } from '../screens/Dictionnaire'
 import { Favoris, resoudreFavori } from '../screens/Favoris'
-import { GuideChampion, ListeGuides } from '../screens/Guides'
+import { GuideChampion, ListeGuides, analyserGuide } from '../screens/Guides'
 import { NonTrouve } from '../screens/NonTrouve'
 import { Etape, Macro, Progression } from '../screens/Progression'
 import { Recherche } from '../ui/Recherche'
@@ -17,10 +19,13 @@ import { Logo } from '../ui/visuels'
 import { Separateur } from '../ui/ornements'
 
 function Ecran({ route }: { route: string[] }) {
-  const [s, a, b, c] = route
+  const [s, a, b] = route
+  const reste = route.slice(2)
   switch (s) {
     case undefined: return <Accueil />
-    case 'guides': return a ? <GuideChampion id={a} onglet={b} cible={c} /> : <ListeGuides />
+    case 'guides':
+      if (a === 'categorie') return estRole(b) ? <ListeGuides categorie={b} /> : <NonTrouve quoi="cette catégorie" />
+      return a ? <GuideChampion id={a} reste={reste} /> : <ListeGuides />
     case 'dictionnaire': return a ? <FicheTerme id={a} /> : <Dictionnaire />
     case 'catalogue':
       if (a === 'runes' || a === 'sorts') return <Catalogue onglet={a} />
@@ -35,13 +40,18 @@ function Ecran({ route }: { route: string[] }) {
   return <NonTrouve />
 }
 
-function titrePage([s, a, b, c]: string[]): string {
+function titrePage([s, a, b, c, ...rest]: string[]): string {
   const fin = ' · Guide LoL'
   if (!s) return 'Guide LoL · mid'
+  if (s === 'guides' && a === 'categorie') return (b && b in roleParId ? `${roleParId[b as keyof typeof roleParId].nom} · Guides` : 'Introuvable') + fin
   if (s === 'guides' && a) {
-    const ch = champions.find((x) => x.id === a)
+    const ch = championParId(a)
     if (!ch) return 'Introuvable' + fin
-    return (b === 'matchups' && c ? `${ch.nom} contre ${c}` : `${ch.nom} mid`) + fin
+    const g = analyserGuide([b, c, ...rest])
+    const role = g.role ?? rolePrincipal(ch)
+    const nomRole = role ? ' ' + roleParId[role].court.toLowerCase() : ''
+    const adversaire = g.onglet === 'matchups' ? g.cible[g.cible.length - 1] : undefined
+    return (adversaire ? `${ch.nom}${nomRole} contre ${adversaire}` : `${ch.nom}${nomRole}`) + fin
   }
   if (s === 'dictionnaire' && a) return (dictionnaire.find((x) => x.id === a)?.terme ?? 'Introuvable') + fin
   if (s === 'catalogue' && a && a !== 'runes' && a !== 'sorts') return (objets.find((x) => x.id === a)?.nom ?? 'Introuvable') + fin
@@ -73,7 +83,8 @@ export function App() {
   const section = route[0]
   const principal = useRef<HTMLElement>(null)
   const nbFavoris = favoris.filter((f) => resoudreFavori(f)).length
-  const cleEcran = section === 'carte' ? 'carte' : route.join('/')
+  // Catalogue des guides : même écran pour toutes les catégories (pas de remontage ni d'apparition rejouée).
+  const cleEcran = section === 'carte' ? 'carte' : section === 'guides' && (!route[1] || (route[1] === 'categorie' && estRole(route[2]))) ? 'guides-liste' : route.join('/')
   return (
     <>
       <a href="#/" className="evitement" onClick={(e) => { e.preventDefault(); principal.current?.focus() }}>Aller au contenu</a>
@@ -100,7 +111,7 @@ export function App() {
       <footer className="pied">
         <Separateur className="pied-orn" />
         Guide LoL · patch de référence {PATCH} · valeurs indicatives, le jeu fait foi.<br />
-        Guide de fan non officiel. League of Legends est une marque de Riot Games, Inc. ; ce site n'est ni approuvé ni sponsorisé par Riot Games. Visuels originaux (aucune image du jeu).
+        Guide de fan non officiel. League of Legends est une marque de Riot Games, Inc. ; ce site n'est ni approuvé ni sponsorisé par Riot Games. Portraits et données des champions : Data Dragon (Riot Games), utilisés pour un site de fan gratuit ; ils restent la propriété de Riot Games. Les autres visuels sont originaux.
       </footer>
       <nav className="nav-bas" aria-label="Sections (mobile)">
         {SECTIONS.map((x) => (

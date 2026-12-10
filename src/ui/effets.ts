@@ -138,7 +138,7 @@ export function useApparition(ref: RefObject<HTMLElement | null>) {
           obs.disconnect()
         }
       },
-      { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0 },
     )
     obs.observe(el)
     return () => {

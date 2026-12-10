@@ -156,3 +156,64 @@ export interface SortInvocateur {
   conseil: string
   recharge?: string // indicatif
 }
+
+// ---------- Catalogue de tous les champions et variantes par rôle ----------
+
+export type RoleId = 'top' | 'jungle' | 'mid' | 'bot' | 'support'
+export type NiveauRole = 'principal' | 'secondaire' | 'niche'
+
+/** Entrée générée depuis Data Dragon (identité) et Meraki Analytics (rôles) : src/data/generes/roster.json */
+export interface ChampionCatalogue {
+  id: string // identifiant Riot en minuscules, ex. "monkeyking" pour Wukong
+  riot: string // identifiant Riot exact, sert aux portraits : "MonkeyKing"
+  cle: string
+  nom: string // nom français officiel
+  titre: string
+  classes: string[] // classes Riot (Mage, Fighter…)
+  difficulteRiot: number | null // difficulté officielle Riot, de 1 à 10 (0 ou null : non renseignée)
+  roles: { role: RoleId; niveau: NiveauRole; taux?: number }[]
+}
+
+export interface CompetencesOfficielles {
+  resume: string
+  passif: { nom: string; description: string }
+  sorts: { nom: string; description: string; recharge: string }[] // ordre A, Z, E, R
+}
+
+/** Source d'une recommandation. Rang, région et échantillon uniquement si la source les donne. */
+export interface SourceRecommandation {
+  type: 'analyse' | 'statistique'
+  libelle: string
+  rang?: string
+  region?: string
+  echantillon?: string
+}
+
+/** Informations communes d'un champion, rédigées par le guide (en plus des données officielles). */
+export interface BaseRedigee {
+  id: string
+  couleur: string
+  pitch: string
+  forces: string[]
+  faiblesses: string[]
+  conseilsSorts?: Partial<Record<Sort['touche'], string>> // conseil d'utilisation par touche
+}
+
+/** Conseils qui changent selon le rôle. */
+export interface Variante {
+  champion: string
+  role: RoleId
+  enBref: string // ce que le champion fait dans ce rôle
+  ordreCompetences: string
+  sortsInvocateur: string[]
+  runes: Runes[]
+  builds: Build[]
+  objectifsDebut: string[]
+  phases: PhaseDeJeu[]
+  combos?: Combo[]
+  matchups: Matchup[]
+  erreursFrequentes?: string[]
+  exercices?: string[]
+  sources: SourceRecommandation[]
+  aCompleter?: string[] // ce qui manque encore dans la variante
+}

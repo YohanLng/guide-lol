@@ -60,9 +60,9 @@ export const ahri: Champion = {
       nom: "Électrocution (agressive)",
       principale: "Domination",
       cle: "Électrocution",
-      lignes: ["Goût du sang", "Collection de globes oculaires", "Chasseur ultime"],
+      lignes: ["Goût du sang", "Souvenirs épouvantables", "Chasseur ultime"],
       secondaire: "Sorcellerie",
-      lignesSecondaires: ["Bande de mana", "Transcendance"],
+      lignesSecondaires: ["Ruban de mana", "Transcendance"],
       fragments: ["Force adaptative", "Force adaptative", "PV croissants"],
       pourquoi:
         "Ton combo E > A > Z déclenche facilement Électrocution. Chasseur ultime réduit le temps de recharge de ton ultime.",
@@ -71,9 +71,9 @@ export const ahri: Champion = {
       nom: "Comète arcanique (poke)",
       principale: "Sorcellerie",
       cle: "Comète arcanique",
-      lignes: ["Bande de mana", "Transcendance", "Brûlure"],
+      lignes: ["Ruban de mana", "Transcendance", "Brûlure"],
       secondaire: "Inspiration",
-      lignesSecondaires: ["Livraison de biscuits", "Perspicacité cosmique"],
+      lignesSecondaires: ["Livraison de biscuits", "Savoir cosmique"],
       fragments: ["Force adaptative", "Force adaptative", "PV croissants"],
       pourquoi:
         "Pour un matchup difficile où tu veux toucher l’adversaire de loin avec ton A sans prendre de risques.",

@@ -1,40 +1,26 @@
 import { ArrowRight, BookOpen, Library, Map, Swords, TrendingUp } from 'lucide-react'
-import { champions, dictionnaire, objets, PATCH, progression, zones } from '../data'
+import { dictionnaire, objets, PATCH, progression, zones } from '../data'
 import { lien } from '../lib/router'
 import { CarteChampion } from './Guides'
 import { useAvancement } from './Progression'
 import { useProgression } from '../lib/stockage'
 import { CarteFaille } from '../ui/CarteFaille'
 import { aller } from '../lib/router'
-import { useRef, type ReactNode } from 'react'
-import { useAimant, useApparition, useHalo } from '../ui/effets'
+import { useRef } from 'react'
+import { useHalo } from '../ui/effets'
+import { Apparition, BoutonAimant } from '../ui/animes'
+import { catalogue, variantes } from '../data/guides'
 import { Coins, Losange, TitreSection } from '../ui/ornements'
 
-/** Lien en forme de bouton, avec effet magnétique : la zone cliquable reste fixe, seul le contenu bouge. */
-function BoutonAimant({ href, principal, children }: { href: string; principal?: boolean; children: ReactNode }) {
-  const ref = useRef<HTMLAnchorElement>(null)
-  useAimant(ref)
-  return (
-    <a ref={ref} href={href} className={'aimant' + (principal ? ' principal' : '')}>
-      <span className="aimant-contenu">{children}</span>
-    </a>
-  )
-}
-
-/** Section qui apparaît en douceur à son entrée à l'écran ; ses cartes arrivent l'une après l'autre. */
-function Apparition({ children, className = '' }: { children: ReactNode; className?: string }) {
-  const ref = useRef<HTMLElement>(null)
-  useApparition(ref)
-  return <section ref={ref} className={'apparition ' + className}>{children}</section>
-}
-
 export const SECTIONS = [
-  { id: 'guides', nom: 'Guides', icone: Swords, texte: 'Fizz, Yone et Ahri : sorts, builds, combos, matchups.' },
+  { id: 'guides', nom: 'Guides', icone: Swords, texte: `Les ${catalogue.length} champions par rôle, des guides détaillés et leurs matchups.` },
   { id: 'dictionnaire', nom: 'Dictionnaire', icone: BookOpen, texte: `${dictionnaire.length} termes du jargon expliqués simplement.` },
   { id: 'catalogue', nom: 'Catalogue', icone: Library, texte: `${objets.length} objets, les runes et les sorts d'invocateur.` },
   { id: 'carte', nom: 'Carte', icone: Map, texte: `${zones.length} zones cliquables de la Faille.` },
   { id: 'progression', nom: 'Progression', icone: TrendingUp, texte: `${progression.length} étapes, des exercices et des scénarios de macro.` },
 ] as const
+
+const guidesDetailles = catalogue.filter((c) => variantes.some((v) => v.champion === c.id))
 
 export function Accueil() {
   const av = useAvancement()
@@ -49,7 +35,7 @@ export function Accueil() {
           <div className="surtitre"><Losange /> Guide mid · patch {PATCH}</div>
           <h1>Progresse au mid, <span>une notion à la fois.</span></h1>
           <p className="discret" style={{ fontSize: '1.12rem', maxWidth: 560 }}>
-            Des guides clairs pour Fizz, Yone et Ahri, le vocabulaire du jeu, les objets, la carte et un parcours d'exercices pour passer de débutant à joueur solide.
+            Des fiches pour tous les champions, rangées par rôle, des guides détaillés, le vocabulaire du jeu, les objets, la carte et un parcours d'exercices pour passer de débutant à joueur solide.
           </p>
           <div className="ligne" style={{ marginTop: 18, gap: 6 }}>
             <BoutonAimant principal href={lien('progression', prochaine?.id ?? '')}>
@@ -85,9 +71,9 @@ export function Accueil() {
       </Apparition>
 
       <Apparition>
-      <TitreSection>Tes champions</TitreSection>
-      <div className="grille grille-3">
-        {champions.map((c, i) => <CarteChampion key={c.id} c={c} rang={i} />)}
+      <TitreSection>Guides détaillés</TitreSection>
+      <div className="grille grille-cat">
+        {guidesDetailles.map((c, i) => <CarteChampion key={c.id} c={c} rang={i} />)}
       </div>
       </Apparition>
     </div>

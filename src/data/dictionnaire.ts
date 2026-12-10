@@ -504,7 +504,7 @@ export const dictionnaire: TermeDictionnaire[] = [
     terme: 'Armure',
     categorie: 'Statistiques',
     definition: 'Réduit les dégâts physiques que tu subis.',
-    exemple: 'Contre un Zed ou un Talon en mid, un peu d’armure (Brassard du chercheur, Sablier de Zhonya) change tout.',
+    exemple: 'Contre un Zed ou un Talon en mid, un peu d’armure (Protège-bras du savant, Sablier de Zhonya) change tout.',
     voirAussi: ['resistance-magique', 'ad', 'penetration'],
   },
   {
@@ -519,7 +519,7 @@ export const dictionnaire: TermeDictionnaire[] = [
     terme: 'Pénétration',
     categorie: 'Statistiques',
     definition: 'Permet d’ignorer une partie de l’armure ou de la résistance magique de la cible. Tu fais donc plus de dégâts aux cibles résistantes.',
-    exemple: 'Les Chaussures du sorcier et le Bâton du vide donnent de la pénétration magique.',
+    exemple: 'Les Chaussures de sorcier et le Bâton du vide donnent de la pénétration magique.',
     voirAussi: ['letalite', 'armure', 'resistance-magique'],
   },
   {

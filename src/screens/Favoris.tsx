@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { Star, Trash2 } from 'lucide-react'
-import { champions, dictionnaire, objets, progression, scenarios, zones } from '../data'
+import { dictionnaire, objets, progression, scenarios, zones } from '../data'
+import { championParId, groupesMatchups, joueRole, lireCleMatchup } from '../data/guides'
+import { roleParId } from '../data/roles'
 import { lien } from '../lib/router'
 import { slug } from '../lib/texte'
 import { useFavoris } from '../lib/stockage'
@@ -12,14 +14,21 @@ export function resoudreFavori(cle: string): Fav | null {
   const [type, id] = [cle.slice(0, cle.indexOf(':')), cle.slice(cle.indexOf(':') + 1)]
   switch (type) {
     case 'champion': {
-      const c = champions.find((x) => x.id === id)
+      // Un seul favori par champion, partagé par toutes ses variantes de rôle.
+      const c = championParId(id)
       return c ? { cle, type: 'Champion', titre: c.nom, href: lien('guides', c.id) } : null
     }
     case 'matchup': {
-      const [cid, adv] = id.split('/')
-      const c = champions.find((x) => x.id === cid)
-      const m = c?.matchups.find((x) => slug(x.adversaire) === adv)
-      return c && m ? { cle, type: 'Matchup', titre: `${c.nom} contre ${m.adversaire}`, href: lien('guides', c.id, 'matchups', m.adversaire) } : null
+      const k = lireCleMatchup(id)
+      const c = k && championParId(k.champion)
+      if (!k || !c || !joueRole(c, k.role)) return null
+      const e = groupesMatchups(c, k.role).flatMap((g) => g.entrees).find((x) => x.role === k.roleAdv && slug(x.adversaire.nom) === k.adversaire)
+      if (!e) return null
+      const duo = k.role === 'bot' || k.role === 'support'
+      const href = k.role === 'mid' && e.analyse
+        ? lien('guides', c.id, 'matchups', e.adversaire.nom) // adresse historique
+        : lien('guides', c.id, k.role, 'matchups', ...(duo ? [e.role] : []), e.adversaire.nom)
+      return { cle, type: 'Matchup', titre: `${c.nom} contre ${e.adversaire.nom} (${roleParId[k.role].court})`, href }
     }
     case 'terme': {
       const t = dictionnaire.find((x) => x.id === id)

@@ -31,6 +31,9 @@ export function useRoute(): string[] {
       setRoute(nouvelle)
       // Sur la carte, changer de zone ne fait pas remonter la page
       if (nouvelle[0] === 'carte' && ancienne[0] === 'carte') return
+      // Changer de catégorie de guides ne fait pas remonter la page non plus
+      const liste = (r: string[]) => r[0] === 'guides' && (!r[1] || r[1] === 'categorie')
+      if (liste(nouvelle) && liste(ancienne)) return
       const cible = positions.get(window.location.hash.slice(1)) ?? 0
       requestAnimationFrame(() => window.scrollTo({ top: cible }))
     }

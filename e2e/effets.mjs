@@ -62,7 +62,7 @@ await v('Carte du hero cliquable sous le halo (zone → page Carte)', async () =
   ok(p.url().includes('#/carte/'), p.url()); await p.goBack(); await p.waitForTimeout(500)
 })
 await v('Inclinaison Fizz : s’incline, bouton favori séparé, lien ouvre le guide', async () => {
-  const cadre = p.locator('.carte-champion').first(); await cadre.scrollIntoViewIfNeeded(); await p.waitForTimeout(700)
+  const cadre = p.locator('.carte-champion[data-champion=fizz]'); await cadre.scrollIntoViewIfNeeded(); await p.waitForTimeout(700)
   const r = await cadre.boundingBox()
   await p.mouse.move(r.x + r.width * 0.8, r.y + r.height * 0.2); await p.mouse.move(r.x + r.width * 0.85, r.y + r.height * 0.15); await p.waitForTimeout(250)
   const rx = await cadre.evaluate(e => e.style.getPropertyValue('--rx')); ok(rx && rx !== '0.00deg', 'rx ' + rx)
@@ -73,7 +73,7 @@ await v('Inclinaison Fizz : s’incline, bouton favori séparé, lien ouvre le g
   await fav.click()
   await p.mouse.move(5, 5); await p.waitForTimeout(700)
   ok(!(await cadre.evaluate(e => e.classList.contains('incline'))), 'pas revenue au repos')
-  await cadre.locator('a.tuile h2').click(); await p.waitForTimeout(400); ok(p.url().includes('#/guides/fizz'), p.url())
+  await cadre.locator('a.tuile .carte-cat-nom').click(); await p.waitForTimeout(400); ok(p.url().includes('#/guides/fizz'), p.url())
 })
 await v('Fiche Fizz : barre sticky, ornements, onglets non masqués au défilement', async () => {
   await p.goto(base + '#/guides/fizz/matchups'); await p.waitForTimeout(600)

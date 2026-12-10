@@ -7,7 +7,7 @@ ceinture-hextech, compagnon-luden, flamme-ombre, sablier-zhonya, coiffe-rabadon,
 voile-banshee, fleau-liche, malignance, morellonomicon, mejai, ange-seraphin, propulsion-cosmique,
 tempete, lame-infinie, lame-ruinee, shiv-statikk, soif-de-sang, danse-de-la-mort, ange-gardien,
 arc-bouclier, rappel-mortel, lame-navori, terminus, sterak,
-composants : tome-ampli, baguette-explosive, lame-longue, cape-agilite, codex-diabolique, sablier-brise
+composants : tome-ampli, baguette-explosive, lame-longue, cape-agilite, codex-diabolique
 
 ## Dictionnaire (src/data/dictionnaire.ts doit contenir au minimum ces ids)
 last-hit, cs, vague, freeze, slow-push, fast-push, crash, reset-vague, recall, roam, gank, ward,

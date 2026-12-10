@@ -60,12 +60,12 @@ export const fizz: Champion = {
       nom: "Électrocution (standard)",
       principale: "Domination",
       cle: "Électrocution",
-      lignes: ["Impact soudain", "Collection de globes oculaires", "Chasseur ultime"],
+      lignes: ["Ruée offensive", "Souvenirs épouvantables", "Chasseur ultime"],
       secondaire: "Sorcellerie",
-      lignesSecondaires: ["Bande de mana", "Transcendance"],
+      lignesSecondaires: ["Ruban de mana", "Transcendance"],
       fragments: ["Force adaptative", "Force adaptative", "PV croissants"],
       pourquoi:
-        "Ton combo touche la cible trois fois très vite : Électrocution se déclenche dès la troisième touche (elle a ensuite un temps de recharge). Impact soudain renforce tes dégâts juste après ton saut.",
+        "Ton combo touche la cible trois fois très vite : Électrocution se déclenche dès la troisième touche (elle a ensuite un temps de recharge). Ruée offensive renforce tes dégâts juste après ton saut.",
     },
   ],
   builds: [

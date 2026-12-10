@@ -71,12 +71,12 @@ await verif('2b. Format court #guides--yone', async () => {
 await verif('2c. Onglet Matchups puis fiche matchup', async () => {
   await aller(page, '#/guides/ahri')
   await page.locator('nav.onglets a', { hasText: 'Matchups' }).click()
-  await page.waitForFunction(() => location.hash === '#/guides/ahri/matchups')
+  await page.waitForFunction(() => /^#\/guides\/ahri\/(mid\/)?matchups$/.test(location.hash))
   const tuile = page.locator('a.tuile[href*="/matchups/"]').first()
-  const titre = (await tuile.locator('h3').textContent()).trim()
+  const titre = (await tuile.locator('.ligne-adv-nom').textContent()).trim()
   await tuile.click()
-  await page.locator('h2', { hasText: titre }).waitFor()
-  attendre(/#\/guides\/ahri\/matchups\/.+/.test(await page.evaluate(() => location.hash)), 'URL de fiche matchup inattendue')
+  await page.locator('h2', { hasText: 'Ahri contre ' + titre }).waitFor()
+  attendre(/#\/guides\/ahri\/(mid\/)?matchups\/.+/.test(await page.evaluate(() => location.hash)), 'URL de fiche matchup inattendue')
 })
 await verif('2d. Lien direct #/guides/ahri/matchups/Zed', async () => {
   await aller(page, '#/guides/ahri/matchups/Zed')
@@ -196,10 +196,12 @@ await verif('6. Carte : clic zone fosse-baron → panneau, URL #/carte/fosse-bar
 })
 
 // 8. Visuels (PC)
-await verif('8a. Visuels : blason et carte SVG rendus (taille > 0)', async () => {
+await verif('8a. Visuels : portrait officiel et carte SVG rendus (taille > 0)', async () => {
   await aller(page, '#/guides/fizz')
-  const blason = await page.getByRole('img', { name: 'Blason de Fizz' }).boundingBox()
-  attendre(blason && blason.width > 0 && blason.height > 0, 'blason non rendu')
+  const img = page.locator('.portrait-fiche img')
+  await page.waitForFunction(() => document.querySelector('.portrait-fiche img')?.complete)
+  const p = await img.evaluate((e) => ({ w: e.naturalWidth, src: e.src }))
+  attendre(p.w > 0 && p.src.endsWith('/Fizz.png'), 'portrait non rendu ' + JSON.stringify(p))
   await aller(page, '#/carte')
   const carte = await page.locator('svg.carte-faille').boundingBox()
   attendre(carte && carte.width > 50 && carte.height > 50, 'carte non rendue')

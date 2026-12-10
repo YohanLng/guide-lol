@@ -1,7 +1,7 @@
 import { normaliser } from './texte'
 
 export interface Resultat {
-  type: 'Champion' | 'Matchup' | 'Terme' | 'Objet' | 'Rune' | 'Sort' | 'Zone' | 'Étape' | 'Scénario'
+  type: 'Champion' | 'Guide' | 'Matchup' | 'Terme' | 'Objet' | 'Rune' | 'Sort' | 'Zone' | 'Étape' | 'Scénario'
   titre: string
   sousTitre: string
   lien: string
@@ -34,6 +34,7 @@ export function chercher(index: Resultat[], requete: string, max = 40): Resultat
       else s += 1
     }
     if (r.type === 'Champion') s += 5
+    if (mots.length > 1 && r.titreNorm === mots.join(' ')) s += 200 // titre exact sur plusieurs mots (« gwen jungle »)
     scores.push({ r, s })
   }
   return scores.sort((a, b) => b.s - a.s).slice(0, max).map((x) => x.r)
