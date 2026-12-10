@@ -41,10 +41,10 @@ export function Carnet() {
       <EnTeteSection surtitre="Progression · Carnet" titre="Carnet de parties">
         Après chaque partie, note tes morts évitables et tes vagues perdues. Le but : voir ces deux chiffres baisser. Gardé sur cet appareil.
       </EnTeteSection>
-      <div className="grille grille-3" style={{ marginBottom: 20 }}>
-        <div className="carte-verre"><div className="tres-discret">Parties notées</div><div style={{ fontSize: '2rem', fontWeight: 750 }}>{parties.length}</div></div>
-        <div className="carte-verre"><div className="tres-discret">Morts évitables (10 dernières)</div><div style={{ fontSize: '2rem', fontWeight: 750, color: 'var(--rouge)' }}>{moyenne('mortsEvitables')}</div></div>
-        <div className="carte-verre"><div className="tres-discret">Vagues perdues (10 dernières)</div><div style={{ fontSize: '2rem', fontWeight: 750, color: 'var(--laiton)' }}>{moyenne('vaguesPerdues')}</div></div>
+      <div className="grille" style={{ marginBottom: 20, gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 10 }}>
+        <div className="carte-verre" style={{ padding: 14 }}><div className="tres-discret">Parties notées</div><div style={{ fontSize: '1.6rem', fontWeight: 750 }}>{parties.length}</div></div>
+        <div className="carte-verre" style={{ padding: 14 }}><div className="tres-discret">Morts évitables (moy. 10 dern.)</div><div style={{ fontSize: '1.6rem', fontWeight: 750, color: 'var(--rouge)' }}>{moyenne('mortsEvitables')}</div></div>
+        <div className="carte-verre" style={{ padding: 14 }}><div className="tres-discret">Vagues perdues (moy. 10 dern.)</div><div style={{ fontSize: '1.6rem', fontWeight: 750, color: 'var(--laiton)' }}>{moyenne('vaguesPerdues')}</div></div>
       </div>
       <form
         className="carte-verre"

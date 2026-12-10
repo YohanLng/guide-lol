@@ -3,7 +3,7 @@ import { createRequire } from 'node:module'
 const { chromium, devices } = createRequire(import.meta.url)('playwright')
 const base = process.argv[2] ?? 'http://localhost:4173/'
 const dossier = process.argv[3] ?? 'e2e/captures'
-const pages = ['', '#/guides/fizz', '#/guides/ahri/matchups/Zed', '#/carte/fosse-baron', '#/catalogue', '#/progression', '#/dictionnaire/freeze', '#/progression/macro']
+const pages = (process.argv[4] ?? "").split(',').filter(Boolean).length ? process.argv[4].split(',') : ['', '#/guides/fizz', '#/guides/ahri/matchups/Zed', '#/carte/fosse-baron', '#/catalogue', '#/progression', '#/dictionnaire/freeze', '#/progression/macro']
 const b = await chromium.launch()
 for (const [nom, ctx] of [['pc', { viewport: { width: 1360, height: 900 } }], ['mobile', devices['iPhone 13']]]) {
   const c = await b.newContext(ctx)

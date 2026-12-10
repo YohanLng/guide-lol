@@ -1108,11 +1108,12 @@ export const dictionnaire: TermeDictionnaire[] = [
     voirAussi: ['sorts-invocateur', 'timer', 'flash-burn'],
   },
   {
-    id: 'bounty',
-    terme: 'Shutdown (prime)',
-    categorie: 'Général',
-    definition: 'L’or bonus que tu gagnes en tuant un ennemi qui a fait beaucoup de kills. Plus il a de kills, plus il vaut cher.',
-    voirAussi: ['prime', 'snowball'],
+    id: 'wave-clear',
+    terme: 'Wave clear (nettoyage de vague)',
+    categorie: 'Farm et vagues',
+    definition: 'La capacité d’un champion à tuer vite une vague de sbires avec ses sorts. Un bon wave clear permet de répondre vite à une vague qui arrive sur ta tour.',
+    exemple: 'Ahri nettoie bien les vagues avec son A ; c’est utile pour libérer du temps et roamer.',
+    voirAussi: ['vague', 'fast-push', 'priorite'],
   },
   {
     id: 'lane-state',
