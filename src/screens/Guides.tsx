@@ -5,6 +5,9 @@ import { slug } from '../lib/texte'
 import { BandeauCouverture, BoutonFavori, Difficulte, EnTeteSection, Fil } from '../ui/composants'
 import { Blason, IconeObjet } from '../ui/visuels'
 import { NonTrouve } from './NonTrouve'
+import { useRef } from 'react'
+import { useInclinaison } from '../ui/effets'
+import { Coins, Losange, Separateur } from '../ui/ornements'
 
 export function ListeGuides() {
   return (
@@ -22,9 +25,12 @@ export function ListeGuides() {
   )
 }
 
-export function CarteChampion({ c }: { c: Champion }) {
+export function CarteChampion({ c, rang = 0 }: { c: Champion; rang?: number }) {
+  const ref = useRef<HTMLDivElement>(null)
+  useInclinaison(ref)
   return (
-    <div className="tuile-cadre">
+    <div className="tuile-cadre carte-champion" ref={ref} style={{ ['--i' as string]: rang }}>
+    <span className="reflet" aria-hidden="true" />
     <a className="tuile" href={lien('guides', c.id)} style={{ ['--accent' as string]: c.couleur, padding: 22 }}>
       <Blason nom={c.nom} couleur={c.couleur} taille={68} />
       <h2 style={{ margin: '14px 0 2px' }}>{c.nom}</h2>
@@ -59,7 +65,7 @@ export function GuideChampion({ id, onglet = 'apercu', cible }: { id: string; on
       <header className="ligne" style={{ gap: 18, alignItems: 'center', marginBottom: 18 }}>
         <Blason nom={c.nom} couleur={c.couleur} taille={84} />
         <div style={{ flex: 1, minWidth: 200 }}>
-          <div className="surtitre" style={{ color: c.couleur }}>{c.role} · mid</div>
+          <div className="surtitre" style={{ color: c.couleur }}><Losange /> {c.role} · mid</div>
           <h1 style={{ marginBottom: 4 }}>{c.nom}</h1>
           <div className="ligne">
             <span className="discret">{c.titre}</span>
@@ -68,6 +74,7 @@ export function GuideChampion({ id, onglet = 'apercu', cible }: { id: string; on
         </div>
         <BoutonFavori cle={`champion:${c.id}`} libelle={c.nom} />
       </header>
+      <Separateur className="gauche" />
       <nav className="onglets" aria-label="Parties du guide">
         {ONGLETS.map((o) => (
           <a key={o.id} href={lien('guides', c.id, o.id)} className={ong === o.id ? 'actif' : ''} aria-current={ong === o.id ? 'page' : undefined}>
@@ -88,7 +95,8 @@ export function GuideChampion({ id, onglet = 'apercu', cible }: { id: string; on
 function Apercu({ c }: { c: Champion }) {
   return (
     <div className="grille" style={{ gap: 18 }}>
-      <div className="carte-verre">
+      <div className="carte-verre panneau-orne">
+        <Coins />
         <p style={{ fontSize: '1.08rem', margin: 0 }}>{c.pitch}</p>
       </div>
       <div className="grille grille-2">

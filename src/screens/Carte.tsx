@@ -5,6 +5,8 @@ import { aller, lien } from '../lib/router'
 import { BoutonFavori, EnTeteSection } from '../ui/composants'
 import { CarteFaille } from '../ui/CarteFaille'
 
+import { Coins } from '../ui/ornements'
+
 export function Carte({ id }: { id?: string }) {
   const z = zones.find((x) => x.id === id)
   const nomZone = (zid: string) => zones.find((x) => x.id === zid)?.nom ?? zid
@@ -19,7 +21,8 @@ export function Carte({ id }: { id?: string }) {
         Touche une zone de la carte pour savoir à quoi elle sert et ce qu'elle change pour toi au mid.
       </EnTeteSection>
       <div className="disposition-carte">
-        <div className="carte-verre" style={{ padding: 10 }}>
+        <div className="carte-verre panneau-orne" style={{ padding: 10 }}>
+          <Coins />
           <CarteFaille active={z?.id} onSelect={(zid) => aller('carte', zid)} nomZone={nomZone} />
           <p className="tres-discret" style={{ margin: '8px 6px 2px' }}>Carte schématique : proportions simplifiées.</p>
         </div>

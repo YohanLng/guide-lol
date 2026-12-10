@@ -14,6 +14,7 @@ import { NonTrouve } from '../screens/NonTrouve'
 import { Etape, Macro, Progression } from '../screens/Progression'
 import { Recherche } from '../ui/Recherche'
 import { Logo } from '../ui/visuels'
+import { Separateur } from '../ui/ornements'
 
 function Ecran({ route }: { route: string[] }) {
   const [s, a, b, c] = route
@@ -77,6 +78,7 @@ export function App() {
     <>
       <a href="#/" className="evitement" onClick={(e) => { e.preventDefault(); principal.current?.focus() }}>Aller au contenu</a>
       <header className="entete">
+        <span className="entete-filet" aria-hidden="true" />
         <div className="entete-int">
           <a className="logo" href={lien()} aria-label="Accueil du Guide LoL"><Logo /> Guide LoL</a>
           <nav className="nav-haut" aria-label="Sections">
@@ -96,6 +98,7 @@ export function App() {
         <Ecran route={route} />
       </main>
       <footer className="pied">
+        <Separateur className="pied-orn" />
         Guide LoL · patch de référence {PATCH} · valeurs indicatives, le jeu fait foi.<br />
         Guide de fan non officiel. League of Legends est une marque de Riot Games, Inc. ; ce site n'est ni approuvé ni sponsorisé par Riot Games. Visuels originaux (aucune image du jeu).
       </footer>

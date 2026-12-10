@@ -2,6 +2,7 @@ import { Star, Info, Check } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { couverture, type Difficulte as D } from '../data'
 import { useFavoris } from '../lib/stockage'
+import { Losange, Separateur } from './ornements'
 
 export function BoutonFavori({ cle, libelle }: { cle: string; libelle: string }) {
   const { estFavori, basculer } = useFavoris()
@@ -75,13 +76,14 @@ export function Case({ cochee, onClick, libelle }: { cochee: boolean; onClick: (
 
 export function EnTeteSection({ surtitre, titre, children, actions }: { surtitre: string; titre: string; children?: ReactNode; actions?: ReactNode }) {
   return (
-    <header style={{ marginBottom: 22 }}>
-      <div className="surtitre">{surtitre}</div>
+    <header className="entete-section">
+      <div className="surtitre"><Losange /> {surtitre}</div>
       <div className="ligne" style={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
         <h1 style={{ marginBottom: 8 }}>{titre}</h1>
         {actions}
       </div>
       {children && <p className="discret" style={{ maxWidth: 720, fontSize: '1.05rem' }}>{children}</p>}
+      <Separateur className="gauche" />
     </header>
   )
 }
