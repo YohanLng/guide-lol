@@ -7,6 +7,8 @@ export { dictionnaire } from './dictionnaire'
 export { progression } from './progression'
 export { scenarios } from './macro'
 export { zones } from './carte'
+export { runes } from './runes'
+export { sortsInvocateur } from './sorts-invocateur'
 export * from './types'
 
 export const champions: Champion[] = [fizz, yone, ahri]

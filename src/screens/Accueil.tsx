@@ -10,7 +10,7 @@ import { aller } from '../lib/router'
 export const SECTIONS = [
   { id: 'guides', nom: 'Guides', icone: Swords, texte: 'Fizz, Yone et Ahri : sorts, builds, combos, matchups.' },
   { id: 'dictionnaire', nom: 'Dictionnaire', icone: BookOpen, texte: `${dictionnaire.length} termes du jargon expliqués simplement.` },
-  { id: 'catalogue', nom: 'Catalogue', icone: Library, texte: `${objets.length} objets : à quoi ils servent et quand les acheter.` },
+  { id: 'catalogue', nom: 'Catalogue', icone: Library, texte: `${objets.length} objets, les runes et les sorts d'invocateur.` },
   { id: 'carte', nom: 'Carte', icone: Map, texte: `${zones.length} zones cliquables de la Faille.` },
   { id: 'progression', nom: 'Progression', icone: TrendingUp, texte: `${progression.length} étapes, des exercices et des scénarios de macro.` },
 ] as const

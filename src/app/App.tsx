@@ -21,7 +21,9 @@ function Ecran({ route }: { route: string[] }) {
     case undefined: return <Accueil />
     case 'guides': return a ? <GuideChampion id={a} onglet={b} cible={c} /> : <ListeGuides />
     case 'dictionnaire': return a ? <FicheTerme id={a} /> : <Dictionnaire />
-    case 'catalogue': return a ? <FicheObjet id={a} /> : <Catalogue />
+    case 'catalogue':
+      if (a === 'runes' || a === 'sorts') return <Catalogue onglet={a} />
+      return a ? <FicheObjet id={a} /> : <Catalogue />
     case 'carte': return <Carte id={a} />
     case 'progression':
       if (a === 'macro') return <Macro id={b} />

@@ -6,10 +6,11 @@ import { normaliser } from '../lib/texte'
 import { BandeauCouverture, BoutonFavori, EnTeteSection, Fil } from '../ui/composants'
 import { IconeObjet } from '../ui/visuels'
 import { NonTrouve } from './NonTrouve'
+import { ListeRunes, ListeSorts, OngletsCatalogue } from './CatalogueRunes'
 
 const CATS = ['Tous', ...Array.from(new Set(objets.map((o) => o.categorie)))]
 
-export function Catalogue() {
+export function Catalogue({ onglet = 'objets' }: { onglet?: 'objets' | 'runes' | 'sorts' }) {
   const [q, setQ] = useState('')
   const [cat, setCat] = useState('Tous')
   const [champ, setChamp] = useState('')
@@ -24,10 +25,16 @@ export function Catalogue() {
   }, [q, cat, champ, tri])
   return (
     <div className="page">
-      <EnTeteSection surtitre="Section 3 · Catalogue" titre="Objets du mid">
-        Ce que fait chaque objet, pour qui, et surtout quand l'acheter. Patch de référence {PATCH}.
+      <EnTeteSection surtitre="Section 3 · Catalogue" titre={onglet === 'objets' ? 'Objets du mid' : onglet === 'runes' ? 'Runes' : "Sorts d'invocateur"}>
+        {onglet === 'objets' && <>Ce que fait chaque objet, pour qui, et surtout quand l'acheter. Patch de référence {PATCH}.</>}
+        {onglet === 'runes' && <>Les clés de voûte et les runes utiles au mid, arbre par arbre. Les pages complètes sont dans chaque guide.</>}
+        {onglet === 'sorts' && <>Les deux sorts que tu choisis avant la partie, et lequel prendre au mid.</>}
       </EnTeteSection>
       <BandeauCouverture section="catalogue" />
+      <OngletsCatalogue actif={onglet} />
+      {onglet === 'runes' && <ListeRunes />}
+      {onglet === 'sorts' && <ListeSorts />}
+      {onglet === 'objets' && (<>
       <div className="champ-icone" style={{ marginBottom: 14 }}>
         <Search size={18} />
         <input className="champ" placeholder="Filtrer : pénétration, bouclier, Zhonya…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Filtrer le catalogue" />
@@ -51,6 +58,7 @@ export function Catalogue() {
       <div className="grille grille-3">
         {liste.map((o) => <TuileObjet key={o.id} o={o} />)}
       </div>
+      </>)}
     </div>
   )
 }

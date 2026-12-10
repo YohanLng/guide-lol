@@ -1,7 +1,7 @@
 import { normaliser } from './texte'
 
 export interface Resultat {
-  type: 'Champion' | 'Matchup' | 'Terme' | 'Objet' | 'Zone' | 'Étape' | 'Scénario'
+  type: 'Champion' | 'Matchup' | 'Terme' | 'Objet' | 'Rune' | 'Sort' | 'Zone' | 'Étape' | 'Scénario'
   titre: string
   sousTitre: string
   lien: string
