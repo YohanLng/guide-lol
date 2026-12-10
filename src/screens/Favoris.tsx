@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Star, Trash2 } from 'lucide-react'
 import { champions, dictionnaire, objets, progression, scenarios, zones } from '../data'
 import { lien } from '../lib/router'
@@ -46,6 +47,7 @@ export function resoudreFavori(cle: string): Fav | null {
 
 export function Favoris() {
   const { favoris, basculer } = useFavoris()
+  const [confirmer, setConfirmer] = useState(false)
   const liste = favoris.map(resoudreFavori).filter((x): x is Fav => x !== null)
   return (
     <div className="page" style={{ maxWidth: 860 }}>
@@ -66,8 +68,12 @@ export function Favoris() {
               <BoutonFavori cle={f.cle} libelle={f.titre} />
             </a>
           ))}
-          <button className="bouton-icone" style={{ justifySelf: 'start', marginTop: 10 }} onClick={() => { if (confirm('Retirer tous les favoris ?')) liste.forEach((f) => basculer(f.cle)) }}>
-            <Trash2 size={15} /> Tout retirer
+          <button className="bouton-icone" style={{ justifySelf: 'start', marginTop: 10 }} onClick={() => {
+            if (!confirmer) return setConfirmer(true)
+            liste.forEach((f) => basculer(f.cle))
+            setConfirmer(false)
+          }}>
+            <Trash2 size={15} /> {confirmer ? 'Confirmer : tout retirer' : 'Tout retirer'}
           </button>
         </div>
       )}
