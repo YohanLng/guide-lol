@@ -84,14 +84,14 @@ describe('matchups', () => {
   it('sens inverse proposé quand il existe', () => {
     const lux = championParId('lux')!
     const e = groupesMatchups(lux, 'mid')[0].entrees.find((x) => x.adversaire.id === 'fizz')!
-    expect(e.statut).toBe('a-documenter')
+    expect(e.statut).toBe('calcul')
     expect(e.inverse?.variante.champion).toBe('fizz')
   })
   it('jamais de statistique sans source', () => {
     const cv = couvertureGuides()
     expect(cv.statistiques).toBe(0)
     expect(cv.analyses).toBe(39)
-    expect(cv.aDocumenter).toBeGreaterThan(1000)
+    expect(cv.calcules).toBeGreaterThan(10000)
   })
 })
 

@@ -30,6 +30,7 @@ export const championsDuRole = (r: RoleId) => catalogue.filter((c) => joueRole(c
 export const aUnGuide = (id: string) => variantes.some((v) => v.champion === id)
 export { baseRedigee, varianteRedigee, variantes }
 
+export const iconeObjet = (id: string) => `https://ddragon.leagueoflegends.com/cdn/${metaCatalogue.version}/img/item/${id}.png`
 export const portrait = (riot: string) => `https://ddragon.leagueoflegends.com/cdn/${metaCatalogue.version}/img/champion/${riot}.png`
 
 /** Recherche par nom, insensible aux accents et à la ponctuation (« kai sa » trouve Kai'Sa). */
@@ -51,11 +52,11 @@ export function chargerCompetences() {
 }
 
 // ---------- matchups ----------
-export type StatutMatchup = 'analyse' | 'statistique' | 'a-documenter'
+export type StatutMatchup = 'analyse' | 'statistique' | 'calcul'
 export const STATUTS: Record<StatutMatchup, string> = {
   analyse: 'Analyse rédigée',
   statistique: 'Statistique sourcée',
-  'a-documenter': 'Données insuffisantes',
+  calcul: 'Analyse calculée',
 }
 
 export interface EntreeMatchup {
@@ -82,7 +83,7 @@ function entree(c: ChampionCatalogue, v: Variante | undefined, adv: ChampionCata
   return {
     adversaire: adv,
     role: roleAdv,
-    statut: analyse ? 'analyse' : 'a-documenter',
+    statut: analyse ? 'analyse' : 'calcul',
     analyse,
     inverse: vAdv && mInv ? { variante: vAdv, matchup: mInv } : undefined,
     rare: joueRole(adv, roleAdv)?.niveau === 'niche',
@@ -97,7 +98,7 @@ function liste(c: ChampionCatalogue, v: Variante | undefined, roleAdv: RoleId): 
       const x = championParNom(m.adversaire)
       if (x && !adv.includes(x)) adv.push(x)
     }
-  const ordre = { analyse: 0, statistique: 1, 'a-documenter': 2 }
+  const ordre = { analyse: 0, statistique: 1, calcul: 2 }
   return adv
     .map((a) => entree(c, v, a, roleAdv))
     .sort((a, b) => ordre[a.statut] - ordre[b.statut] || Number(a.rare) - Number(b.rare) || a.adversaire.nom.localeCompare(b.adversaire.nom, 'fr'))
@@ -163,12 +164,12 @@ export function lireCleMatchup(id: string): { champion: string; role: RoleId; ro
 export function couvertureGuides() {
   let variantesPossibles = 0
   let analyses = 0
-  let aDocumenter = 0
+  let calcules = 0
   for (const c of catalogue)
     for (const r of c.roles) {
       variantesPossibles++
       for (const g of groupesMatchups(c, r.role))
-        for (const e of g.entrees) e.statut === 'analyse' ? analyses++ : aDocumenter++
+        for (const e of g.entrees) e.statut === 'analyse' ? analyses++ : calcules++
     }
   return {
     champions: catalogue.length,
@@ -178,7 +179,7 @@ export function couvertureGuides() {
     variantesPossibles,
     analyses,
     statistiques: 0,
-    aDocumenter,
+    calcules,
   }
 }
 

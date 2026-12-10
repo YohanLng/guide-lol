@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Swords, ShieldAlert, Target, Dumbbell, Map, BookOpen, Sparkles, AlertTriangle, Search, X, Info, ArrowRight, FileText } from 'lucide-react'
-import { objets, type ChampionCatalogue, type CompetencesOfficielles, type Matchup, type RoleId, type Variante } from '../data'
+import { objets, type BaseRedigee, type ChampionCatalogue, type CompetencesOfficielles, type Matchup, type RoleId, type Variante } from '../data'
+import { chargerAnalyse, type Analyse, type ObjetRiot } from '../lib/analyse/charger'
+import type { ConseilCalcule, MatchupCalcule, Theme } from '../lib/analyse/matchup'
 import {
   aUnGuide, baseRedigee, catalogue, championParId, championsDuRole, chargerCompetences, cleMatchup, couvertureGuides, filtrerParNom,
-  analyserGuide, groupesMatchups, joueRole, metaCatalogue, portrait, rolePrincipal, rolesDe, STATUTS, varianteRedigee, type EntreeMatchup, type GroupeMatchups,
+  analyserGuide, groupesMatchups, iconeObjet, joueRole, metaCatalogue, portrait, rolePrincipal, rolesDe, STATUTS, varianteRedigee, type EntreeMatchup, type GroupeMatchups,
 } from '../data/guides'
 import { NIVEAUX, ROLES, estRole, roleParId } from '../data/roles'
 export { analyserGuide }
@@ -47,15 +49,15 @@ export function ListeGuides({ categorie: role }: { categorie?: RoleId }) {
         <div className="surtitre"><Losange /> Section 1 · Guides</div>
         <h1 style={{ marginBottom: 8 }}>Guides des champions</h1>
         <p className="discret" style={{ maxWidth: 720, fontSize: '1.05rem' }}>
-          Les {cv.champions} champions du patch {metaCatalogue.patch}, rangés par rôle. Chaque champion a une fiche de base ; les guides détaillés
-          ajoutent des conseils propres à chaque rôle.
+          Les {cv.champions} champions du patch {metaCatalogue.patch}, rangés par rôle. Chaque champion a une fiche complète par rôle : rédigée pour
+          quelques-uns, calculée à partir de son kit pour tous les autres.
         </p>
         <div className="ligne" style={{ gap: 6, marginTop: 6 }}>
           <BoutonAimant principal onClick={() => { champ.current?.focus(); champ.current?.scrollIntoView({ block: 'center' }) }}>
             <Search size={16} /> Chercher un champion
           </BoutonAimant>
           <BoutonAimant onClick={() => setDetailles(detailles === 'oui' ? 'non' : 'oui')} aria-pressed={detailles === 'oui'} aria-controls="grille-champions">
-            {detailles === 'oui' ? 'Voir toutes les fiches' : `Guides détaillés seulement (${cv.guidesDetailles})`}
+            {detailles === 'oui' ? 'Voir toutes les fiches' : `Guides rédigés seulement (${cv.guidesDetailles})`}
           </BoutonAimant>
         </div>
         <Separateur className="gauche" />
@@ -64,8 +66,8 @@ export function ListeGuides({ categorie: role }: { categorie?: RoleId }) {
       <div className="bandeau-partiel" role="note" data-testid="couverture">
         <Info size={18} style={{ flexShrink: 0, marginTop: 2 }} />
         <span>
-          <strong>Couverture réelle :</strong> {cv.guidesDetailles} guides détaillés ({cv.variantesRedigees} variantes de rôle sur {nf(cv.variantesPossibles)}),{' '}
-          {cv.analyses} matchups analysés, {nf(cv.aDocumenter)} encore à documenter.
+          <strong>Couverture réelle :</strong> {cv.guidesDetailles} guides rédigés ({cv.variantesRedigees} variantes de rôle) ; les {nf(cv.variantesPossibles - cv.variantesRedigees)}{' '}
+          autres variantes sont des fiches calculées depuis le kit. Matchups : {cv.analyses} analyses rédigées et {nf(cv.calcules)} analyses calculées, propres à chaque paire.
         </span>
       </div>
 
@@ -107,7 +109,7 @@ export function ListeGuides({ categorie: role }: { categorie?: RoleId }) {
           <div className="carte-verre vide" data-testid="etat-vide">
             <h2 style={{ marginTop: 0 }}>Aucun champion trouvé</h2>
             <p className="discret">
-              Aucun champion {detailles === 'oui' ? 'avec un guide détaillé ' : ''}ne correspond à « {q.trim()} » {role ? `en ${nomCategorie}` : 'dans la liste'}.
+              Aucun champion {detailles === 'oui' ? 'avec un guide rédigé ' : ''}ne correspond à « {q.trim()} » {role ? `en ${nomCategorie}` : 'dans la liste'}.
             </p>
             <div className="ligne">
               {q && <button type="button" className="bouton-icone" onClick={() => { setQ(''); champ.current?.focus() }}><X size={15} /> Effacer la recherche</button>}
@@ -123,8 +125,9 @@ export function ListeGuides({ categorie: role }: { categorie?: RoleId }) {
       </Apparition>
 
       <p className="tres-discret" style={{ marginTop: 26 }}>
-        Les champions sans guide détaillé ont une fiche de base : présentation et sorts officiels, repères du rôle clairement signalés comme
-        génériques, et la liste de leurs adversaires. Aucun taux de victoire n’est affiché : aucune source chiffrée n’a pu être vérifiée.
+        Les champions sans guide rédigé ont une fiche calculée : forces, faiblesses, conseils de sorts, plan de partie, erreurs et exercices déduits des
+        chiffres de leur kit (Data Dragon, Meraki Analytics), runes et objets choisis par le guide. Aucun taux de victoire n’est affiché : aucune source
+        chiffrée n’a pu être vérifiée.
       </p>
       <p className="tres-discret">
         Liste et portraits : Data Dragon {metaCatalogue.version} (Riot Games, patch {metaCatalogue.patch}). Rôles : taux de jeu par rôle publiés par{' '}
@@ -179,7 +182,7 @@ export function CarteChampion({ c, role, rang = 0 }: { c: ChampionCatalogue; rol
           <span className="tres-discret carte-cat-titre">{c.titre}</span>
           <ChipsRoles c={c} actif={role} />
           <span className={'etiquette ' + (detaille ? 'laiton' : '')}>
-            {detaille ? <><Sparkles size={12} /> Guide détaillé</> : <><FileText size={12} /> Fiche de base</>}
+            {detaille ? <><Sparkles size={12} /> Guide rédigé</> : <><FileText size={12} /> Fiche calculée</>}
           </span>
         </span>
       </a>
@@ -204,16 +207,40 @@ const ONGLETS: { id: string; nom: string; icone: typeof Swords; redige?: boolean
 export function GuideChampion({ id, reste = [] }: { id: string; reste?: (string | undefined)[] }) {
   const c = championParId(id)
   if (!c) return <NonTrouve quoi="ce champion" />
+  return <FicheChampion c={c} reste={reste} />
+}
+
+/** Données d'analyse (profils de kit, objets, moteurs) : undefined pendant le chargement, null en cas d'échec. */
+function useAnalyse(): Analyse | null | undefined {
+  const [a, setA] = useState<Analyse | null | undefined>(undefined)
+  useEffect(() => {
+    let actif = true
+    chargerAnalyse().then((x) => { if (actif) setA(x) }, () => { if (actif) setA(null) })
+    return () => { actif = false }
+  }, [])
+  return a
+}
+
+function FicheChampion({ c, reste }: { c: ChampionCatalogue; reste: (string | undefined)[] }) {
   const { role: demande, onglet, cible } = analyserGuide(reste)
   const role = demande ?? rolePrincipal(c)
-  const v = role ? varianteRedigee(c.id, role) : undefined
-  const b = baseRedigee(c.id)
+  const a = useAnalyse()
+  const vRedigee = role ? varianteRedigee(c.id, role) : undefined
+  const calc = useMemo(
+    () => (role && a && a.profils[c.id] && (!vRedigee || !baseRedigee(c.id)) ? a.fiche.calculerFiche(c, role, a.profils[c.id], a.profils) : undefined),
+    [a, c, role, vRedigee],
+  )
+  const v = vRedigee ?? calc?.variante
+  const b = baseRedigee(c.id) ?? calc?.base
+  const enCours = !vRedigee && !!role && a === undefined
   const couleur = couleurDe(c.id)
-  const disponibles = ONGLETS.filter((o) => !o.redige || v)
+  const disponibles = ONGLETS.filter((o) => !o.redige || v || enCours)
   const ong = onglet && disponibles.some((o) => o.id === onglet) ? onglet : 'apercu'
   const niveau = role ? joueRole(c, role)?.niveau : undefined
   const lienOnglet = (o: string) => (role ? lien('guides', c.id, role, o) : lien('guides', c.id, o))
   const difficulte = c.difficulteRiot && c.difficulteRiot > 0 ? c.difficulteRiot : null
+  const type = vRedigee ? 'Variante rédigée' : v ? 'Fiche calculée' : 'Fiche de base'
+  const attente = <p className="tres-discret" aria-busy="true">Calcul de la fiche à partir du kit…</p>
 
   return (
     <div className="page" style={{ ['--accent' as string]: couleur }}>
@@ -228,7 +255,7 @@ export function GuideChampion({ id, reste = [] }: { id: string; reste?: (string 
           <div className="ligne">
             <span className="discret">{c.titre}</span>
             {difficulte && <span className="etiquette" title="Difficulté indiquée par Riot dans Data Dragon">Difficulté Riot : {difficulte}/10</span>}
-            <span className={'etiquette ' + (v ? 'laiton' : '')} data-testid="type-fiche">{v ? 'Variante rédigée' : 'Fiche de base'}</span>
+            <span className={'etiquette ' + (v ? 'laiton' : '')} data-testid="type-fiche">{enCours ? 'Chargement…' : type}</span>
           </div>
         </div>
         <BoutonFavori cle={`champion:${c.id}`} libelle={c.nom} />
@@ -239,9 +266,8 @@ export function GuideChampion({ id, reste = [] }: { id: string; reste?: (string 
           {rolesDe(c).map((r) => {
             const actif = r.role === role
             const redige = !!varianteRedigee(c.id, r.role)
-            const garderOnglet = ong !== 'apercu' && (redige || !ONGLETS.find((o) => o.id === ong)?.redige)
             return (
-              <a key={r.role} href={lien('guides', c.id, r.role, ...(garderOnglet ? [ong] : []))} className={actif ? 'actif' : ''} aria-current={actif ? 'page' : undefined} data-role={r.role}>
+              <a key={r.role} href={lien('guides', c.id, r.role, ...(ong !== 'apercu' ? [ong] : []))} className={actif ? 'actif' : ''} aria-current={actif ? 'page' : undefined} data-role={r.role}>
                 <IconeRole role={r.role} />
                 <span>{roleParId[r.role].nom}</span>
                 <span className="choix-role-niveau">{NIVEAUX[r.niveau]}{redige ? ' · rédigé' : ''}</span>
@@ -262,45 +288,56 @@ export function GuideChampion({ id, reste = [] }: { id: string; reste?: (string 
       {demande && !niveau && (
         <div className="bandeau-partiel" role="note">
           <Info size={18} style={{ flexShrink: 0, marginTop: 2 }} />
-          <span>La source des rôles ne cite pas {c.nom} en {roleParId[demande].nom}. La fiche reste consultable, sans conseils propres à ce rôle.</span>
+          <span>La source des rôles ne cite pas {c.nom} en {roleParId[demande].nom}. La fiche reste consultable ; ses conseils sont calculés à partir du kit.</span>
         </div>
       )}
-      {ong === 'apercu' && <Apercu c={c} role={role} v={v} lienOnglet={lienOnglet} />}
-      {ong === 'sorts' && <Sorts c={c} v={v} />}
-      {ong === 'build' && v && <Build v={v} />}
-      {ong === 'plan' && v && <Plan v={v} />}
-      {ong === 'matchups' && role && <Matchups c={c} role={role} cible={cible} />}
+      {calc && !vRedigee && ong !== 'matchups' && (
+        <div className="bandeau-partiel" role="note" data-testid="bandeau-calcule">
+          <Info size={18} style={{ flexShrink: 0, marginTop: 2 }} />
+          <span>
+            Fiche calculée : les conseils sont déduits des chiffres du kit de {c.nom} (portées, recharges, contrôles, fuites, PV), comparés aux {nf(Object.keys(a?.profils ?? {}).length)} champions.
+            Runes et objets suivent une analyse rédigée du guide. Aucun taux de victoire.
+          </span>
+        </div>
+      )}
+      {ong === 'apercu' && <Apercu c={c} role={role} v={v} b={b} enCours={enCours} calcule={!!calc && !vRedigee} lienOnglet={lienOnglet} />}
+      {ong === 'sorts' && <Sorts c={c} v={v} b={b} redige={!!baseRedigee(c.id)} astuces={a?.profils[c.id]?.conseilsAllies} />}
+      {ong === 'build' && (v ? <Build v={v} objetsRiot={a?.objets} calcule={!vRedigee} /> : attente)}
+      {ong === 'plan' && (v ? <Plan v={v} /> : attente)}
+      {ong === 'matchups' && role && <Matchups c={c} role={role} cible={cible} a={a} />}
       {ong === 'matchups' && !role && <p className="discret">Aucun rôle documenté : la liste des adversaires ne peut pas être construite.</p>}
-      {ong === 'exercices' && v && <Exercices v={v} />}
-      <EtatFiche c={c} role={role} v={v} aBase={!!b} />
+      {ong === 'exercices' && (v ? <Exercices v={v} /> : attente)}
+      <EtatFiche c={c} role={role} v={v} aBase={!!b} calcule={!!calc} />
     </div>
   )
 }
 
-function EtatFiche({ c, role, v, aBase }: { c: ChampionCatalogue; role?: RoleId; v?: Variante; aBase: boolean }) {
+function EtatFiche({ c, role, v, aBase, calcule }: { c: ChampionCatalogue; role?: RoleId; v?: Variante; aBase: boolean; calcule: boolean }) {
   return (
     <aside className="etat-fiche" aria-label="Sources et état de la fiche" data-testid="etat-fiche">
       <h2 className="etat-fiche-titre">Sources et état de la fiche</h2>
       <ul className="puces tres-discret">
         <li>Nom, titre, portrait, sorts et recharges : Data Dragon {metaCatalogue.version} (Riot Games), patch {metaCatalogue.patch}.</li>
         <li>Rôles : {metaCatalogue.roles.source}, taux de jeu du patch {metaCatalogue.roles.patch} (aucun rang, région ni échantillon publiés).</li>
+        {calcule && <li>Profil du kit (contrôles, fuites, zones, notes sur 3) : Meraki Analytics (données jusqu’au patch 25.15), complétées par les descriptions Data Dragon pour les sorts plus récents.</li>}
         {v
           ? v.sources.map((s, i) => (
               <li key={i}>
-                Recommandations ({s.type === 'analyse' ? 'analyse rédigée' : 'statistique'}) : {s.libelle}
+                Recommandations ({s.type === 'analyse' ? (calcule ? 'calcul et analyse rédigée' : 'analyse rédigée') : 'statistique'}) : {s.libelle}
                 {s.rang && ` Rang : ${s.rang}.`}{s.region && ` Région : ${s.region}.`}{s.echantillon && ` Échantillon : ${s.echantillon}.`}
               </li>
             ))
-          : <li>Aucune recommandation rédigée pour {c.nom}{role ? ` en ${roleParId[role].nom}` : ''} : variante peu documentée.</li>}
-        {!aBase && <li>Forces, faiblesses et conseils de sorts : pas encore rédigés pour {c.nom}.</li>}
+          : <li>Aucune recommandation disponible pour {c.nom}{role ? ` en ${roleParId[role].nom}` : ''}.</li>}
+        {!aBase && <li>Forces, faiblesses et conseils de sorts : indisponibles pour {c.nom}.</li>}
         {v?.aCompleter && v.aCompleter.length > 0 && <li>À compléter : {v.aCompleter.join(' · ')}.</li>}
       </ul>
     </aside>
   )
 }
 
-function Apercu({ c, role, v, lienOnglet }: { c: ChampionCatalogue; role?: RoleId; v?: Variante; lienOnglet: (o: string) => string }) {
-  const b = baseRedigee(c.id)
+function Apercu({ c, role, v, b, enCours, calcule, lienOnglet }: {
+  c: ChampionCatalogue; role?: RoleId; v?: Variante; b?: BaseRedigee; enCours: boolean; calcule: boolean; lienOnglet: (o: string) => string
+}) {
   const comp = useCompetences(c.id)
   return (
     <div className="grille" style={{ gap: 18 }}>
@@ -308,9 +345,11 @@ function Apercu({ c, role, v, lienOnglet }: { c: ChampionCatalogue; role?: RoleI
         <Coins />
         {v ? <p style={{ fontSize: '1.08rem', margin: 0 }}>{v.enBref}</p> : <p style={{ fontSize: '1.02rem', margin: 0 }}>{comp?.resume ?? '…'}</p>}
         {v && b && <p className="discret" style={{ margin: '12px 0 0' }}>{b.pitch}</p>}
+        {calcule && comp?.resume && <p className="tres-discret" style={{ margin: '10px 0 0' }}>{comp.resume}</p>}
         {!v && <p className="tres-discret" style={{ margin: '10px 0 0' }}>Présentation officielle (Data Dragon).</p>}
       </div>
-      {!v && role && <PeuDocumentee c={c} role={role} />}
+      {enCours && <p className="tres-discret" aria-busy="true">Calcul de la fiche à partir du kit…</p>}
+      {!v && !enCours && role && <PeuDocumentee c={c} role={role} />}
       {b && (
         <div className="grille grille-2">
           <div className="carte-verre">
@@ -362,8 +401,8 @@ function PeuDocumentee({ c, role }: { c: ChampionCatalogue; role: RoleId }) {
     <div className="carte-verre peu-documentee" data-testid="peu-documentee">
       <h3 className="ligne" style={{ color: 'var(--laiton-2)' }}><Info size={18} /> Variante peu documentée</h3>
       <p className="discret">
-        Pas encore de runes, d’objets, de plan de partie ni de matchups rédigés pour {c.nom} en {r.nom}. Plutôt que des conseils génériques présentés
-        comme propres à {c.nom}, voici ce qui existe vraiment : les sorts officiels (onglet Sorts) et la liste des adversaires du rôle.
+        Le calcul de la fiche de {c.nom} en {r.nom} n’a pas pu être chargé (connexion interrompue ?). Recharge la page ; en attendant, voici ce qui existe
+        sans calcul : les sorts officiels (onglet Sorts) et la liste des adversaires du rôle.
       </p>
       {autres.length > 0 && (
         <p className="discret">
@@ -415,14 +454,21 @@ function SortsOfficiels({ id, conseils }: { id: string; conseils?: Partial<Recor
   )
 }
 
-function Sorts({ c, v }: { c: ChampionCatalogue; v?: Variante }) {
-  const b = baseRedigee(c.id)
+function Sorts({ c, v, b, redige, astuces }: { c: ChampionCatalogue; v?: Variante; b?: BaseRedigee; redige: boolean; astuces?: string[] }) {
   return (
     <div className="grille" style={{ gap: 18 }}>
       <p className="tres-discret" style={{ margin: 0 }}>
-        Descriptions et recharges officielles (Data Dragon). Touches en AZERTY.{b ? ' Les conseils sont rédigés par le guide.' : ' Pas encore de conseils rédigés pour ce champion.'}
+        Descriptions et recharges officielles (Data Dragon). Touches en AZERTY.
+        {redige ? ' Les conseils sont rédigés par le guide.' : b ? ' Les conseils sont calculés à partir du kit (contrôles, recharges, portées).' : ' Pas encore de conseils pour ce champion.'}
       </p>
       <SortsOfficiels id={c.id} conseils={b?.conseilsSorts} />
+      {astuces && astuces.length > 0 && (
+        <div className="carte-verre">
+          <h3>Astuces officielles de Riot</h3>
+          <ul className="puces">{astuces.map((x, i) => <li key={i}>{x}</li>)}</ul>
+          <p className="tres-discret" style={{ margin: 0 }}>Conseils publiés par Riot Games pour ce champion (Data Dragon).</p>
+        </div>
+      )}
       {v?.combos && v.combos.length > 0 && (
         <>
           <h2 style={{ marginTop: 10 }}>Combos</h2>
@@ -431,7 +477,7 @@ function Sorts({ c, v }: { c: ChampionCatalogue; v?: Variante }) {
               <div key={k.nom} className="carte-verre">
                 <div className="ligne" style={{ justifyContent: 'space-between' }}>
                   <h3 style={{ margin: 0 }}>{k.nom}</h3>
-                  <Difficulte niveau={k.difficulte} />
+                  {k.difficulte ? <Difficulte niveau={k.difficulte} /> : <span className="tres-discret">calculé</span>}
                 </div>
                 <div className="ligne" style={{ margin: '12px 0', gap: 6 }}>
                   {k.touches.split(/\s*[>→]\s*/).map((t, i, a) => (
@@ -451,27 +497,39 @@ function Sorts({ c, v }: { c: ChampionCatalogue; v?: Variante }) {
   )
 }
 
-function ListeObjets({ ids }: { ids: string[] }) {
+function ListeObjets({ ids, riot }: { ids: string[]; riot?: Record<string, ObjetRiot> }) {
   return (
     <div className="grille" style={{ gap: 8 }}>
       {ids.map((id, i) => {
         const o = objets.find((x) => x.id === id)
+        if (o)
+          return (
+            <a key={id + i} href={lien('catalogue', id)} className="ligne tuile" style={{ padding: 10, gap: 12 }}>
+              <IconeObjet nom={o.nom} categorie={o.categorie} taille={38} />
+              <span style={{ flex: 1 }}>{o.nom}</span>
+              <span className="tres-discret">{o.cout} or</span>
+            </a>
+          )
+        const r = riot?.[id]
         return (
-          <a key={id + i} href={lien('catalogue', id)} className="ligne tuile" style={{ padding: 10, gap: 12 }}>
-            {o ? <IconeObjet nom={o.nom} categorie={o.categorie} taille={38} /> : null}
-            <span style={{ flex: 1 }}>{o ? o.nom : id}</span>
-            {o && <span className="tres-discret">{o.cout} or</span>}
-          </a>
+          <div key={id + i} className="ligne tuile" style={{ padding: 10, gap: 12 }} title={r?.resume} data-objet={id}>
+            <img src={iconeObjet(id)} alt="" width={38} height={38} loading="lazy" style={{ borderRadius: 8, flexShrink: 0 }} />
+            <span style={{ flex: 1 }}>{r ? r.nom : `Objet ${id}`}</span>
+            {r && <span className="tres-discret">{r.cout} or</span>}
+          </div>
         )
       })}
     </div>
   )
 }
 
-function Build({ v }: { v: Variante }) {
+function Build({ v, objetsRiot, calcule }: { v: Variante; objetsRiot?: Record<string, ObjetRiot>; calcule: boolean }) {
   return (
     <div className="grille" style={{ gap: 18 }}>
       <h2>Runes</h2>
+      {v.runes.length === 0 && (
+        <p className="discret" data-testid="runes-a-completer">Runes et objets pas encore rédigés pour ce champion : suis la page recommandée par le client du jeu. Aucune page n’est inventée.</p>
+      )}
       <div className="grille grille-2">
         {v.runes.map((r) => (
           <div key={r.nom} className="carte-verre">
@@ -488,30 +546,35 @@ function Build({ v }: { v: Variante }) {
           </div>
         ))}
       </div>
-      <h2 style={{ marginTop: 10 }}>Objets</h2>
+      {v.builds.length > 0 && <h2 style={{ marginTop: 10 }}>Objets</h2>}
       <div className="grille grille-2">
         {v.builds.map((b) => (
           <div key={b.nom} className="carte-verre">
             <h3>{b.nom}</h3>
             <p className="discret">{b.quand}</p>
             <h4 className="tres-discret">Départ</h4>
-            <ListeObjets ids={b.objetsDepart} />
+            <ListeObjets ids={b.objetsDepart} riot={objetsRiot} />
             <h4 className="tres-discret" style={{ marginTop: 14 }}>Objets clés, dans l'ordre</h4>
-            <ListeObjets ids={b.objetsCoeur} />
-            <h4 className="tres-discret" style={{ marginTop: 14 }}>Bottes</h4>
-            <ListeObjets ids={[b.bottes]} />
+            <ListeObjets ids={b.objetsCoeur} riot={objetsRiot} />
+            {b.bottes && (
+              <>
+                <h4 className="tres-discret" style={{ marginTop: 14 }}>Bottes</h4>
+                <ListeObjets ids={[b.bottes]} riot={objetsRiot} />
+              </>
+            )}
             {b.situationnels.length > 0 && (
               <>
                 <h4 className="tres-discret" style={{ marginTop: 14 }}>Selon la partie</h4>
-                <ListeObjets ids={b.situationnels} />
+                <ListeObjets ids={b.situationnels} riot={objetsRiot} />
               </>
             )}
           </div>
         ))}
       </div>
       <p className="tres-discret">
-        Recommandations issues d’une analyse rédigée, sans taux de victoire ni échantillon. Noms officiels du patch {metaCatalogue.patch} ; coûts indicatifs, vérifie
-        dans la boutique en jeu.
+        {calcule
+          ? `Runes et objets choisis par le guide selon le style du champion et son rôle (connaissance du jeu rédigée), sans taux de victoire ni échantillon. Noms, coûts et icônes : Data Dragon ${metaCatalogue.version} (patch ${metaCatalogue.patch}).`
+          : `Recommandations issues d’une analyse rédigée, sans taux de victoire ni échantillon. Noms officiels du patch ${metaCatalogue.patch} ; coûts indicatifs, vérifie dans la boutique en jeu.`}
       </p>
     </div>
   )
@@ -555,7 +618,7 @@ const DUO = (r: RoleId) => r === 'bot' || r === 'support'
 const lienMatchup = (c: ChampionCatalogue, role: RoleId, e: EntreeMatchup) =>
   DUO(role) ? lien('guides', c.id, role, 'matchups', e.role, e.adversaire.nom) : lien('guides', c.id, role, 'matchups', e.adversaire.nom)
 
-function Matchups({ c, role, cible }: { c: ChampionCatalogue; role: RoleId; cible: string[] }) {
+function Matchups({ c, role, cible, a }: { c: ChampionCatalogue; role: RoleId; cible: string[]; a: Analyse | null | undefined }) {
   const groupes = useMemo(() => groupesMatchups(c, role), [c, role])
   const [q, setQ] = useState('')
   // Cible : [nom] (top, mid, jungle) ou [rôle adverse, nom] (bot, support). Les anciennes adresses n'ont que le nom.
@@ -564,7 +627,7 @@ function Matchups({ c, role, cible }: { c: ChampionCatalogue; role: RoleId; cibl
     const pareil = (e: EntreeMatchup) => slug(e.adversaire.nom) === slug(nom) || e.adversaire.id === nom.toLowerCase()
     const toutes = groupes.flatMap((g) => g.entrees)
     const e = toutes.find((x) => pareil(x) && (!roleAdv || x.role === roleAdv)) ?? toutes.find(pareil)
-    if (e) return <FicheMatchup c={c} role={role} e={e} groupe={groupes.find((g) => g.entrees.includes(e))!} />
+    if (e) return <FicheMatchup c={c} role={role} e={e} groupe={groupes.find((g) => g.entrees.includes(e))!} a={a} />
     return <NonTrouve quoi="ce matchup" />
   }
   const total = groupes.reduce((n, g) => n + g.entrees.length, 0)
@@ -573,13 +636,14 @@ function Matchups({ c, role, cible }: { c: ChampionCatalogue; role: RoleId; cibl
     <div className="grille" style={{ gap: 18 }}>
       <div className="carte-verre">
         <p className="discret" style={{ margin: 0 }}>
-          {roleParId[role].angleMatchup} Adversaires construits depuis le catalogue des rôles : {nf(total)} fiches, dont {analyses} avec une analyse rédigée.
-          Aucune statistique de victoire n’est affichée faute de source chiffrée accessible.
+          {roleParId[role].angleMatchup} Adversaires construits depuis le catalogue des rôles : {nf(total)} fiches, dont {analyses} avec une analyse rédigée ;
+          les autres sont calculées en comparant les deux kits (portées, recharges, contrôles, fuites, PV), donc propres à chaque paire. Aucune statistique de
+          victoire n’est affichée faute de source chiffrée accessible.
         </p>
         <div className="ligne" style={{ marginTop: 12 }}>
           <span className="statut analyse">{STATUTS.analyse}</span>
           <span className="statut statistique">{STATUTS.statistique} : aucune pour l’instant</span>
-          <span className="statut a-documenter">{STATUTS['a-documenter']}</span>
+          <span className="statut calcul">{STATUTS.calcul}</span>
         </div>
       </div>
       <label className="champ-icone">
@@ -628,9 +692,15 @@ function GroupeAdversaires({ c, role, g, q, effacer }: { c: ChampionCatalogue; r
   )
 }
 
-function FicheMatchup({ c, role, e, groupe }: { c: ChampionCatalogue; role: RoleId; e: EntreeMatchup; groupe: GroupeMatchups }) {
+function FicheMatchup({ c, role, e, groupe, a }: { c: ChampionCatalogue; role: RoleId; e: EntreeMatchup; groupe: GroupeMatchups; a: Analyse | null | undefined }) {
   const adv = e.adversaire
   const m = e.analyse
+  const calc = useMemo(
+    () => (!m && a && a.profils[c.id] && a.profils[adv.id]
+      ? a.matchup.calculerMatchup({ id: c.id, nom: c.nom, p: a.profils[c.id] }, { id: adv.id, nom: adv.nom, p: a.profils[adv.id] }, role, e.role)
+      : undefined),
+    [m, a, c, adv, role, e.role],
+  )
   const titre = `${c.nom} contre ${adv.nom}`
   return (
     <div className="grille" style={{ gap: 18 }}>
@@ -652,8 +722,12 @@ function FicheMatchup({ c, role, e, groupe }: { c: ChampionCatalogue; role: Role
           {m && <span className="ligne" style={{ gap: 6 }}><span className="tres-discret">Difficulté estimée par le guide :</span><Difficulte niveau={m.difficulte} /></span>}
         </div>
         {m && <p style={{ fontSize: '1.05rem', margin: '14px 0 0' }}>{m.resume}</p>}
+        {calc && <p style={{ fontSize: '1.05rem', margin: '14px 0 0' }} data-testid="resume-calcule">{calc.resume}</p>}
       </div>
-      {m ? <AnalyseMatchup m={m} /> : <MatchupADocumenter c={c} role={role} e={e} />}
+      {m ? <AnalyseMatchup m={m} />
+        : calc ? <MatchupCalculeVue c={c} e={e} m={calc} themes={a!.matchup.THEMES} />
+        : a === undefined ? <p className="tres-discret" aria-busy="true">Comparaison des deux kits…</p>
+        : <MatchupADocumenter c={c} role={role} e={e} />}
       {DUO(role) && (
         <div className="carte-verre">
           <h3>Le duo change le matchup</h3>
@@ -707,14 +781,94 @@ function AnalyseMatchup({ m }: { m: Matchup }) {
   )
 }
 
+function MatchupCalculeVue({ c, e, m, themes }: { c: ChampionCatalogue; e: EntreeMatchup; m: MatchupCalcule; themes: Record<Theme, string> }) {
+  const adv = e.adversaire
+  const parTheme = useMemo(() => {
+    // les conseils déjà affichés dans « À respecter », « Quand engager » et « Objets » ne sont pas répétés
+    const deja = new Set([...m.dangers, ...m.fenetres, m.objets ?? ''])
+    const t = new globalThis.Map<Theme, ConseilCalcule[]>()
+    for (const x of [...m.conseils].filter((c) => !deja.has(c.texte)).sort((p, q) => q.poids - p.poids)) t.set(x.theme, [...(t.get(x.theme) ?? []), x])
+    return [...t.entries()]
+  }, [m])
+  const COULEUR = { danger: 'var(--rouge)', fenetre: 'var(--vert)', info: 'var(--texte-2)' } as const
+  const SIGNE = { danger: 'Attention', fenetre: 'Fenêtre', info: 'Repère' } as const
+  return (
+    <div className="grille" style={{ gap: 18 }} data-testid="matchup-calcule">
+      <div className="carte-verre">
+        <h3>Niveaux 1 à 5</h3>
+        <p className="discret" style={{ margin: 0 }}>{m.niveaux1a5}</p>
+      </div>
+      <div className="grille grille-2">
+        <div className="carte-verre">
+          <h3 className="ligne" style={{ color: 'var(--rouge)' }}><ShieldAlert size={18} /> À respecter</h3>
+          <ul className="puces">{m.dangers.map((d, i) => <li key={i}>{d}</li>)}</ul>
+        </div>
+        <div className="carte-verre">
+          <h3 className="ligne" style={{ color: 'var(--vert)' }}><Target size={18} /> Quand engager</h3>
+          <ul className="puces">{m.fenetres.map((d, i) => <li key={i}>{d}</li>)}</ul>
+        </div>
+      </div>
+      {m.objets && (
+        <div className="carte-verre">
+          <h3>Ajustement d'objets</h3>
+          <p className="discret" style={{ margin: 0 }}>{m.objets}</p>
+        </div>
+      )}
+      {parTheme.length > 0 && <h2 style={{ margin: '6px 0 0' }}>Autres conseils, par thème</h2>}
+      <div className="grille grille-2">
+        {parTheme.map(([t, l]) => (
+          <div key={t} className="carte-verre" data-theme={t}>
+            <h3>{themes[t]}</h3>
+            <ul className="puces">
+              {l.map((x, i) => (
+                <li key={i}><strong style={{ color: COULEUR[x.type] }}>{SIGNE[x.type]} · </strong>{x.texte}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div className="carte-verre" style={{ overflowX: 'auto' }}>
+        <h3>Comparaison des kits</h3>
+        <table className="tableau-comparatif">
+          <thead><tr><th scope="col">Donnée</th><th scope="col">{c.nom}</th><th scope="col">{adv.nom}</th></tr></thead>
+          <tbody>
+            {m.comparatif.map((x) => (
+              <tr key={x.libelle}>
+                <th scope="row">{x.libelle}</th>
+                <td className={x.avantage === 'moi' ? 'avantage' : undefined}>{x.moi}</td>
+                <td className={x.avantage === 'lui' ? 'avantage' : undefined}>{x.lui}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="tres-discret" style={{ margin: '8px 0 0' }}>En surbrillance : la valeur favorable. Une donnée favorable ne veut pas dire que le matchup est gagné.</p>
+      </div>
+      {m.riotContre.length > 0 && (
+        <div className="carte-verre" data-testid="riot-contre">
+          <h3>Astuces officielles de Riot pour jouer contre {adv.nom}</h3>
+          <ul className="puces">{m.riotContre.map((x, i) => <li key={i}>{x}</li>)}</ul>
+        </div>
+      )}
+      <p className="tres-discret" style={{ margin: 0 }}>
+        Analyse calculée pour cette paire précise : chaque conseil compare un chiffre de {c.nom} à un chiffre de {adv.nom} (Data Dragon {metaCatalogue.version}, patch{' '}
+        {metaCatalogue.patch} ; profil des sorts : Meraki Analytics). Pas de difficulté chiffrée ni de taux de victoire.
+        {m.approximatif.length > 0 && ` Lu dans la description officielle, donc moins précis : ${m.approximatif.join(', ')}.`}
+      </p>
+      <p className="tres-discret" style={{ margin: 0 }}>
+        <a className="lien" href={lien('guides', adv.id, e.role)}>Voir la fiche de {adv.nom} <ArrowRight size={13} style={{ verticalAlign: '-2px' }} /></a>
+      </p>
+    </div>
+  )
+}
+
 function MatchupADocumenter({ c, role, e }: { c: ChampionCatalogue; role: RoleId; e: EntreeMatchup }) {
   return (
     <>
       <div className="carte-verre peu-documentee" data-testid="matchup-a-documenter">
-        <h3 className="ligne" style={{ color: 'var(--laiton-2)' }}><Info size={18} /> Données insuffisantes</h3>
+        <h3 className="ligne" style={{ color: 'var(--laiton-2)' }}><Info size={18} /> Comparaison indisponible</h3>
         <p className="discret" style={{ margin: 0 }}>
-          Aucune analyse rédigée ni statistique sourcée pour {c.nom} contre {e.adversaire.nom} en {roleParId[role].nom}. Pas de difficulté ni de conseil inventés :
-          voici les sorts officiels de {e.adversaire.nom}, avec leurs recharges, pour repérer toi-même les moments où il n’a plus son sort clé.
+          Les données de calcul de {c.nom} contre {e.adversaire.nom} en {roleParId[role].nom} n’ont pas pu être chargées. Pas de conseil inventé : voici les sorts
+          officiels de {e.adversaire.nom}, avec leurs recharges.
         </p>
       </div>
       <h3 style={{ margin: '4px 0 0' }}>Sorts de {e.adversaire.nom}</h3>

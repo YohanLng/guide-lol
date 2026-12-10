@@ -18,7 +18,7 @@ export interface Combo {
   nom: string
   touches: string // ex. "E > A > Z > R"
   quand: string // situation d'usage
-  difficulte: Difficulte
+  difficulte?: Difficulte // absente pour les combos calculés : aucune note inventée
 }
 
 export interface Build {

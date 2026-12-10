@@ -1,8 +1,10 @@
 // Met à jour la liste des champions (Data Dragon, officiel Riot) et leurs rôles (Meraki Analytics).
 // Usage : node scripts/maj-champions.mjs [version-data-dragon]   (sans argument : dernière version)
-// Écrit src/data/generes/roster.json (léger, chargé partout) et competences.json (chargé à la demande).
+// Écrit src/data/generes/roster.json (léger, chargé partout), competences.json et profils.json (chargés à la demande)
+// et riot.json (noms officiels des objets et des runes, pour vérifier les builds rédigés).
 import { execFileSync } from 'node:child_process'
 import { writeFileSync } from 'node:fs'
+import { construireProfils } from './profils.mjs'
 
 const lire = (url) => JSON.parse(execFileSync('curl', ['-sfL', '--max-time', '180', url], { maxBuffer: 64 << 20 }).toString())
 const DD = 'https://ddragon.leagueoflegends.com'
@@ -46,3 +48,24 @@ const meta = { version, patch: patchRiot, roles: { source: 'Meraki Analytics', p
 writeFileSync('src/data/generes/roster.json', JSON.stringify({ meta, champions: roster }) + '\n')
 writeFileSync('src/data/generes/competences.json', JSON.stringify(competences) + '\n')
 console.log(`${roster.length} champions, ${roster.filter((c) => !c.roles.length).length} sans rôle documenté`)
+
+// ---------- profils de kit (fiches et matchups calculés) ----------
+const completEn = lire(`${DD}/cdn/${version}/data/en_US/championFull.json`).data
+const { profils, inconnus } = construireProfils({ complet, completEn, meraki, version })
+writeFileSync('src/data/generes/profils.json', JSON.stringify({ meta: { version, patch: patchRiot }, profils }) + '\n')
+console.log(`${Object.keys(profils).length} profils ; sorts lus depuis la description Riot (absents de Meraki) : ${inconnus.join(', ') || 'aucun'}`)
+
+// ---------- objets et runes officiels (fr_FR) ----------
+const items = lire(`${DD}/cdn/${version}/data/fr_FR/item.json`).data
+const objets = {}
+for (const [id, o] of Object.entries(items)) {
+  if (!o.maps?.['11'] || !o.gold?.purchasable || o.requiredChampion || o.inStore === false || Number(id) >= 200000) continue
+  if (Object.values(objets).some((x) => x.nom === o.name)) continue
+  objets[id] = { nom: o.name, cout: o.gold.total, resume: propre(o.plaintext || '') }
+}
+const arbres = lire(`${DD}/cdn/${version}/data/fr_FR/runesReforged.json`)
+const runes = {}
+for (const a of arbres)
+  a.slots.forEach((s, i) => s.runes.forEach((r) => (runes[r.name] = { arbre: a.name, ligne: i, icone: r.icon })))
+writeFileSync('src/data/generes/riot.json', JSON.stringify({ version, objets, runes, arbres: arbres.map((a) => ({ nom: a.name, icone: a.icon })) }) + '\n')
+console.log(`${Object.keys(objets).length} objets, ${Object.keys(runes).length} runes`)

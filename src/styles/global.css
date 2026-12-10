@@ -400,7 +400,7 @@ button.aimant { background: none; border: 0; font: inherit; color: inherit; curs
 .statut { display: inline-flex; align-items: center; font-size: .7rem; font-weight: 650; padding: 2px 8px; border-radius: 999px; border: 1px solid; white-space: nowrap; }
 .statut.analyse { color: var(--vert); border-color: rgba(95,208,138,.4); background: rgba(95,208,138,.08); }
 .statut.statistique { color: var(--cyan); border-color: rgba(79,209,197,.4); background: rgba(79,209,197,.08); }
-.statut.a-documenter { color: var(--texte-3); border-color: var(--bord-fort); border-style: dashed; }
+.statut.calcul { color: var(--laiton-2); border-color: rgba(216,180,106,.4); background: rgba(216,180,106,.07); }
 .grille-adv { grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 10px; }
 .ligne-adv { display: flex; align-items: center; gap: 12px; padding: 10px 56px 10px 12px; }
 .tuile-cadre > .tuile.ligne-adv { padding-right: 56px; }
@@ -417,3 +417,8 @@ button.aimant { background: none; border: 0; font: inherit; color: inherit; curs
   .entete-guides p { font-size: .98rem !important; margin-bottom: 4px; }
   .entete-guides .aimant-contenu { height: 38px; padding: 0 14px; font-size: .92rem; }
 }
+.tableau-comparatif { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.tableau-comparatif th, .tableau-comparatif td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--bord-fort); }
+.tableau-comparatif thead th { color: var(--texte-3); font-weight: 600; font-size: .8rem; }
+.tableau-comparatif tbody th { font-weight: 500; color: var(--texte-2); }
+.tableau-comparatif td.avantage { color: var(--vert); font-weight: 650; }

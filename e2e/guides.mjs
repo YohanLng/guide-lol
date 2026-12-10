@@ -137,16 +137,17 @@ await v('Favoris existants (format V1) toujours résolus', async () => {
   await p.click('a.tuile:has-text("Fizz contre Zed")'); await p.waitForFunction(() => location.hash === '#/guides/fizz/matchups/Zed')
   await p.evaluate(() => localStorage.removeItem('guide-lol:favoris'))
 })
-await v('Matchups Lux support : carry et support séparés, recherche, fiche à documenter', async () => {
+await v('Matchups Lux support : carry et support séparés, recherche, analyse calculée', async () => {
   await aller(p, '#/guides/lux/support/matchups')
   ok(await p.isVisible('[data-testid=groupe-support]') && await p.isVisible('[data-testid=groupe-carry]'), 'groupes')
   await p.fill('[data-testid=recherche-adversaire]', 'ezreal')
   ok((await p.$$('[data-testid=groupe-carry] a.tuile')).length === 1, 'filtre carry')
   await p.click('[data-testid=groupe-carry] a.tuile')
   ok((await hash(p)) === '#/guides/lux/support/matchups/bot/Ezreal', await hash(p))
-  await p.locator('[data-testid=matchup-a-documenter]').waitFor({ timeout: 4000 })
+  await p.locator('[data-testid=matchup-calcule]').waitFor({ timeout: 6000 })
   ok(await p.isVisible('h3:has-text("Le duo change le matchup")'), 'duo')
-  await p.locator('[data-testid=sorts-officiels]').waitFor({ timeout: 4000 })
+  ok((await p.$$('[data-testid=matchup-calcule] .carte-verre li')).length >= 4, 'conseils')
+  ok(await p.isVisible('table.tableau-comparatif'), 'comparatif')
   ok(!(await p.textContent('main')).match(/\d+ ?% de victoire/i), 'win rate affiché')
 })
 await v('Matchup Lux mid contre Fizz : analyse dans l’autre sens', async () => {
@@ -163,12 +164,33 @@ await v('Favori de matchup non mid (Gwen top) résolu dans Favoris', async () =>
   ok((await p.textContent('[data-testid=liste-favoris]')).includes('Gwen contre'), 'absent')
   await p.evaluate(() => localStorage.removeItem('guide-lol:favoris'))
 })
-await v('Fiche de base (Aatrox) : peu documentée, sorts officiels', async () => {
+await v('Fiche calculée (Aatrox) : tous les onglets, conseils, objets Data Dragon', async () => {
   await aller(p, '#/guides/aatrox')
-  ok(await p.isVisible('[data-testid=peu-documentee]'), 'notice')
-  ok((await p.$$('nav.onglets a')).length === 3, 'onglets rédigés masqués')
-  await aller(p, '#/guides/aatrox/sorts'); await p.locator('[data-testid=sorts-officiels]').waitFor({ timeout: 4000 })
+  await p.waitForFunction(() => document.querySelector('[data-testid=type-fiche]')?.textContent === 'Fiche calculée', null, { timeout: 6000 })
+  ok(await p.isVisible('[data-testid=bandeau-calcule]'), 'bandeau')
+  ok((await p.$$('nav.onglets a')).length === 6, 'six onglets')
+  ok(!(await p.isVisible('[data-testid=peu-documentee]')), 'notice peu documentée affichée')
+  await aller(p, '#/guides/aatrox/top/sorts'); await p.locator('[data-testid=sorts-officiels]').waitFor({ timeout: 4000 })
   ok((await p.$$('[data-testid=sorts-officiels] .carte-verre')).length === 5, 'P + 4 sorts')
+  ok((await p.textContent('[data-testid=sorts-officiels]')).includes('Conseil'), 'conseils de sorts')
+  await aller(p, '#/guides/aatrox/top/build'); await p.locator('[data-objet] img').first().waitFor({ timeout: 6000 })
+  ok((await p.textContent('main')).includes('Conquérant'), 'rune clé')
+  await p.waitForFunction(() => [...document.querySelectorAll('[data-objet] img')].every((i) => i.complete && i.naturalWidth > 0), null, { timeout: 8000 })
+  await aller(p, '#/guides/aatrox/top/plan'); await p.waitForTimeout(300)
+  ok((await p.$$('main .grille-3 .carte-verre li')).length >= 6, 'plan')
+  await p.screenshot({ path: dir + '/aatrox-calcule.png' })
+})
+await v('Même adversaire, conseils différents : Garen et Teemo contre Darius', async () => {
+  const conseils = async (id) => {
+    await aller(p, `#/guides/${id}/top/matchups/Darius`)
+    await p.locator('[data-testid=matchup-calcule]').waitFor({ timeout: 6000 })
+    return (await p.$$eval('[data-testid=matchup-calcule] .carte-verre:not([data-testid=riot-contre]) li', (l) => l.map((x) => x.textContent)))
+  }
+  const g = await conseils('garen'); const t = await conseils('teemo')
+  ok(g.length >= 4 && t.length >= 4, 'trop peu de conseils')
+  const communs = g.filter((x) => t.includes(x))
+  ok(communs.length <= 1, 'communs : ' + communs.join(' | '))
+  await p.screenshot({ path: dir + '/teemo-darius.png', fullPage: true })
 })
 await v('Recherche globale : variante et champion', async () => {
   await aller(p, '#/')
