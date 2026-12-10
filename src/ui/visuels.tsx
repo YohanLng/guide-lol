@@ -1,0 +1,81 @@
+import type { CategorieObjet } from '../data'
+import { Sparkles, Footprints, Wand2, Swords, Shield, Crosshair, HeartHandshake, Puzzle, Flag, Skull } from 'lucide-react'
+
+/** Blason original de champion (pas d'image Riot) : losange facetté à la couleur d'accent, initiale au centre. */
+export function Blason({ nom, couleur, taille = 72 }: { nom: string; couleur: string; taille?: number }) {
+  const id = 'g-' + nom.toLowerCase()
+  return (
+    <svg width={taille} height={taille} viewBox="0 0 100 100" role="img" aria-label={`Blason de ${nom}`} style={{ flexShrink: 0 }}>
+      <defs>
+        <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor={couleur} stopOpacity="0.95" />
+          <stop offset="1" stopColor={couleur} stopOpacity="0.35" />
+        </linearGradient>
+      </defs>
+      <polygon points="50,3 95,50 50,97 5,50" fill="#0e1320" stroke={couleur} strokeOpacity=".7" strokeWidth="2" />
+      <polygon points="50,14 84,50 50,86 16,50" fill={`url(#${id})`} />
+      <polygon points="50,14 84,50 50,50" fill="#fff" opacity=".12" />
+      <polygon points="16,50 50,86 50,50" fill="#000" opacity=".18" />
+      <text x="50" y="61" textAnchor="middle" fontSize="32" fontWeight="800" fill="#fff" fontFamily="var(--police-titre)">
+        {nom[0]}
+      </text>
+    </svg>
+  )
+}
+
+const icones: Record<CategorieObjet, typeof Wand2> = {
+  Départ: Flag,
+  Bottes: Footprints,
+  Mage: Wand2,
+  Assassin: Skull,
+  Combattant: Swords,
+  Tank: Shield,
+  Tireur: Crosshair,
+  Support: HeartHandshake,
+  Composant: Puzzle,
+}
+export const couleursCategorie: Record<CategorieObjet, string> = {
+  Départ: '#9aa4b8',
+  Bottes: '#c9a66b',
+  Mage: '#8b7cf6',
+  Assassin: '#e0566b',
+  Combattant: '#f08a4b',
+  Tank: '#5fa8d3',
+  Tireur: '#e6c34a',
+  Support: '#5fd08a',
+  Composant: '#7d8597',
+}
+
+/** Icône d'objet générée (catégorie + initiales) : aucune image externe. */
+export function IconeObjet({ nom, categorie, taille = 48 }: { nom: string; categorie: CategorieObjet; taille?: number }) {
+  const Icone = icones[categorie] ?? Sparkles
+  const c = couleursCategorie[categorie] ?? '#999'
+  return (
+    <span
+      aria-hidden
+      style={{
+        width: taille, height: taille, borderRadius: taille * 0.28, flexShrink: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+        background: `linear-gradient(145deg, ${c}55, ${c}14)`, border: `1px solid ${c}80`, color: c, position: 'relative',
+      }}
+      title={nom}
+    >
+      <Icone size={taille * 0.48} strokeWidth={1.8} />
+    </span>
+  )
+}
+
+export function Logo() {
+  return (
+    <svg className="logo-marque" viewBox="0 0 40 40" aria-hidden>
+      <defs>
+        <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#f0d595" />
+          <stop offset="1" stopColor="#4fd1c5" />
+        </linearGradient>
+      </defs>
+      <polygon points="20,2 38,20 20,38 2,20" fill="none" stroke="url(#lg)" strokeWidth="2.5" />
+      <path d="M9 31 L31 9" stroke="url(#lg)" strokeWidth="3" strokeLinecap="round" />
+      <circle cx="20" cy="20" r="4" fill="#f0d595" />
+    </svg>
+  )
+}

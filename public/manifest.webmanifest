@@ -1,0 +1,1 @@
+{ "name": "Guide LoL", "short_name": "Guide LoL", "start_url": "./", "display": "standalone", "background_color": "#090c14", "theme_color": "#090c14", "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }] }
