@@ -102,8 +102,8 @@ p { margin: 0 0 0.8em; }
   box-shadow: var(--ombre);
 }
 .grille { display: grid; gap: 16px; }
-.grille-2 { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
-.grille-3 { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.grille-2 { grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); }
+.grille-3 { grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); }
 .grille-4 { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
 @media (max-width: 400px) { .grille-2, .grille-3 { grid-template-columns: 1fr; } }
 
@@ -186,7 +186,7 @@ button.tuile { text-align: left; width: 100%; cursor: pointer; }
 .fil a:hover { color: var(--texte); }
 
 /* ---------- recherche ---------- */
-.voile { position: fixed; inset: 0; z-index: 50; background: rgba(4,6,12,.6); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: flex; justify-content: center; padding: 10vh 14px 14px; animation: fondu .15s ease; }
+.voile { position: fixed; inset: 0; z-index: 50; align-items: flex-start; background: rgba(4,6,12,.6); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: flex; justify-content: center; padding: 10vh 14px 14px; animation: fondu .15s ease; }
 @keyframes fondu { from { opacity: 0; } }
 .palette { width: 100%; max-width: 640px; max-height: 75vh; display: flex; flex-direction: column; background: rgba(18,22,34,.96); border: 1px solid var(--bord-fort); border-radius: 20px; box-shadow: 0 30px 80px rgba(0,0,0,.6); overflow: hidden; }
 .palette .champ { border-radius: 0; border: 0; border-bottom: 1px solid var(--bord); height: 58px; background: transparent; font-size: 1.05rem; padding-left: 48px; }

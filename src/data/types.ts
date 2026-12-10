@@ -137,3 +137,22 @@ export interface ScenarioMacro {
   options: { texte: string; correct: boolean; explication: string }[]
   aRetenir: string
 }
+
+export interface Rune {
+  id: string // slug
+  nom: string // nom FR
+  arbre: 'Précision' | 'Domination' | 'Sorcellerie' | 'Volonté' | 'Inspiration'
+  rang: 'Clé de voûte' | 'Ligne 1' | 'Ligne 2' | 'Ligne 3'
+  effet: string // résumé simple, sans chiffres précis
+  pourQui: string
+  champions?: string[] // ids parmi fizz, yone, ahri si utilisée dans leurs guides
+}
+
+export interface SortInvocateur {
+  id: string
+  nom: string
+  effet: string
+  quand: string // quand le prendre, du point de vue d'un mid
+  conseil: string
+  recharge?: string // indicatif
+}
