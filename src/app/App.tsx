@@ -6,6 +6,7 @@ import { useFavoris } from '../lib/stockage'
 import { Accueil, SECTIONS } from '../screens/Accueil'
 import { Catalogue, FicheObjet } from '../screens/Catalogue'
 import { Carte } from '../screens/Carte'
+import { Carnet } from '../screens/Carnet'
 import { Dictionnaire, FicheTerme } from '../screens/Dictionnaire'
 import { Favoris } from '../screens/Favoris'
 import { GuideChampion, ListeGuides } from '../screens/Guides'
@@ -24,6 +25,7 @@ function Ecran({ route }: { route: string[] }) {
     case 'carte': return <Carte id={a} />
     case 'progression':
       if (a === 'macro') return <Macro id={b} />
+      if (a === 'carnet') return <Carnet />
       return a ? <Etape id={a} /> : <Progression />
     case 'favoris': return <Favoris />
   }

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowRight, Brain, CheckCircle2, RotateCcw, XCircle } from 'lucide-react'
+import { ArrowRight, Brain, CheckCircle2, NotebookPen, RotateCcw, XCircle } from 'lucide-react'
 import { dictionnaire, progression, scenarios, type EtapeProgression } from '../data'
 import { lien } from '../lib/router'
 import { useProgression } from '../lib/stockage'
@@ -44,6 +44,10 @@ export function Progression() {
             <span className="discret">{av.macroReussis} / {av.totalMacro} réussis</span>
           </div>
           <p className="discret" style={{ margin: '10px 0 0' }}>Que ferais-tu à sa place ? Des situations de partie vues depuis le mid, avec la réponse expliquée.</p>
+        </a>
+        <a className="tuile" href={lien('progression', 'carnet')}>
+          <h3 className="ligne" style={{ margin: 0 }}><NotebookPen size={20} color="var(--laiton)" /> Carnet de parties</h3>
+          <p className="discret" style={{ margin: '10px 0 0' }}>Après chaque partie : morts évitables, vagues perdues et une leçon. Regarde ces chiffres baisser.</p>
         </a>
       </div>
       {NIVEAUX.map((n) => (
