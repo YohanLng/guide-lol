@@ -164,12 +164,13 @@ export function Macro({ id }: { id?: string }) {
                     <button
                       key={k}
                       className="tuile"
-                      disabled={repondu}
+                      aria-disabled={repondu}
                       style={{
                         padding: 12, cursor: repondu ? 'default' : 'pointer',
                         borderColor: montre ? (o.correct ? 'var(--vert)' : 'var(--rouge)') : undefined,
                       }}
                       onClick={() => {
+                        if (repondu) return
                         setReponses((r) => ({ ...r, [s.id]: k }))
                         if (o.correct && !rates[s.id]) marquer('macro:' + s.id)
                         if (!o.correct) setRates((r) => ({ ...r, [s.id]: true }))
@@ -183,6 +184,9 @@ export function Macro({ id }: { id?: string }) {
                     </button>
                   )
                 })}
+              </div>
+              <div role="status" className="sr-only">
+                {repondu ? (s.options[choix].correct ? 'Bonne réponse. ' : 'Mauvaise réponse. ') + s.options[choix].explication : ''}
               </div>
               {repondu && (
                 <div className="ligne" style={{ marginTop: 14, justifyContent: 'space-between' }}>

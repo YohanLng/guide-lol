@@ -17,6 +17,18 @@ export interface Partie {
   note: string
 }
 
+const AUCUNE: Partie[] = []
+function lireParties(brut: string | null): Partie[] | null {
+  if (brut === null) return null
+  try {
+    const v: unknown = JSON.parse(brut)
+    if (!Array.isArray(v)) return null
+    return v.filter((p): p is Partie => !!p && typeof p === 'object' && typeof (p as Partie).id === 'string' && typeof (p as Partie).mortsEvitables === 'number' && typeof (p as Partie).vaguesPerdues === 'number')
+  } catch {
+    return null
+  }
+}
+
 const aujourdHui = () => {
   const d = new Date()
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
@@ -25,7 +37,7 @@ const aujourdHui = () => {
 const vide = (): Omit<Partie, 'id'> => ({ date: aujourdHui(), champion: champions[0].id, adversaire: '', resultat: 'Victoire', mortsEvitables: 0, vaguesPerdues: 0, note: '' })
 
 export function Carnet() {
-  const [parties, setParties] = usePersistant<Partie[]>('carnet', [])
+  const [parties, setParties] = usePersistant<Partie[]>('carnet', AUCUNE, lireParties)
   const [f, setF] = useState(vide)
   const [aSupprimer, setASupprimer] = useState<string | null>(null)
   const recentes = parties.slice(0, 10)
@@ -41,7 +53,7 @@ export function Carnet() {
       <EnTeteSection surtitre="Progression · Carnet" titre="Carnet de parties">
         Après chaque partie, note tes morts évitables et tes vagues perdues. Le but : voir ces deux chiffres baisser. Gardé sur cet appareil.
       </EnTeteSection>
-      <div className="grille" style={{ marginBottom: 20, gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 10 }}>
+      <div className="grille stats-carnet" style={{ marginBottom: 20 }}>
         <div className="carte-verre" style={{ padding: 14 }}><div className="tres-discret">Parties notées</div><div style={{ fontSize: '1.6rem', fontWeight: 750 }}>{parties.length}</div></div>
         <div className="carte-verre" style={{ padding: 14 }}><div className="tres-discret">Morts évitables (moy. 10 dern.)</div><div style={{ fontSize: '1.6rem', fontWeight: 750, color: 'var(--rouge)' }}>{moyenne('mortsEvitables')}</div></div>
         <div className="carte-verre" style={{ padding: 14 }}><div className="tres-discret">Vagues perdues (moy. 10 dern.)</div><div style={{ fontSize: '1.6rem', fontWeight: 750, color: 'var(--laiton)' }}>{moyenne('vaguesPerdues')}</div></div>
@@ -82,7 +94,7 @@ export function Carnet() {
             </div>
             <button
               className="bouton-icone"
-              aria-label="Supprimer cette partie"
+              aria-label={aSupprimer === p.id ? 'Confirmer la suppression de cette partie' : 'Supprimer cette partie'}
               onClick={() => {
                 if (aSupprimer !== p.id) return setASupprimer(p.id)
                 setParties((l) => l.filter((x) => x.id !== p.id))

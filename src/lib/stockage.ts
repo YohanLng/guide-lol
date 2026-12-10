@@ -1,64 +1,119 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useState, useSyncExternalStore } from 'react'
 
 const PREFIXE = 'guide-lol:'
 
-function lire<T>(cle: string, defaut: T): T {
+/** Lecture tolérante : une valeur corrompue ou d'un autre type renvoie le défaut (jamais d'écran blanc). */
+export function lireListe(brut: string | null): string[] | null {
+  if (brut === null) return null
   try {
-    const v = localStorage.getItem(PREFIXE + cle)
-    return v === null ? defaut : (JSON.parse(v) as T)
+    const v: unknown = JSON.parse(brut)
+    return Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : null
   } catch {
-    return defaut
+    return null
   }
 }
 
-/** État persistant dans localStorage, synchronisé entre composants et onglets. */
-export function usePersistant<T>(cle: string, defaut: T): [T, (f: (v: T) => T) => void] {
-  const [valeur, setValeur] = useState<T>(() => lire(cle, defaut))
-  useEffect(() => {
-    const surChangement = (e: Event) => {
-      const detail = (e as CustomEvent<string>).detail
-      if (e.type === 'storage' || detail === cle) setValeur(lire(cle, defaut))
+/** Petit magasin en mémoire par clé ; localStorage ne sert que de persistance (écriture best-effort). */
+const valeurs = new Map<string, unknown>()
+const abonnes = new Map<string, Set<() => void>>()
+
+function charger<T>(cle: string, defaut: T, valider: (brut: string | null) => T | null): T {
+  if (!valeurs.has(cle)) {
+    let brut: string | null = null
+    try {
+      brut = localStorage.getItem(PREFIXE + cle)
+    } catch {
+      /* stockage indisponible */
     }
-    window.addEventListener('guide-lol-stockage', surChangement)
-    window.addEventListener('storage', surChangement)
-    return () => {
-      window.removeEventListener('guide-lol-stockage', surChangement)
-      window.removeEventListener('storage', surChangement)
+    valeurs.set(cle, valider(brut) ?? defaut)
+  }
+  return valeurs.get(cle) as T
+}
+
+function notifier(cle: string) {
+  abonnes.get(cle)?.forEach((f) => f())
+}
+
+if (typeof window !== 'undefined') {
+  // Synchronisation entre onglets
+  window.addEventListener('storage', (e) => {
+    if (e.key?.startsWith(PREFIXE)) {
+      const cle = e.key.slice(PREFIXE.length)
+      valeurs.delete(cle)
+      notifier(cle)
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cle])
+  })
+}
+
+export function usePersistant<T>(cle: string, defaut: T, valider: (brut: string | null) => T | null): [T, (f: (v: T) => T) => void] {
+  const subscribe = useCallback(
+    (f: () => void) => {
+      if (!abonnes.has(cle)) abonnes.set(cle, new Set())
+      abonnes.get(cle)!.add(f)
+      return () => abonnes.get(cle)!.delete(f)
+    },
+    [cle],
+  )
+  const valeur = useSyncExternalStore(subscribe, () => charger(cle, defaut, valider))
   const maj = useCallback(
     (f: (v: T) => T) => {
-      const nouvelle = f(lire(cle, defaut))
+      const nouvelle = f(charger(cle, defaut, valider))
+      valeurs.set(cle, nouvelle)
       try {
         localStorage.setItem(PREFIXE + cle, JSON.stringify(nouvelle))
       } catch {
-        /* stockage plein ou désactivé : on garde l'état en mémoire */
+        /* stockage plein ou désactivé : la valeur reste en mémoire pour la visite */
       }
-      setValeur(nouvelle)
-      window.dispatchEvent(new CustomEvent('guide-lol-stockage', { detail: cle }))
+      notifier(cle)
     },
+    // defaut et valider sont des constantes de module chez tous les appelants
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [cle],
   )
   return [valeur, maj]
 }
 
+const VIDE: string[] = []
+
+function useListe(cle: string) {
+  const [liste, setListe] = usePersistant<string[]>(cle, VIDE, lireListe)
+  return {
+    liste,
+    contient: (x: string) => liste.includes(x),
+    basculer: (x: string) => setListe((l) => (l.includes(x) ? l.filter((y) => y !== x) : [...l, x])),
+    ajouter: (x: string) => setListe((l) => (l.includes(x) ? l : [...l, x])),
+    vider: () => setListe(() => []),
+  }
+}
+
 /** Favori = "type:id", ex. "champion:fizz", "matchup:fizz/zed", "terme:freeze". */
 export function useFavoris() {
-  const [favoris, setFavoris] = usePersistant<string[]>('favoris', [])
-  const estFavori = (cle: string) => favoris.includes(cle)
-  const basculer = (cle: string) =>
-    setFavoris((l) => (l.includes(cle) ? l.filter((x) => x !== cle) : [...l, cle]))
-  return { favoris, estFavori, basculer }
+  const l = useListe('favoris')
+  return { favoris: l.liste, estFavori: l.contient, basculer: l.basculer, vider: l.vider }
 }
 
 /** Progression = ids cochés (étapes "etape:<id>", exercices "exo:<id>", scénarios réussis "macro:<id>"). */
 export function useProgression() {
-  const [faits, setFaits] = usePersistant<string[]>('progression', [])
-  const estFait = (cle: string) => faits.includes(cle)
-  const basculer = (cle: string) =>
-    setFaits((l) => (l.includes(cle) ? l.filter((x) => x !== cle) : [...l, cle]))
-  const marquer = (cle: string) => setFaits((l) => (l.includes(cle) ? l : [...l, cle]))
-  return { faits, estFait, basculer, marquer }
+  const l = useListe('progression')
+  return { faits: l.liste, estFait: l.contient, basculer: l.basculer, marquer: l.ajouter }
+}
+
+/** État de session (filtres) : survit au retour arrière, oublié à la fermeture de l'onglet. */
+export function useEtatSession<T extends string>(cle: string, defaut: T): [T, (v: T) => void] {
+  const [v, setV] = useState<T>(() => {
+    try {
+      return (sessionStorage.getItem(PREFIXE + cle) as T | null) ?? defaut
+    } catch {
+      return defaut
+    }
+  })
+  const maj = (n: T) => {
+    setV(n)
+    try {
+      sessionStorage.setItem(PREFIXE + cle, n)
+    } catch {
+      /* ignoré */
+    }
+  }
+  return [v, maj]
 }

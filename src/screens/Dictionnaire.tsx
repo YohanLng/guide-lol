@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
+import { useEtatSession } from '../lib/stockage'
 import { Search } from 'lucide-react'
 import { dictionnaire, type TermeDictionnaire } from '../data'
 import { lien } from '../lib/router'
@@ -9,8 +10,8 @@ import { NonTrouve } from './NonTrouve'
 const CATEGORIES = ['Toutes', ...Array.from(new Set(dictionnaire.map((t) => t.categorie)))]
 
 export function Dictionnaire() {
-  const [q, setQ] = useState('')
-  const [cat, setCat] = useState('Toutes')
+  const [q, setQ] = useEtatSession<string>('dico-q', '')
+  const [cat, setCat] = useEtatSession<string>('dico-cat', 'Toutes')
   const liste = useMemo(() => {
     const n = normaliser(q)
     return dictionnaire

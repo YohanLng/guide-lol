@@ -2,7 +2,11 @@ import { useEffect, useState } from 'react'
 
 /** Routage par hash (#/guides/fizz) : compatible avec tout hébergement statique et les liens directs. */
 export function lireRoute(): string[] {
-  const hash = window.location.hash.replace(/^#/, '').split('?')[0]
+  return analyserHash(window.location.hash)
+}
+
+export function analyserHash(brut: string): string[] {
+  const hash = brut.replace(/^#/, '').split('?')[0]
   // Deux formats acceptés : "#/guides/fizz" (normal) et "#guides--fizz" (lien court compatible avec tous les hébergeurs).
   const morceaux = hash.startsWith('/') ? hash.split('/') : hash.split('--')
   return morceaux.filter(Boolean).map((m) => {
@@ -14,12 +18,21 @@ export function lireRoute(): string[] {
   })
 }
 
+const positions = new Map<string, number>() // défilement mémorisé par adresse (retour arrière)
+
 export function useRoute(): string[] {
   const [route, setRoute] = useState(lireRoute)
   useEffect(() => {
-    const maj = () => {
-      setRoute(lireRoute())
-      window.scrollTo({ top: 0 })
+    const maj = (e: HashChangeEvent) => {
+      const avant = e.oldURL.split('#')[1] ?? ''
+      positions.set(avant, window.scrollY)
+      const nouvelle = lireRoute()
+      const ancienne = (avant.startsWith('/') ? avant.split('/') : avant.split('--')).filter(Boolean)
+      setRoute(nouvelle)
+      // Sur la carte, changer de zone ne fait pas remonter la page
+      if (nouvelle[0] === 'carte' && ancienne[0] === 'carte') return
+      const cible = positions.get(window.location.hash.slice(1)) ?? 0
+      requestAnimationFrame(() => window.scrollTo({ top: cible }))
     }
     window.addEventListener('hashchange', maj)
     return () => window.removeEventListener('hashchange', maj)

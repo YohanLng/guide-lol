@@ -1,9 +1,10 @@
+import { useId } from 'react'
 import type { CategorieObjet } from '../data'
 import { Sparkles, Footprints, Wand2, Swords, Shield, Crosshair, HeartHandshake, Puzzle, Flag, Skull } from 'lucide-react'
 
 /** Blason original de champion (pas d'image Riot) : losange facetté à la couleur d'accent, initiale au centre. */
 export function Blason({ nom, couleur, taille = 72 }: { nom: string; couleur: string; taille?: number }) {
-  const id = 'g-' + nom.toLowerCase()
+  const id = 'g' + useId().replace(/:/g, '')
   return (
     <svg width={taille} height={taille} viewBox="0 0 100 100" role="img" aria-label={`Blason de ${nom}`} style={{ flexShrink: 0 }}>
       <defs>

@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Search, Star } from 'lucide-react'
-import { PATCH } from '../data'
+import { PATCH, champions, dictionnaire, objets, progression, zones } from '../data'
 import { lien, useRoute } from '../lib/router'
 import { useFavoris } from '../lib/stockage'
 import { Accueil, SECTIONS } from '../screens/Accueil'
@@ -8,7 +8,7 @@ import { Catalogue, FicheObjet } from '../screens/Catalogue'
 import { Carte } from '../screens/Carte'
 import { Carnet } from '../screens/Carnet'
 import { Dictionnaire, FicheTerme } from '../screens/Dictionnaire'
-import { Favoris } from '../screens/Favoris'
+import { Favoris, resoudreFavori } from '../screens/Favoris'
 import { GuideChampion, ListeGuides } from '../screens/Guides'
 import { NonTrouve } from '../screens/NonTrouve'
 import { Etape, Macro, Progression } from '../screens/Progression'
@@ -34,13 +34,31 @@ function Ecran({ route }: { route: string[] }) {
   return <NonTrouve />
 }
 
+function titrePage([s, a, b, c]: string[]): string {
+  const fin = ' · Guide LoL'
+  if (!s) return 'Guide LoL · mid'
+  if (s === 'guides' && a) {
+    const ch = champions.find((x) => x.id === a)
+    if (!ch) return 'Introuvable' + fin
+    return (b === 'matchups' && c ? `${ch.nom} contre ${c}` : `${ch.nom} mid`) + fin
+  }
+  if (s === 'dictionnaire' && a) return (dictionnaire.find((x) => x.id === a)?.terme ?? 'Introuvable') + fin
+  if (s === 'catalogue' && a && a !== 'runes' && a !== 'sorts') return (objets.find((x) => x.id === a)?.nom ?? 'Introuvable') + fin
+  if (s === 'carte' && a) return (zones.find((x) => x.id === a)?.nom ?? 'Carte') + fin
+  if (s === 'progression' && a && a !== 'macro' && a !== 'carnet') return (progression.find((x) => x.id === a)?.titre ?? 'Introuvable') + fin
+  if (s === 'favoris') return 'Favoris' + fin
+  return (SECTIONS.find((x) => x.id === s)?.nom ?? 'Introuvable') + fin
+}
+
 export function App() {
   const route = useRoute()
   const [recherche, setRecherche] = useState(false)
   const { favoris } = useFavoris()
   useEffect(() => {
     const clavier = (e: KeyboardEvent) => {
-      if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !(e.target instanceof HTMLInputElement))) {
+      const t = e.target as HTMLElement | null
+      const saisie = !!t && (t.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(t.tagName))
+      if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !saisie && !e.ctrlKey && !e.metaKey && !e.altKey)) {
         e.preventDefault()
         setRecherche(true)
       }
@@ -49,12 +67,15 @@ export function App() {
     return () => window.removeEventListener('keydown', clavier)
   }, [])
   useEffect(() => {
-    document.title = route[0] ? `${SECTIONS.find((x) => x.id === route[0])?.nom ?? 'Favoris'} · Guide LoL` : 'Guide LoL · mid'
+    document.title = titrePage(route)
   }, [route])
   const section = route[0]
+  const principal = useRef<HTMLElement>(null)
+  const nbFavoris = favoris.filter((f) => resoudreFavori(f)).length
+  const cleEcran = section === 'carte' ? 'carte' : route.join('/')
   return (
     <>
-      <a href="#contenu" className="tres-discret" style={{ position: 'absolute', left: -9999 }}>Aller au contenu</a>
+      <a href="#/" className="evitement" onClick={(e) => { e.preventDefault(); principal.current?.focus() }}>Aller au contenu</a>
       <header className="entete">
         <div className="entete-int">
           <a className="logo" href={lien()} aria-label="Accueil du Guide LoL"><Logo /> Guide LoL</a>
@@ -65,13 +86,13 @@ export function App() {
             <button className="bouton-icone" onClick={() => setRecherche(true)} aria-label="Rechercher" data-testid="ouvrir-recherche">
               <Search size={17} /><span className="libelle">Rechercher</span><kbd>Ctrl K</kbd>
             </button>
-            <a className="bouton-icone" href={lien('favoris')} aria-label={`Favoris (${favoris.length})`} style={section === 'favoris' ? { color: 'var(--laiton)' } : undefined}>
-              <Star size={17} />{favoris.length > 0 && <span style={{ fontSize: '.8rem' }}>{favoris.length}</span>}
+            <a className="bouton-icone" href={lien('favoris')} aria-label={`Favoris (${nbFavoris})`} style={section === 'favoris' ? { color: 'var(--laiton)' } : undefined}>
+              <Star size={17} />{nbFavoris > 0 && <span style={{ fontSize: '.8rem' }}>{nbFavoris}</span>}
             </a>
           </div>
         </div>
       </header>
-      <main id="contenu" key={route.join('/')}>
+      <main id="contenu" ref={principal} tabIndex={-1} style={{ outline: 'none' }} key={cleEcran}>
         <Ecran route={route} />
       </main>
       <footer className="pied">

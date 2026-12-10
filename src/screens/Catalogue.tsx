@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
+import { useEtatSession } from '../lib/stockage'
 import { Search } from 'lucide-react'
 import { champions, objets, PATCH, type Objet } from '../data'
 import { lien } from '../lib/router'
@@ -11,10 +12,10 @@ import { ListeRunes, ListeSorts, OngletsCatalogue } from './CatalogueRunes'
 const CATS = ['Tous', ...Array.from(new Set(objets.map((o) => o.categorie)))]
 
 export function Catalogue({ onglet = 'objets' }: { onglet?: 'objets' | 'runes' | 'sorts' }) {
-  const [q, setQ] = useState('')
-  const [cat, setCat] = useState('Tous')
-  const [champ, setChamp] = useState('')
-  const [tri, setTri] = useState<'nom' | 'cout'>('nom')
+  const [q, setQ] = useEtatSession<string>('cat-q', '')
+  const [cat, setCat] = useEtatSession<string>('cat-cat', 'Tous')
+  const [champ, setChamp] = useEtatSession<string>('cat-champ', '')
+  const [tri, setTri] = useEtatSession<'nom' | 'cout'>('cat-tri', 'nom')
   const liste = useMemo(() => {
     const n = normaliser(q)
     return objets
@@ -46,13 +47,13 @@ export function Catalogue({ onglet = 'objets' }: { onglet?: 'objets' | 'runes' |
       </div>
       <div className="ligne" style={{ marginBottom: 20, gap: 6 }}>
         <span className="tres-discret">Champion :</span>
-        <button className={'puce-filtre' + (champ === '' ? ' actif' : '')} onClick={() => setChamp('')}>Tous</button>
+        <button className={'puce-filtre' + (champ === '' ? ' actif' : '')} aria-pressed={champ === ''} onClick={() => setChamp('')}>Tous</button>
         {champions.map((c) => (
-          <button key={c.id} className={'puce-filtre' + (champ === c.id ? ' actif' : '')} onClick={() => setChamp(c.id)}>{c.nom}</button>
+          <button key={c.id} className={'puce-filtre' + (champ === c.id ? ' actif' : '')} aria-pressed={champ === c.id} onClick={() => setChamp(c.id)}>{c.nom}</button>
         ))}
         <span className="tres-discret" style={{ marginLeft: 12 }}>Tri :</span>
-        <button className={'puce-filtre' + (tri === 'nom' ? ' actif' : '')} onClick={() => setTri('nom')}>Nom</button>
-        <button className={'puce-filtre' + (tri === 'cout' ? ' actif' : '')} onClick={() => setTri('cout')}>Coût</button>
+        <button className={'puce-filtre' + (tri === 'nom' ? ' actif' : '')} aria-pressed={tri === 'nom'} onClick={() => setTri('nom')}>Nom</button>
+        <button className={'puce-filtre' + (tri === 'cout' ? ' actif' : '')} aria-pressed={tri === 'cout'} onClick={() => setTri('cout')}>Coût</button>
       </div>
       <p className="tres-discret">{liste.length} objet{liste.length > 1 ? 's' : ''}</p>
       <div className="grille grille-3">

@@ -56,6 +56,7 @@ p { margin: 0 0 0.8em; }
   background: rgba(9, 12, 20, 0.72);
   border-bottom: 1px solid var(--bord);
 }
+.entete { padding-top: env(safe-area-inset-top); }
 .entete-int { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; gap: 18px; padding: 10px 20px; height: 60px; }
 .logo { display: flex; align-items: center; gap: 10px; font-weight: 750; letter-spacing: -0.01em; white-space: nowrap; }
 .logo-marque { width: 30px; height: 30px; }
@@ -218,3 +219,9 @@ button.tuile { text-align: left; width: 100%; cursor: pointer; }
 .tuile-cadre > .tuile { height: 100%; padding-right: 60px; }
 .tuile-cadre > .fav { position: absolute; top: 14px; right: 14px; }
 .tuile-cadre.centre > .fav { top: 50%; transform: translateY(-50%); }
+.stats-carnet { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 360px) { .stats-carnet { grid-template-columns: 1fr; } }
+.evitement { position: absolute; left: 12px; top: -60px; z-index: 60; background: var(--laiton); color: #0b0e16; padding: 8px 14px; border-radius: 999px; font-weight: 650; }
+.evitement:focus { top: 10px; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
