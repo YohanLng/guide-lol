@@ -13,7 +13,7 @@ Positions approximatives, relevées de mémoire, à affiner.
 ```bash
 npm run carte:elements                         # si les positions changent
 blender --background --python blender/construire_carte.py   # ou : pip install bpy && npm run carte:construire
-npm run carte:compresser                       # → public/carte/faille.glb (~0,7 Mo)
+npm run carte:compresser                       # → public/carte/faille.json (glTF autonome, ~1 Mo)
 ```
 Chaque objet cliquable porte les propriétés `id` et `zone` (panneau « Propriétés personnalisées » dans Blender).
 Une retouche faite à la main dans le `.blend` est écrasée à la reconstruction : reporter les changements dans le script.
