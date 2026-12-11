@@ -8,6 +8,7 @@ export const objets: Objet[] = [
   // ───────────── Départ ─────────────
   {
     id: 'anneau-doran',
+    riot: '1056',
     nom: 'Anneau de Doran',
     categorie: 'Départ',
     cout: 400,
@@ -19,6 +20,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'lame-doran',
+    riot: '1055',
     nom: 'Lame de Doran',
     categorie: 'Départ',
     cout: 450,
@@ -30,6 +32,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'bouclier-doran',
+    riot: '1054',
     nom: 'Bouclier de Doran',
     categorie: 'Départ',
     cout: 450,
@@ -41,6 +44,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'sceau-noir',
+    riot: '1082',
     nom: 'Sceau noir',
     categorie: 'Départ',
     cout: 350,
@@ -52,6 +56,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'larme',
+    riot: '3070',
     nom: 'Larme de la déesse',
     categorie: 'Départ',
     cout: 400,
@@ -62,6 +67,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'potion',
+    riot: '2003',
     nom: 'Potion de soin',
     categorie: 'Départ',
     cout: 50,
@@ -73,6 +79,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'potion-rechargeable',
+    riot: '2031',
     nom: 'Potion rechargeable',
     categorie: 'Départ',
     cout: 150,
@@ -86,6 +93,7 @@ export const objets: Objet[] = [
   // ───────────── Bottes ─────────────
   {
     id: 'bottes',
+    riot: '1001',
     nom: 'Bottes',
     categorie: 'Bottes',
     cout: 300,
@@ -97,6 +105,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'bottes-sorcier',
+    riot: '3020',
     nom: 'Chaussures de sorcier',
     categorie: 'Bottes',
     cout: 1100,
@@ -108,6 +117,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'bottes-lucidite',
+    riot: '3158',
     nom: 'Bottes de lucidité',
     categorie: 'Bottes',
     cout: 900,
@@ -119,6 +129,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'sandales-mercure',
+    riot: '3111',
     nom: 'Sandales de Mercure',
     categorie: 'Bottes',
     cout: 1250,
@@ -130,6 +141,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'bottes-acier',
+    riot: '3047',
     nom: 'Coques en acier',
     categorie: 'Bottes',
     cout: 1200,
@@ -141,6 +153,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'jambieres-berserker',
+    riot: '3006',
     nom: 'Jambières du berzerker',
     categorie: 'Bottes',
     cout: 1100,
@@ -154,6 +167,7 @@ export const objets: Objet[] = [
   // ───────────── Mage ─────────────
   {
     id: 'ceinture-hextech',
+    riot: '3152',
     nom: 'Ceinture-roquette Hextech',
     categorie: 'Mage',
     cout: 2600,
@@ -165,6 +179,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'compagnon-luden',
+    riot: '6655',
     nom: 'Écho de Luden',
     categorie: 'Mage',
     cout: 2750,
@@ -176,6 +191,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'flamme-ombre',
+    riot: '4645',
     nom: 'Flamme-ombre',
     categorie: 'Mage',
     cout: 3200,
@@ -187,6 +203,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'sablier-zhonya',
+    riot: '3157',
     nom: 'Sablier de Zhonya',
     categorie: 'Mage',
     cout: 3250,
@@ -198,6 +215,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'coiffe-rabadon',
+    riot: '3089',
     nom: 'Coiffe de Rabadon',
     categorie: 'Mage',
     cout: 3500,
@@ -209,6 +227,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'baton-vide',
+    riot: '3135',
     nom: 'Bâton du vide',
     categorie: 'Mage',
     cout: 3000,
@@ -220,6 +239,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'voile-banshee',
+    riot: '3102',
     nom: 'Voile de la banshee',
     categorie: 'Mage',
     cout: 3000,
@@ -231,6 +251,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'fleau-liche',
+    riot: '3100',
     nom: 'Fléau de liche',
     categorie: 'Mage',
     cout: 2900,
@@ -242,6 +263,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'malignance',
+    riot: '3118',
     nom: 'Malfaisance',
     categorie: 'Mage',
     cout: 2700,
@@ -253,6 +275,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'morellonomicon',
+    riot: '3165',
     nom: 'Morellonomicon',
     categorie: 'Mage',
     cout: 2850,
@@ -264,6 +287,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'mejai',
+    riot: '3041',
     nom: 'Voleur d’âmes de Mejai',
     categorie: 'Mage',
     cout: 1500,
@@ -275,6 +299,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'ange-seraphin',
+    riot: '3040',
     nom: 'Étreinte du séraphin',
     categorie: 'Mage',
     cout: 2900,
@@ -285,6 +310,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'propulsion-cosmique',
+    riot: '4629',
     nom: 'Volonté cosmique',
     categorie: 'Mage',
     cout: 3000,
@@ -296,6 +322,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'tempete',
+    riot: '4646',
     nom: 'Onde orageuse',
     categorie: 'Mage',
     cout: 2800,
@@ -307,6 +334,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'tourment-liandry',
+    riot: '6653',
     nom: 'Tourment de Liandry',
     categorie: 'Mage',
     cout: 3000,
@@ -317,6 +345,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'sceptre-rylai',
+    riot: '3116',
     nom: 'Sceptre de Rylai',
     categorie: 'Mage',
     cout: 2600,
@@ -329,6 +358,7 @@ export const objets: Objet[] = [
   // ───────────── Assassin, Combattant, Tireur (pour Yone) ─────────────
   {
     id: 'lame-infinie',
+    riot: '3031',
     nom: 'Lame d’infini',
     categorie: 'Tireur',
     cout: 3450,
@@ -340,6 +370,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'lame-ruinee',
+    riot: '3153',
     nom: 'Lame du roi déchu',
     categorie: 'Combattant',
     cout: 3200,
@@ -351,6 +382,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'shiv-statikk',
+    riot: '3087',
     nom: 'Poignard de Statikk',
     categorie: 'Tireur',
     cout: 2900,
@@ -362,6 +394,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'soif-de-sang',
+    riot: '3072',
     nom: 'Soif-de-sang',
     categorie: 'Tireur',
     cout: 3400,
@@ -373,6 +406,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'danse-de-la-mort',
+    riot: '6333',
     nom: 'Danse de la mort',
     categorie: 'Combattant',
     cout: 3300,
@@ -384,6 +418,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'ange-gardien',
+    riot: '3026',
     nom: 'Ange gardien',
     categorie: 'Combattant',
     cout: 3200,
@@ -395,6 +430,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'arc-bouclier',
+    riot: '6673',
     nom: 'Arc-bouclier immortel',
     categorie: 'Tireur',
     cout: 3000,
@@ -406,6 +442,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'rappel-mortel',
+    riot: '3033',
     nom: 'Rappel mortel',
     categorie: 'Tireur',
     cout: 3000,
@@ -417,6 +454,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'lame-navori',
+    riot: '6675',
     nom: 'Tremblelame navori',
     categorie: 'Tireur',
     cout: 2650,
@@ -428,6 +466,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'terminus',
+    riot: '3302',
     nom: 'Terminus',
     categorie: 'Combattant',
     cout: 3000,
@@ -439,6 +478,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'sterak',
+    riot: '3053',
     nom: 'Gage de Sterak',
     categorie: 'Combattant',
     cout: 3200,
@@ -450,6 +490,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'pourfendeur-kraken',
+    riot: '6672',
     nom: 'Tueur de krakens',
     categorie: 'Tireur',
     cout: 3100,
@@ -463,6 +504,7 @@ export const objets: Objet[] = [
   // ───────────── Composants ─────────────
   {
     id: 'tome-ampli',
+    riot: '1052',
     nom: 'Tome d’amplification',
     categorie: 'Composant',
     cout: 400,
@@ -474,6 +516,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'baguette-explosive',
+    riot: '1026',
     nom: 'Baguette explosive',
     categorie: 'Composant',
     cout: 850,
@@ -485,6 +528,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'lame-longue',
+    riot: '1036',
     nom: 'Épée longue',
     categorie: 'Composant',
     cout: 350,
@@ -496,6 +540,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'cape-agilite',
+    riot: '1018',
     nom: 'Cape d’agilité',
     categorie: 'Composant',
     cout: 600,
@@ -507,6 +552,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'codex-diabolique',
+    riot: '3108',
     nom: 'Codex méphitique',
     categorie: 'Composant',
     cout: 850,
@@ -518,6 +564,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'orbe-oubli',
+    riot: '3916',
     nom: 'Orbe de l’oubli',
     categorie: 'Composant',
     cout: 800,
@@ -529,6 +576,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'brassard-chercheur',
+    riot: '2420',
     nom: 'Protège-bras du savant',
     categorie: 'Composant',
     cout: 1600,
@@ -540,6 +588,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'cristal-rubis',
+    riot: '1028',
     nom: 'Cristal de rubis',
     categorie: 'Composant',
     cout: 400,
@@ -551,6 +600,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'pioche',
+    riot: '1037',
     nom: 'Pioche',
     categorie: 'Composant',
     cout: 875,
@@ -565,6 +615,7 @@ export const objets: Objet[] = [
   // Coûts indicatifs, statistiques décrites sans chiffres quand elles n’ont pas pu être vérifiées : à contrôler en jeu.
   {
     id: 'gueule-malmortius',
+    riot: '3156',
     nom: 'Gueule de Malmortius',
     categorie: 'Combattant',
     cout: 3200,
@@ -576,6 +627,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'cimeterre-mercuriel',
+    riot: '3139',
     nom: 'Cimeterre mercuriel',
     categorie: 'Tireur',
     cout: 3200,
@@ -586,6 +638,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'manteau-nuit',
+    riot: '3814',
     nom: 'Manteau de la nuit',
     categorie: 'Assassin',
     cout: 2900,
@@ -596,6 +649,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'force-nature',
+    riot: '4401',
     nom: 'Force de la nature',
     categorie: 'Tank',
     cout: 2800,
@@ -606,6 +660,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'coeur-gele',
+    riot: '3110',
     nom: 'Cœur gelé',
     categorie: 'Tank',
     cout: 2500,
@@ -616,6 +671,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'armure-warmog',
+    riot: '3083',
     nom: 'Armure de Warmog',
     categorie: 'Tank',
     cout: 3100,
@@ -626,6 +682,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'visage-spirituel',
+    riot: '3065',
     nom: 'Visage spirituel',
     categorie: 'Tank',
     cout: 2700,
@@ -636,6 +693,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'presage-randuin',
+    riot: '3143',
     nom: 'Présage de Randuin',
     categorie: 'Tank',
     cout: 2700,
@@ -646,6 +704,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'cotte-epineuse',
+    riot: '3075',
     nom: 'Cotte épineuse',
     categorie: 'Tank',
     cout: 2450,
@@ -656,6 +715,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'masque-abyssal',
+    riot: '8020',
     nom: 'Masque abyssal',
     categorie: 'Tank',
     cout: 2650,
@@ -666,6 +726,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'appel-bourreau',
+    riot: '3123',
     nom: 'Marque du bourreau',
     categorie: 'Composant',
     cout: 800,
@@ -677,6 +738,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'manteau-nullite',
+    riot: '1033',
     nom: 'Cape de néant',
     categorie: 'Composant',
     cout: 400,
@@ -688,6 +750,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'armure-tissu',
+    riot: '1029',
     nom: 'Armure d’étoffe',
     categorie: 'Composant',
     cout: 300,
@@ -699,6 +762,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'tresor-mondes',
+    riot: '3867',
     nom: 'Trésor des mondes',
     categorie: 'Départ',
     cout: 400,
@@ -709,6 +773,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'compagnon-jungle',
+    riot: '1101',
     nom: 'Compagnon de jungle',
     categorie: 'Départ',
     cout: 450,
@@ -719,6 +784,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'dent-nashor',
+    riot: '3115',
     nom: 'Dent de Nashor',
     categorie: 'Mage',
     cout: 2900,
@@ -729,6 +795,7 @@ export const objets: Objet[] = [
   },
   {
     id: 'createur-failles',
+    riot: '4633',
     nom: 'Créateur de failles',
     categorie: 'Mage',
     cout: 3100,

@@ -433,3 +433,44 @@ button.aimant { background: none; border: 0; font: inherit; color: inherit; curs
 .tableau-comparatif thead th { color: var(--texte-3); font-weight: 600; font-size: .8rem; }
 .tableau-comparatif tbody th { font-weight: 500; color: var(--texte-2); }
 .tableau-comparatif td.avantage { color: var(--vert); font-weight: 650; }
+
+/* ---------- images officielles du jeu (Data Dragon) ---------- */
+.image-jeu {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; position: relative;
+  border-radius: 9px; border: 1px solid var(--or-orn); background: #05070d;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.6), 0 4px 14px rgba(0,0,0,.35);
+}
+.image-jeu img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.image-jeu.rond { border-radius: 50%; }
+.image-jeu.repli { color: var(--laiton); font-weight: 800; background: var(--surface-2); }
+.image-jeu.objet { border-radius: 8px; }
+.icone-sort { position: relative; display: inline-flex; flex-shrink: 0; }
+.icone-sort .image-jeu { border-radius: 11px; border-color: var(--laiton); }
+.pastille-touche {
+  position: absolute; right: -6px; bottom: -6px; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 7px;
+  display: inline-flex; align-items: center; justify-content: center; font-size: .78rem; font-weight: 800;
+  background: #0b0f19; color: var(--laiton-2); border: 1px solid var(--laiton); box-shadow: 0 2px 8px rgba(0,0,0,.5);
+}
+.combo-etape { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; }
+
+/* page de runes façon client */
+.page-runes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 6px 0 12px; }
+@media (max-width: 560px) { .page-runes { grid-template-columns: 1fr; } }
+.arbre-runes { border-radius: 14px; padding: 12px; background: linear-gradient(180deg, color-mix(in srgb, var(--arbre) 16%, transparent), transparent 70%); border: 1px solid color-mix(in srgb, var(--arbre) 40%, transparent); }
+.arbre-runes header { display: flex; align-items: center; gap: 8px; font-weight: 750; color: var(--arbre); margin-bottom: 10px; }
+.arbre-runes header img { width: 24px; height: 24px; }
+.rangee-runes { display: flex; justify-content: center; gap: 10px; padding: 6px 0; }
+.rangee-runes + .rangee-runes { border-top: 1px solid var(--bord); }
+.rune-pion { display: inline-flex; border-radius: 50%; transition: transform .15s ease; }
+.rune-pion .image-jeu { border-radius: 50%; border-color: transparent; background: #05070d; }
+.rune-pion.eteinte { opacity: .28; filter: grayscale(1); }
+.rune-pion.choisie .image-jeu { border: 2px solid var(--arbre); box-shadow: 0 0 12px color-mix(in srgb, var(--arbre) 55%, transparent); }
+.rune-pion.cle .image-jeu { border-width: 0; background: transparent; box-shadow: none; }
+.rune-pion.cle.choisie .image-jeu { filter: drop-shadow(0 0 10px color-mix(in srgb, var(--arbre) 70%, transparent)); }
+.fragments-runes { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.fragments-runes .image-jeu { border-radius: 50%; border-color: var(--bord-fort); background: #10141f; padding: 3px; }
+.legende-runes { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: .86rem; color: var(--texte-2); }
+.legende-runes b { color: var(--texte); font-weight: 650; }
+.grille-runes { grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); }
+.titre-arbre .image-jeu { border-color: currentColor; background: #0b0f19; padding: 4px; }
+.invocateur-fiche:hover span:last-child { color: var(--laiton-2); }

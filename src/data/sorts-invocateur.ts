@@ -53,3 +53,6 @@ export const sortsInvocateur: SortInvocateur[] = [
     conseil: "Pas utile pour les champions de la fiche (Fizz, Ahri, Yone). Ignore-le au début.",
     recharge: "Environ 4 minutes" },
 ]
+
+/** Nom affiché → id de la fiche du catalogue (liens et images des fiches champion). */
+export const INVOCATEURS_CONNUS: Record<string, string> = Object.fromEntries(sortsInvocateur.map((s) => [s.nom, s.id]))

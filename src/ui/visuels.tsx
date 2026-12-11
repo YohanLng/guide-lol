@@ -1,4 +1,5 @@
-import { useId, useState } from 'react'
+import { useId, useState, type ReactNode } from 'react'
+import { imageInvocateur, imageObjet } from '../data/icones'
 import type { CategorieObjet } from '../data'
 import { Sparkles, Footprints, Wand2, Swords, Shield, Crosshair, HeartHandshake, Puzzle, Flag, Skull } from 'lucide-react'
 
@@ -47,8 +48,8 @@ export const couleursCategorie: Record<CategorieObjet, string> = {
   Composant: '#7d8597',
 }
 
-/** Icône d'objet générée (catégorie + initiales) : aucune image externe. */
-export function IconeObjet({ nom, categorie, taille = 48 }: { nom: string; categorie: CategorieObjet; taille?: number }) {
+/** Icône d'objet générée (catégorie) : repli si l'image officielle ne charge pas. */
+function IconeObjetGeneree({ nom, categorie, taille = 48 }: { nom: string; categorie: CategorieObjet; taille?: number }) {
   const Icone = icones[categorie] ?? Sparkles
   const c = couleursCategorie[categorie] ?? '#999'
   return (
@@ -63,6 +64,51 @@ export function IconeObjet({ nom, categorie, taille = 48 }: { nom: string; categ
       <Icone size={taille * 0.48} strokeWidth={1.8} />
     </span>
   )
+}
+
+/**
+ * Image officielle du jeu (Data Dragon) dans un cadre doré, dimensions réservées, chargement différé
+ * et repli (initiale ou contenu fourni) si l'image ne charge pas.
+ */
+export function ImageJeu({ url, nom, taille = 40, forme = 'carre', className = '', titre, repli, prioritaire = false }: {
+  url?: string; nom: string; taille?: number; forme?: 'carre' | 'rond'; className?: string; titre?: string; repli?: ReactNode; prioritaire?: boolean
+}) {
+  const [echec, setEchec] = useState<string | null>(null)
+  if (!url || echec === url) {
+    if (repli) return <>{repli}</>
+    return (
+      <span className={`image-jeu repli ${forme} ${className}`} style={{ width: taille, height: taille, fontSize: taille * 0.42 }} title={titre ?? nom} aria-hidden>
+        {nom[0]}
+      </span>
+    )
+  }
+  return (
+    <span className={`image-jeu ${forme} ${className}`} style={{ width: taille, height: taille }} title={titre ?? nom}>
+      <img src={url} alt={nom} width={taille} height={taille} loading={prioritaire ? 'eager' : 'lazy'} decoding="async" draggable={false} onError={() => setEchec(url)} />
+    </span>
+  )
+}
+
+/** Objet : image officielle Riot, repli sur l'icône de catégorie. */
+export function IconeObjet({ nom, categorie, riot, taille = 48, prioritaire }: { nom: string; categorie: CategorieObjet; riot?: string; taille?: number; prioritaire?: boolean }) {
+  const repli = <IconeObjetGeneree nom={nom} categorie={categorie} taille={taille} />
+  if (!riot) return repli
+  return <ImageJeu url={imageObjet(riot)} nom={nom} taille={taille} repli={repli} className="objet" prioritaire={prioritaire} />
+}
+
+/** Sort de champion : image officielle avec la touche (P, A, Z, E, R) toujours visible en pastille. */
+export function IconeSort({ url, nom, touche, taille = 52 }: { url?: string; nom: string; touche: string; taille?: number }) {
+  return (
+    <span className="icone-sort" style={{ width: taille, height: taille }} data-touche={touche}>
+      <ImageJeu url={url} nom={nom} taille={taille} titre={`${touche} · ${nom}`} repli={<span className="touche" style={{ width: taille, height: taille }}>{touche}</span>} />
+      <span className="pastille-touche" aria-label={`Touche ${touche}`}>{touche}</span>
+    </span>
+  )
+}
+
+/** Sort d'invocateur : image officielle, repli sur l'initiale. */
+export function IconeInvocateur({ nom, taille = 40 }: { nom: string; taille?: number }) {
+  return <ImageJeu url={imageInvocateur(nom)} nom={nom} taille={taille} className="invocateur" />
 }
 
 export function Logo() {

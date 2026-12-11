@@ -1,17 +1,13 @@
 import { useMemo, useState } from 'react'
-import { Search, Zap } from 'lucide-react'
+import { Search } from 'lucide-react'
+import { imageArbre, imageRune } from '../data/icones'
+import { couleurArbre } from '../ui/runes'
+import { IconeInvocateur, ImageJeu } from '../ui/visuels'
 import { champions, runes, sortsInvocateur, type Rune } from '../data'
 import { lien } from '../lib/router'
 import { normaliser } from '../lib/texte'
 
 const ARBRES: Rune['arbre'][] = ['Précision', 'Domination', 'Sorcellerie', 'Volonté', 'Inspiration']
-const couleurArbre: Record<Rune['arbre'], string> = {
-  Précision: '#e6c34a',
-  Domination: '#e0566b',
-  Sorcellerie: '#8b7cf6',
-  Volonté: '#5fd08a',
-  Inspiration: '#4fd1c5',
-}
 
 export function OngletsCatalogue({ actif }: { actif: 'objets' | 'runes' | 'sorts' }) {
   return (
@@ -46,13 +42,18 @@ export function ListeRunes() {
         if (!lot.length) return null
         return (
           <section key={a} style={{ marginBottom: 24 }}>
-            <h2 className="ligne"><span style={{ width: 12, height: 12, borderRadius: 3, background: couleurArbre[a], transform: 'rotate(45deg)', display: 'inline-block' }} /> {a}</h2>
+            <h2 className="ligne titre-arbre" style={{ color: couleurArbre[a] }}><ImageJeu url={imageArbre(a)} nom={a} taille={34} forme="rond" className="arbre" /> {a}</h2>
             <div className="grille grille-3">
               {lot.map((r) => (
                 <div key={r.id} id={'rune-' + r.id} className="tuile">
-                  <div className="ligne" style={{ justifyContent: 'space-between' }}>
-                    <h3 style={{ margin: 0, color: r.rang === 'Clé de voûte' ? couleurArbre[a] : undefined }}>{r.nom}</h3>
-                    <span className="etiquette">{r.rang}</span>
+                  <div className="ligne" style={{ gap: 12, flexWrap: 'nowrap' }}>
+                    <span className={'rune-pion choisie' + (r.rang === 'Clé de voûte' ? ' cle' : '')} style={{ ['--arbre' as string]: couleurArbre[a] }}>
+                      <ImageJeu url={imageRune(r.nom)} nom={r.nom} taille={r.rang === 'Clé de voûte' ? 56 : 42} forme="rond" />
+                    </span>
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <h3 style={{ margin: 0, color: r.rang === 'Clé de voûte' ? couleurArbre[a] : undefined }}>{r.nom}</h3>
+                      <span className="etiquette" style={{ marginTop: 4 }}>{r.rang}</span>
+                    </div>
                   </div>
                   <p className="discret" style={{ margin: '8px 0', fontSize: '0.92rem' }}>{r.effet}</p>
                   <p className="tres-discret" style={{ margin: 0 }}>{r.pourQui}</p>
@@ -78,7 +79,7 @@ export function ListeSorts() {
       {sortsInvocateur.map((s) => (
         <div key={s.id} id={'sort-' + s.id} className="carte-verre">
           <div className="ligne" style={{ justifyContent: 'space-between' }}>
-            <h3 className="ligne" style={{ margin: 0 }}><Zap size={18} color="var(--laiton)" /> {s.nom}</h3>
+            <h3 className="ligne" style={{ margin: 0, gap: 12 }}><IconeInvocateur nom={s.nom} taille={48} /> {s.nom}</h3>
             {s.recharge && <span className="etiquette">Recharge {s.recharge}</span>}
           </div>
           <p style={{ margin: '10px 0' }}>{s.effet}</p>

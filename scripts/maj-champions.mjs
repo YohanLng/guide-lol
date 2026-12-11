@@ -1,7 +1,8 @@
 // Met à jour la liste des champions (Data Dragon, officiel Riot) et leurs rôles (Meraki Analytics).
 // Usage : node scripts/maj-champions.mjs [version-data-dragon]   (sans argument : dernière version)
 // Écrit src/data/generes/roster.json (léger, chargé partout), competences.json et profils.json (chargés à la demande)
-// et riot.json (noms officiels des objets et des runes, pour vérifier les builds rédigés).
+// riot.json (noms officiels des objets et des runes, pour vérifier les builds rédigés)
+// et icones.json (icônes officielles : arbres et runes, fragments, sorts d'invocateur), chargé partout.
 import { execFileSync } from 'node:child_process'
 import { writeFileSync } from 'node:fs'
 import { construireProfils } from './profils.mjs'
@@ -40,8 +41,8 @@ for (const riot of Object.keys(base).sort((a, b) => base[a].name.localeCompare(b
   const f = complet[riot]
   competences[id] = {
     resume: propre(f.blurb),
-    passif: { nom: f.passive.name, description: propre(f.passive.description) },
-    sorts: f.spells.map((s) => ({ nom: s.name, description: propre(s.description), recharge: s.cooldownBurn })),
+    passif: { nom: f.passive.name, description: propre(f.passive.description), image: f.passive.image.full },
+    sorts: f.spells.map((s) => ({ nom: s.name, description: propre(s.description), recharge: s.cooldownBurn, image: s.image.full })),
   }
 }
 const meta = { version, patch: patchRiot, roles: { source: 'Meraki Analytics', patch: `${Number(taux.patch.split('.')[0]) + 10}.${taux.patch.split('.')[1]}` }, ordre: ORDRE }
@@ -69,3 +70,27 @@ for (const a of arbres)
   a.slots.forEach((s, i) => s.runes.forEach((r) => (runes[r.name] = { arbre: a.name, ligne: i, icone: r.icon })))
 writeFileSync('src/data/generes/riot.json', JSON.stringify({ version, objets, runes, arbres: arbres.map((a) => ({ nom: a.name, icone: a.icon })) }) + '\n')
 console.log(`${Object.keys(objets).length} objets, ${Object.keys(runes).length} runes`)
+
+// ---------- icônes officielles (catalogue et fiches) ----------
+const summ = lire(`${DD}/cdn/${version}/data/fr_FR/summoner.json`).data
+const invocateurs = {}
+for (const v of Object.values(summ)) if (v.modes.includes('CLASSIC') || v.id === 'SummonerMana') invocateurs[v.name] = v.image.full
+// Fragments : Data Dragon ne les liste pas ; noms du client FR, icônes servies sous perk-images/StatMods.
+const SM = 'perk-images/StatMods/'
+const fragments = {
+  'Force adaptative': SM + 'StatModsAdaptiveForceIcon.png',
+  "Vitesse d'attaque": SM + 'StatModsAttackSpeedIcon.png',
+  'Accélération de compétence': SM + 'StatModsCDRScalingIcon.png',
+  'Vitesse de déplacement': SM + 'StatModsMovementSpeedIcon.png',
+  'PV croissants': SM + 'StatModsHealthScalingIcon.png',
+  'PV fixes': SM + 'StatModsHealthPlusIcon.png',
+  'Ténacité et résistance aux ralentissements': SM + 'StatModsTenacityIcon.png',
+}
+const icones = {
+  version,
+  arbres: arbres.map((a) => ({ nom: a.name, icone: a.icon, lignes: a.slots.map((s) => s.runes.map((r) => ({ nom: r.name, icone: r.icon }))) })),
+  fragments,
+  invocateurs,
+}
+writeFileSync('src/data/generes/icones.json', JSON.stringify(icones) + '\n')
+console.log(`${Object.keys(invocateurs).length} sorts d'invocateur, ${arbres.length} arbres de runes`)

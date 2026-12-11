@@ -112,7 +112,7 @@ export const runes: Rune[] = [
     effet: "Après avoir subi des dégâts de champions, tu te soignes progressivement.",
     pourQui: "Champions de mêlée qui subissent du poke en voie : Yone.",
     champions: ['yone'] },
-  { id: 'revetement-d-os', nom: "Revêtement d'os", arbre: 'Volonté', rang: 'Ligne 2',
+  { id: 'plaque-d-os', nom: "Plaque d'os", arbre: 'Volonté', rang: 'Ligne 2',
     effet: "Les prochains dégâts de champions que tu subis après un échange sont réduits.",
     pourQui: "Voies difficiles contre un adversaire qui te frappe souvent." },
   { id: 'surcroissance', nom: 'Surcroissance', arbre: 'Volonté', rang: 'Ligne 3',

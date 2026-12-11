@@ -69,7 +69,7 @@ function TuileObjet({ o }: { o: Objet }) {
     <div className="tuile-cadre">
     <a className="tuile" href={lien('catalogue', o.id)}>
       <div className="ligne" style={{ alignItems: 'flex-start', flexWrap: 'nowrap' }}>
-        <IconeObjet nom={o.nom} categorie={o.categorie} />
+        <IconeObjet nom={o.nom} categorie={o.categorie} riot={o.riot} taille={52} />
         <div style={{ flex: 1, minWidth: 0 }}>
           <h3 style={{ margin: 0 }}>{o.nom}</h3>
           <span className="tres-discret">{o.categorie} · {o.cout} or</span>
@@ -91,7 +91,7 @@ export function FicheObjet({ id }: { id: string }) {
       <Fil elements={[['Catalogue', lien('catalogue')], [o.nom]]} />
       <div className="carte-verre">
         <div className="ligne" style={{ alignItems: 'flex-start', flexWrap: 'nowrap', gap: 16 }}>
-          <IconeObjet nom={o.nom} categorie={o.categorie} taille={68} />
+          <IconeObjet nom={o.nom} categorie={o.categorie} riot={o.riot} taille={72} prioritaire />
           <div style={{ flex: 1 }}>
             <h1 style={{ marginBottom: 6 }}>{o.nom}</h1>
             <div className="ligne"><span className="etiquette laiton">{o.categorie}</span><span className="etiquette">{o.cout} or (indicatif)</span></div>

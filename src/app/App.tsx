@@ -111,7 +111,7 @@ export function App() {
       <footer className="pied">
         <Separateur className="pied-orn" />
         Guide LoL · patch de référence {PATCH} · valeurs indicatives, le jeu fait foi.<br />
-        Guide de fan non officiel. League of Legends est une marque de Riot Games, Inc. ; ce site n'est ni approuvé ni sponsorisé par Riot Games. Portraits et données des champions : Data Dragon (Riot Games), utilisés pour un site de fan gratuit ; ils restent la propriété de Riot Games. Les autres visuels sont originaux.
+        Guide de fan non officiel. League of Legends est une marque de Riot Games, Inc. ; ce site n'est ni approuvé ni sponsorisé par Riot Games. Portraits, icônes des sorts, des objets, des runes et des sorts d'invocateur, et données des champions : Data Dragon (Riot Games), utilisés pour un site de fan gratuit ; ils restent la propriété de Riot Games. Les autres visuels sont originaux.
       </footer>
       <nav className="nav-bas" aria-label="Sections (mobile)">
         {SECTIONS.map((x) => (

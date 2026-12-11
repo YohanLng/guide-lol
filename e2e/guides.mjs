@@ -285,6 +285,46 @@ await v('Mobile : Lux support, sélecteur de rôle et matchups', async () => {
   ok(await m.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'débordement matchups')
   await m.screenshot({ path: dir + '/lux-mobile.png' })
 })
+// ---- Images officielles (sorts, objets, runes, sorts d'invocateur)
+const charge = (p, sel) => p.$$eval(sel, (l) => l.map((i) => ({ src: i.getAttribute('src'), ok: i.complete && i.naturalWidth > 0 })))
+const toutVoir = async (p) => { for (let y = 0; y < 9000; y += 600) { await p.mouse.wheel(0, 600); await p.waitForTimeout(50) } await p.waitForLoadState('networkidle'); await p.waitForTimeout(500) }
+const img = await b.newContext({ viewport: { width: 1360, height: 900 } })
+const pi = await img.newPage(); suivre(pi)
+await v('Ahri, Sorts : image officielle de chaque sort avec la touche visible', async () => {
+  await aller(pi, '#/guides/ahri/mid/sorts'); await pi.waitForSelector('[data-testid=sorts-officiels] .icone-sort img')
+  const t = await pi.$$eval('[data-testid=sorts-officiels] .icone-sort', (l) => l.map((e) => [e.dataset.touche, e.querySelector('.pastille-touche')?.textContent, e.querySelector('img')?.getAttribute('src')]))
+  ok(JSON.stringify(t.map((x) => x[0])) === '["P","A","Z","E","R"]', 'touches ' + JSON.stringify(t))
+  ok(t.every((x) => x[0] === x[1]), 'pastilles')
+  ok(t[0][2].includes('/img/passive/') && t.slice(1).every((x) => x[2].includes('/img/spell/Ahri')), 'sources ' + JSON.stringify(t))
+  await toutVoir(pi)
+  const l = await charge(pi, '[data-testid=sorts-officiels] img, [data-testid=combo-etapes] img')
+  ok(l.length >= 5 + 8 && l.every((x) => x.ok), 'images non chargées ' + JSON.stringify(l.filter((x) => !x.ok)))
+})
+await v('Ahri, Aperçu : sorts d’invocateur et ordre des compétences en images', async () => {
+  await aller(pi, '#/guides/ahri/mid'); await pi.waitForSelector('[data-testid=ordre-competences] img')
+  const inv = await charge(pi, '[data-testid=invocateurs-fiche] img')
+  ok(inv.length === 2 && inv.every((x) => x.ok && /SummonerFlash|SummonerDot/.test(x.src)), JSON.stringify(inv))
+  ok((await pi.$$('[data-testid=ordre-competences] .icone-sort')).length === 4, 'ordre')
+})
+await v('Ahri et Aatrox, Runes et objets : page de runes et objets en images', async () => {
+  for (const [h, cle] of [['#/guides/ahri/mid/build', 'Électrocution'], ['#/guides/aatrox/top/build', 'Conquérant']]) {
+    await aller(pi, h); await pi.waitForSelector('[data-testid=page-runes]'); await toutVoir(pi)
+    ok(await pi.$(`[data-testid=page-runes] .rune-pion.cle.choisie[data-rune="${cle}"]`), 'clé ' + cle)
+    const n = await pi.$$eval('[data-testid=page-runes]', (l) => l.map((e) => e.querySelectorAll('.rune-pion.choisie').length))
+    ok(n.every((x) => x === 6), 'runes choisies par page ' + n)
+    const l = await charge(pi, '[data-testid=page-runes] img, .tuile img')
+    ok(l.length > 30 && l.every((x) => x.ok), h + ' : ' + JSON.stringify(l.filter((x) => !x.ok).slice(0, 3)))
+  }
+})
+await v('Catalogue : vraies images des objets, runes et sorts d’invocateur', async () => {
+  for (const [h, sel, min] of [['#/catalogue', '.tuile img', 60], ['#/catalogue/runes', '.tuile img, h2 img', 40], ['#/catalogue/sorts', '.carte-verre img', 10]]) {
+    await aller(pi, h); await toutVoir(pi)
+    const l = await charge(pi, sel)
+    ok(l.length >= min && l.every((x) => x.ok && x.src.startsWith('https://ddragon.leagueoflegends.com/')), `${h} : ${l.length} images, ${l.filter((x) => !x.ok).length} cassées`)
+  }
+  await pi.screenshot({ path: dir + '/catalogue-sorts.png' })
+})
+await img.close()
 await v('Aucune erreur console (mouvement réduit, mobile)', async () => { ok(erreurs.length === 0, erreurs.join(' | ')) })
 await tel.close()
 await b.close()

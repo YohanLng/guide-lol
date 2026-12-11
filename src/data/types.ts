@@ -92,6 +92,7 @@ export type CategorieObjet = 'Départ' | 'Bottes' | 'Mage' | 'Assassin' | 'Comba
 
 export interface Objet {
   id: string // slug, ex. "ombre-ardente"
+  riot: string // id Data Dragon, sert à l'image officielle (un test vérifie qu'il existe)
   nom: string
   categorie: CategorieObjet
   cout: number // coût total indicatif en or
@@ -176,8 +177,8 @@ export interface ChampionCatalogue {
 
 export interface CompetencesOfficielles {
   resume: string
-  passif: { nom: string; description: string }
-  sorts: { nom: string; description: string; recharge: string }[] // ordre A, Z, E, R
+  passif: { nom: string; description: string; image?: string } // image : fichier Data Dragon (img/passive)
+  sorts: { nom: string; description: string; recharge: string; image?: string }[] // ordre A, Z, E, R ; image : img/spell
 }
 
 /** Source d'une recommandation. Rang, région et échantillon uniquement si la source les donne. */

@@ -13,7 +13,10 @@ import { lien } from '../lib/router'
 import { slug } from '../lib/texte'
 import { useEtatSession } from '../lib/stockage'
 import { BoutonFavori, Difficulte, Fil } from '../ui/composants'
-import { IconeObjet, Portrait } from '../ui/visuels'
+import { IconeInvocateur, IconeObjet, IconeSort, ImageJeu, Portrait } from '../ui/visuels'
+import { PageRunes } from '../ui/runes'
+import { imagePassif, imageSort } from '../data/icones'
+import { INVOCATEURS_CONNUS } from '../data/sorts-invocateur'
 import { NonTrouve } from './NonTrouve'
 import { useHalo, useInclinaison } from '../ui/effets'
 import { Apparition, BoutonAimant } from '../ui/animes'
@@ -367,11 +370,19 @@ function Apercu({ c, role, v, b, enCours, calcule, lienOnglet }: {
           <div className="grille grille-2">
             <div className="carte-verre">
               <h3>Ordre des compétences</h3>
-              <p className="discret" style={{ margin: 0 }}>{v.ordreCompetences}</p>
+              <OrdreCompetences texte={v.ordreCompetences} comp={comp} />
             </div>
             <div className="carte-verre">
               <h3>Sorts d'invocateur</h3>
-              <div className="ligne">{v.sortsInvocateur.map((s) => <span key={s} className="etiquette laiton">{s}</span>)}</div>
+              <div className="ligne" style={{ gap: 14 }} data-testid="invocateurs-fiche">
+                {v.sortsInvocateur.map((s) => {
+                  const id = INVOCATEURS_CONNUS[s]
+                  const contenu = <><IconeInvocateur nom={s} taille={44} /><span>{s}</span></>
+                  return id
+                    ? <a key={s} href={lien('catalogue', 'sorts') + '#sort-' + id} className="ligne invocateur-fiche" style={{ gap: 10 }}>{contenu}</a>
+                    : <span key={s} className="ligne" style={{ gap: 10 }}>{contenu}</span>
+                })}
+              </div>
             </div>
           </div>
           {v.objectifsDebut.length > 0 && (
@@ -436,13 +447,16 @@ function SortsOfficiels({ id, conseils }: { id: string; conseils?: Partial<Recor
   const comp = useCompetences(id)
   if (comp === undefined) return <p className="tres-discret" aria-busy="true">Chargement des sorts officiels…</p>
   if (comp === null) return <p className="tres-discret">Sorts officiels indisponibles pour le moment.</p>
-  const lignes = [{ touche: 'P', nom: comp.passif.nom, description: comp.passif.description, recharge: '' }, ...comp.sorts.map((s, i) => ({ touche: TOUCHES[i], ...s }))]
+  const lignes = [
+    { touche: 'P', nom: comp.passif.nom, description: comp.passif.description, recharge: '', url: comp.passif.image && imagePassif(comp.passif.image) },
+    ...comp.sorts.map((s, i) => ({ touche: TOUCHES[i], ...s, url: s.image && imageSort(s.image) })),
+  ]
   return (
     <div className="grille grille-2" data-testid="sorts-officiels">
       {lignes.map((s) => (
         <div key={s.touche} className="carte-verre">
-          <div className="ligne" style={{ marginBottom: 10 }}>
-            <span className="touche">{s.touche}</span>
+          <div className="ligne" style={{ marginBottom: 12, gap: 14, flexWrap: 'nowrap' }}>
+            <IconeSort url={s.url} nom={s.nom} touche={s.touche} taille={52} />
             <h3 style={{ margin: 0, flex: 1 }}>{s.nom}</h3>
             {recharge(s.recharge) && <span className="tres-discret">{recharge(s.recharge)}</span>}
           </div>
@@ -454,7 +468,56 @@ function SortsOfficiels({ id, conseils }: { id: string; conseils?: Partial<Recor
   )
 }
 
+/** Ordre de montée : icônes des sorts dans l'ordre (R d'abord s'il est prioritaire), puis le texte complet. */
+function OrdreCompetences({ texte, comp }: { texte: string; comp?: CompetencesOfficielles | null }) {
+  const seq = /([PAZER](?:\s*>\s*[PAZER])+)/.exec(texte)
+  if (!seq || !comp) return <p className="discret" style={{ margin: 0 }}>{texte}</p>
+  const etapes = seq[1].split(/\s*>\s*/)
+  if (/^R\b/.test(texte) && etapes[0] !== 'R') etapes.unshift('R')
+  const pur = texte.trim() === seq[1]
+  return (
+    <>
+      <div className="ligne" style={{ gap: 8, marginBottom: pur ? 0 : 10 }} data-testid="ordre-competences">
+        {etapes.map((t, i) => (
+          <span key={i} className="ligne" style={{ gap: 8 }}>
+            <EtapeCombo t={t} comp={comp} />
+            {i < etapes.length - 1 && <span className="tres-discret">›</span>}
+          </span>
+        ))}
+      </div>
+      {!pur && <p className="discret" style={{ margin: 0 }}>{texte}</p>}
+    </>
+  )
+}
+
+/** Une étape de combo : image du sort (touche visible) ou du sort d'invocateur, sinon la touche en texte. */
+function EtapeCombo({ t, comp }: { t: string; comp?: CompetencesOfficielles | null }) {
+  const m = /^([PAZER])\b\s*(.*)$/.exec(t)
+  if (m && comp) {
+    const i = TOUCHES.indexOf(m[1] as (typeof TOUCHES)[number])
+    const sort = m[1] === 'P' ? { nom: comp.passif.nom, url: comp.passif.image && imagePassif(comp.passif.image) } : { nom: comp.sorts[i]?.nom ?? m[1], url: comp.sorts[i]?.image && imageSort(comp.sorts[i].image!) }
+    return (
+      <span className="combo-etape" title={sort.nom}>
+        <IconeSort url={sort.url} nom={sort.nom} touche={m[1]} taille={40} />
+        {m[2] && <span className="tres-discret" style={{ fontSize: '.78rem', maxWidth: 110, textAlign: 'center' }}>{m[2].replace(/^\((.*)\)$/, '$1')}</span>}
+      </span>
+    )
+  }
+  const inv = Object.keys(INVOCATEURS_CONNUS).find((n) => t.startsWith(n))
+  if (inv) {
+    const reste = t.slice(inv.length).trim()
+    return (
+      <span className="combo-etape" title={inv}>
+        <IconeInvocateur nom={inv} taille={40} />
+        <span className="tres-discret" style={{ fontSize: '.78rem', maxWidth: 110, textAlign: 'center' }}>{inv}{reste && ' ' + reste}</span>
+      </span>
+    )
+  }
+  return <span className="touche">{t}</span>
+}
+
 function Sorts({ c, v, b, redige, astuces }: { c: ChampionCatalogue; v?: Variante; b?: BaseRedigee; redige: boolean; astuces?: string[] }) {
+  const comp = useCompetences(c.id)
   return (
     <div className="grille" style={{ gap: 18 }}>
       <p className="tres-discret" style={{ margin: 0 }}>
@@ -479,11 +542,11 @@ function Sorts({ c, v, b, redige, astuces }: { c: ChampionCatalogue; v?: Variant
                   <h3 style={{ margin: 0 }}>{k.nom}</h3>
                   {k.difficulte ? <Difficulte niveau={k.difficulte} /> : <span className="tres-discret">calculé</span>}
                 </div>
-                <div className="ligne" style={{ margin: '12px 0', gap: 6 }}>
+                <div className="ligne" style={{ margin: '14px 0', gap: 8, alignItems: 'flex-start' }} data-testid="combo-etapes">
                   {k.touches.split(/\s*[>→]\s*/).map((t, i, a) => (
-                    <span key={i} className="ligne" style={{ gap: 6 }}>
-                      <span className="touche">{t}</span>
-                      {i < a.length - 1 && <span className="tres-discret">›</span>}
+                    <span key={i} className="ligne" style={{ gap: 8, alignItems: 'flex-start' }}>
+                      <EtapeCombo t={t} comp={comp} />
+                      {i < a.length - 1 && <span className="tres-discret" style={{ lineHeight: '40px' }}>›</span>}
                     </span>
                   ))}
                 </div>
@@ -505,7 +568,7 @@ function ListeObjets({ ids, riot }: { ids: string[]; riot?: Record<string, Objet
         if (o)
           return (
             <a key={id + i} href={lien('catalogue', id)} className="ligne tuile" style={{ padding: 10, gap: 12 }}>
-              <IconeObjet nom={o.nom} categorie={o.categorie} taille={38} />
+              <IconeObjet nom={o.nom} categorie={o.categorie} riot={o.riot} taille={38} />
               <span style={{ flex: 1 }}>{o.nom}</span>
               <span className="tres-discret">{o.cout} or</span>
             </a>
@@ -513,7 +576,7 @@ function ListeObjets({ ids, riot }: { ids: string[]; riot?: Record<string, Objet
         const r = riot?.[id]
         return (
           <div key={id + i} className="ligne tuile" style={{ padding: 10, gap: 12 }} title={r?.resume} data-objet={id}>
-            <img src={iconeObjet(id)} alt="" width={38} height={38} loading="lazy" style={{ borderRadius: 8, flexShrink: 0 }} />
+            <ImageJeu url={iconeObjet(id)} nom={r ? r.nom : `Objet ${id}`} taille={38} className="objet" />
             <span style={{ flex: 1 }}>{r ? r.nom : `Objet ${id}`}</span>
             {r && <span className="tres-discret">{r.cout} or</span>}
           </div>
@@ -530,19 +593,12 @@ function Build({ v, objetsRiot, calcule }: { v: Variante; objetsRiot?: Record<st
       {v.runes.length === 0 && (
         <p className="discret" data-testid="runes-a-completer">Runes et objets pas encore rédigés pour ce champion : suis la page recommandée par le client du jeu. Aucune page n’est inventée.</p>
       )}
-      <div className="grille grille-2">
+      <div className="grille grille-runes">
         {v.runes.map((r) => (
           <div key={r.nom} className="carte-verre">
             <h3>{r.nom}</h3>
-            <div className="ligne" style={{ marginBottom: 12 }}>
-              <span className="etiquette laiton">{r.principale}</span>
-              <span className="etiquette">{r.secondaire}</span>
-            </div>
-            <p style={{ fontWeight: 700, color: 'var(--accent)', margin: '0 0 6px' }}>{r.cle}</p>
-            <ul className="puces">{r.lignes.map((l) => <li key={l}>{l}</li>)}</ul>
-            <ul className="puces" style={{ marginTop: 8 }}>{r.lignesSecondaires.map((l) => <li key={l}>{l}</li>)}</ul>
-            <p className="tres-discret" style={{ margin: '8px 0' }}>Fragments : {r.fragments.join(' · ')}</p>
-            <p className="discret" style={{ margin: 0 }}>{r.pourquoi}</p>
+            <PageRunes r={r} />
+            {r.pourquoi && <p className="discret" style={{ margin: '10px 0 0' }}>{r.pourquoi}</p>}
           </div>
         ))}
       </div>
