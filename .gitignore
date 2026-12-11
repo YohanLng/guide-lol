@@ -4,3 +4,7 @@ dist
 .env*
 e2e/captures
 *.tsbuildinfo
+
+# Carte 3D : fichiers intermédiaires de Blender
+blender/sortie/
+blender/*.blend1
