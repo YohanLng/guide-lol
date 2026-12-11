@@ -187,12 +187,28 @@ await verif('5c. Scénario macro : bonne réponse comptée', async () => {
 // 6. Carte
 await verif('6. Carte : clic zone fosse-baron → panneau, URL #/carte/fosse-baron', async () => {
   await aller(page, '#/carte')
+  await page.getByRole('button', { name: 'Vue 2D' }).click()
   await page.locator('svg.carte-faille [data-zone="fosse-baron"]').click()
   await page.waitForFunction(() => location.hash === '#/carte/fosse-baron')
   const panneau = page.locator('[aria-live="polite"]')
   await panneau.locator('h2').waitFor()
   attendre((await panneau.locator('[data-fav="zone:fosse-baron"]').count()) === 1, 'panneau détail sans la zone fosse-baron')
   attendre((await page.locator('[data-zone="fosse-baron"]').getAttribute('aria-pressed')) === 'true', 'zone non marquée active')
+})
+
+await verif('6b. Carte 3D : modèle chargé, clic au centre → fiche, lien direct vers une tour', async () => {
+  await aller(page, '#/carte')
+  await page.getByRole('button', { name: 'Vue 3D' }).click()
+  await page.locator('.carte-3d[data-etat="pret"]').waitFor({ timeout: 30000 })
+  const c = await page.locator('.carte-3d canvas').boundingBox()
+  attendre(c && c.width > 200, 'canvas 3D trop petit')
+  // Le centre de la carte est le croisement mid / rivière : toujours un élément cliquable.
+  await page.mouse.click(c.x + c.width / 2, c.y + c.height / 2)
+  await page.waitForFunction(() => /^#\/carte\/(voie-mid|riviere)$/.test(location.hash))
+  await page.locator('[aria-live="polite"] h2').waitFor()
+  await aller(page, '#/carte/tour-bleue-mid-ext')
+  attendre((await page.locator('[aria-live="polite"] h2').textContent()).includes('Tour extérieure du milieu'), 'fiche d’élément absente')
+  await page.getByRole('button', { name: 'Vue 2D' }).click()
 })
 
 // 8. Visuels (PC)

@@ -1,0 +1,791 @@
+{
+ "taille": 14.8,
+ "elements": [
+  {
+   "id": "tour-bleue-top-ext",
+   "zone": "tours",
+   "kind": "tour-ext",
+   "equipe": "bleue",
+   "nom": "Tour extérieure du haut (bleue)",
+   "pos": [
+    0.98,
+    10.44
+   ]
+  },
+  {
+   "id": "tour-bleue-top-int",
+   "zone": "tours",
+   "kind": "tour-int",
+   "equipe": "bleue",
+   "nom": "Tour intérieure du haut (bleue)",
+   "pos": [
+    1.51,
+    6.7
+   ]
+  },
+  {
+   "id": "tour-bleue-top-inhib",
+   "zone": "tours",
+   "kind": "tour-inhib",
+   "equipe": "bleue",
+   "nom": "Tour d'inhibiteur du haut (bleue)",
+   "pos": [
+    1.17,
+    4.29
+   ]
+  },
+  {
+   "id": "tour-bleue-mid-ext",
+   "zone": "tours",
+   "kind": "tour-ext",
+   "equipe": "bleue",
+   "nom": "Tour extérieure du milieu (bleue)",
+   "pos": [
+    5.85,
+    6.4
+   ]
+  },
+  {
+   "id": "tour-bleue-mid-int",
+   "zone": "tours",
+   "kind": "tour-int",
+   "equipe": "bleue",
+   "nom": "Tour intérieure du milieu (bleue)",
+   "pos": [
+    5.05,
+    4.81
+   ]
+  },
+  {
+   "id": "tour-bleue-mid-inhib",
+   "zone": "tours",
+   "kind": "tour-inhib",
+   "equipe": "bleue",
+   "nom": "Tour d'inhibiteur du milieu (bleue)",
+   "pos": [
+    3.65,
+    3.7
+   ]
+  },
+  {
+   "id": "tour-bleue-bot-ext",
+   "zone": "tours",
+   "kind": "tour-ext",
+   "equipe": "bleue",
+   "nom": "Tour extérieure du bas (bleue)",
+   "pos": [
+    10.5,
+    1.03
+   ]
+  },
+  {
+   "id": "tour-bleue-bot-int",
+   "zone": "tours",
+   "kind": "tour-int",
+   "equipe": "bleue",
+   "nom": "Tour intérieure du bas (bleue)",
+   "pos": [
+    6.92,
+    1.48
+   ]
+  },
+  {
+   "id": "tour-bleue-bot-inhib",
+   "zone": "tours",
+   "kind": "tour-inhib",
+   "equipe": "bleue",
+   "nom": "Tour d'inhibiteur du bas (bleue)",
+   "pos": [
+    4.28,
+    1.25
+   ]
+  },
+  {
+   "id": "tour-bleue-nexus-1",
+   "zone": "tours",
+   "kind": "tour-nexus",
+   "equipe": "bleue",
+   "nom": "Tour du nexus n°1 (bleue)",
+   "pos": [
+    1.75,
+    2.27
+   ]
+  },
+  {
+   "id": "tour-bleue-nexus-2",
+   "zone": "tours",
+   "kind": "tour-nexus",
+   "equipe": "bleue",
+   "nom": "Tour du nexus n°2 (bleue)",
+   "pos": [
+    2.18,
+    1.81
+   ]
+  },
+  {
+   "id": "inhibiteur-bleue-top",
+   "zone": "inhibiteurs",
+   "kind": "inhibiteur",
+   "equipe": "bleue",
+   "nom": "Inhibiteur du haut (bleue)",
+   "pos": [
+    1.17,
+    3.57
+   ]
+  },
+  {
+   "id": "inhibiteur-bleue-mid",
+   "zone": "inhibiteurs",
+   "kind": "inhibiteur",
+   "equipe": "bleue",
+   "nom": "Inhibiteur du milieu (bleue)",
+   "pos": [
+    3.2,
+    3.21
+   ]
+  },
+  {
+   "id": "inhibiteur-bleue-bot",
+   "zone": "inhibiteurs",
+   "kind": "inhibiteur",
+   "equipe": "bleue",
+   "nom": "Inhibiteur du bas (bleue)",
+   "pos": [
+    3.45,
+    1.24
+   ]
+  },
+  {
+   "id": "nexus-bleue",
+   "zone": "nexus",
+   "kind": "nexus",
+   "equipe": "bleue",
+   "nom": "Nexus bleue",
+   "pos": [
+    1.55,
+    1.62
+   ]
+  },
+  {
+   "id": "fontaine-bleue",
+   "zone": "base-bleue",
+   "kind": "fontaine",
+   "equipe": "bleue",
+   "nom": "Fontaine bleue",
+   "pos": [
+    0.85,
+    0.85
+   ]
+  },
+  {
+   "id": "buff-bleu-bleue",
+   "zone": "buff-bleu",
+   "kind": "buff-bleu",
+   "equipe": "bleue",
+   "nom": "Buff bleu (Sentinelle bleue) – jungle bleue",
+   "pos": [
+    3.87,
+    7.9
+   ]
+  },
+  {
+   "id": "buff-rouge-bleue",
+   "zone": "buff-rouge",
+   "kind": "buff-rouge",
+   "equipe": "bleue",
+   "nom": "Buff rouge (Ronce-dos rouge) – jungle bleue",
+   "pos": [
+    7.86,
+    4.01
+   ]
+  },
+  {
+   "id": "gromp-bleue",
+   "zone": "jungle",
+   "kind": "gromp",
+   "equipe": "bleue",
+   "nom": "Grompf – jungle bleue",
+   "pos": [
+    2.11,
+    8.45
+   ]
+  },
+  {
+   "id": "loups-bleue",
+   "zone": "jungle",
+   "kind": "loups",
+   "equipe": "bleue",
+   "nom": "Loups – jungle bleue",
+   "pos": [
+    3.78,
+    6.44
+   ]
+  },
+  {
+   "id": "raptors-bleue",
+   "zone": "jungle",
+   "kind": "raptors",
+   "equipe": "bleue",
+   "nom": "Raptors – jungle bleue",
+   "pos": [
+    6.95,
+    5.46
+   ]
+  },
+  {
+   "id": "krugs-bleue",
+   "zone": "jungle",
+   "kind": "krugs",
+   "equipe": "bleue",
+   "nom": "Krugs – jungle bleue",
+   "pos": [
+    8.4,
+    2.7
+   ]
+  },
+  {
+   "id": "brousse-riviere-mid-bleue",
+   "zone": "brousses",
+   "kind": "brousse",
+   "equipe": "bleue",
+   "nom": "Brousse de rivière près du mid – moitié bleue",
+   "pos": [
+    6.45,
+    8.35
+   ]
+  },
+  {
+   "id": "brousse-pixel-bleue",
+   "zone": "brousses",
+   "kind": "brousse",
+   "equipe": "bleue",
+   "nom": "Brousse « pixel » (rivière) – moitié bleue",
+   "pos": [
+    5.55,
+    9.05
+   ]
+  },
+  {
+   "id": "brousse-tri-bleue",
+   "zone": "brousses",
+   "kind": "brousse",
+   "equipe": "bleue",
+   "nom": "Tri-brousse – moitié bleue",
+   "pos": [
+    2.55,
+    10.95
+   ]
+  },
+  {
+   "id": "brousse-top-lane-1-bleue",
+   "zone": "brousses",
+   "kind": "brousse",
+   "equipe": "bleue",
+   "nom": "Brousse de voie (top) – moitié bleue",
+   "pos": [
+    0.55,
+    12.35
+   ]
+  },
+  {
+   "id": "brousse-top-lane-2-bleue",
+   "zone": "brousses",
+   "kind": "brousse",
+   "equipe": "bleue",
+   "nom": "Brousse de voie (top) – moitié bleue",
+   "pos": [
+    1.35,
+    13.55
+   ]
+  },
+  {
+   "id": "brousse-mid-cote-bleue",
+   "zone": "brousses",
+   "kind": "brousse",
+   "equipe": "bleue",
+   "nom": "Brousse de côté du mid – moitié bleue",
+   "pos": [
+    5.35,
+    7.25
+   ]
+  },
+  {
+   "id": "brousse-buff-bleu-bleue",
+   "zone": "brousses",
+   "kind": "brousse",
+   "equipe": "bleue",
+   "nom": "Brousse près du buff bleu – moitié bleue",
+   "pos": [
+    3.3,
+    9.05
+   ]
+  },
+  {
+   "id": "brousse-raptors-bleue",
+   "zone": "brousses",
+   "kind": "brousse",
+   "equipe": "bleue",
+   "nom": "Brousse près des raptors – moitié bleue",
+   "pos": [
+    6.35,
+    4.7
+   ]
+  },
+  {
+   "id": "brousse-buff-rouge-bleue",
+   "zone": "brousses",
+   "kind": "brousse",
+   "equipe": "bleue",
+   "nom": "Brousse près du buff rouge – moitié bleue",
+   "pos": [
+    8.85,
+    3.65
+   ]
+  },
+  {
+   "id": "brousse-dragon-entree-bleue",
+   "zone": "brousses",
+   "kind": "brousse",
+   "equipe": "bleue",
+   "nom": "Brousse à l’entrée du dragon – moitié bleue",
+   "pos": [
+    8.95,
+    5.6
+   ]
+  },
+  {
+   "id": "brousse-krugs-bleue",
+   "zone": "brousses",
+   "kind": "brousse",
+   "equipe": "bleue",
+   "nom": "Brousse des krugs – moitié bleue",
+   "pos": [
+    9.2,
+    2.05
+   ]
+  },
+  {
+   "id": "tour-rouge-bot-ext",
+   "zone": "tours",
+   "kind": "tour-ext",
+   "equipe": "rouge",
+   "nom": "Tour extérieure du bas (rouge)",
+   "pos": [
+    13.82,
+    4.36
+   ]
+  },
+  {
+   "id": "tour-rouge-bot-int",
+   "zone": "tours",
+   "kind": "tour-int",
+   "equipe": "rouge",
+   "nom": "Tour intérieure du bas (rouge)",
+   "pos": [
+    13.29,
+    8.1
+   ]
+  },
+  {
+   "id": "tour-rouge-bot-inhib",
+   "zone": "tours",
+   "kind": "tour-inhib",
+   "equipe": "rouge",
+   "nom": "Tour d'inhibiteur du bas (rouge)",
+   "pos": [
+    13.63,
+    10.51
+   ]
+  },
+  {
+   "id": "tour-rouge-mid-ext",
+   "zone": "tours",
+   "kind": "tour-ext",
+   "equipe": "rouge",
+   "nom": "Tour extérieure du milieu (rouge)",
+   "pos": [
+    8.95,
+    8.4
+   ]
+  },
+  {
+   "id": "tour-rouge-mid-int",
+   "zone": "tours",
+   "kind": "tour-int",
+   "equipe": "rouge",
+   "nom": "Tour intérieure du milieu (rouge)",
+   "pos": [
+    9.75,
+    9.99
+   ]
+  },
+  {
+   "id": "tour-rouge-mid-inhib",
+   "zone": "tours",
+   "kind": "tour-inhib",
+   "equipe": "rouge",
+   "nom": "Tour d'inhibiteur du milieu (rouge)",
+   "pos": [
+    11.15,
+    11.1
+   ]
+  },
+  {
+   "id": "tour-rouge-top-ext",
+   "zone": "tours",
+   "kind": "tour-ext",
+   "equipe": "rouge",
+   "nom": "Tour extérieure du haut (rouge)",
+   "pos": [
+    4.3,
+    13.77
+   ]
+  },
+  {
+   "id": "tour-rouge-top-int",
+   "zone": "tours",
+   "kind": "tour-int",
+   "equipe": "rouge",
+   "nom": "Tour intérieure du haut (rouge)",
+   "pos": [
+    7.88,
+    13.32
+   ]
+  },
+  {
+   "id": "tour-rouge-top-inhib",
+   "zone": "tours",
+   "kind": "tour-inhib",
+   "equipe": "rouge",
+   "nom": "Tour d'inhibiteur du haut (rouge)",
+   "pos": [
+    10.52,
+    13.55
+   ]
+  },
+  {
+   "id": "tour-rouge-nexus-1",
+   "zone": "tours",
+   "kind": "tour-nexus",
+   "equipe": "rouge",
+   "nom": "Tour du nexus n°1 (rouge)",
+   "pos": [
+    13.05,
+    12.53
+   ]
+  },
+  {
+   "id": "tour-rouge-nexus-2",
+   "zone": "tours",
+   "kind": "tour-nexus",
+   "equipe": "rouge",
+   "nom": "Tour du nexus n°2 (rouge)",
+   "pos": [
+    12.62,
+    12.99
+   ]
+  },
+  {
+   "id": "inhibiteur-rouge-bot",
+   "zone": "inhibiteurs",
+   "kind": "inhibiteur",
+   "equipe": "rouge",
+   "nom": "Inhibiteur du bas (rouge)",
+   "pos": [
+    13.63,
+    11.23
+   ]
+  },
+  {
+   "id": "inhibiteur-rouge-mid",
+   "zone": "inhibiteurs",
+   "kind": "inhibiteur",
+   "equipe": "rouge",
+   "nom": "Inhibiteur du milieu (rouge)",
+   "pos": [
+    11.6,
+    11.59
+   ]
+  },
+  {
+   "id": "inhibiteur-rouge-top",
+   "zone": "inhibiteurs",
+   "kind": "inhibiteur",
+   "equipe": "rouge",
+   "nom": "Inhibiteur du haut (rouge)",
+   "pos": [
+    11.35,
+    13.56
+   ]
+  },
+  {
+   "id": "nexus-rouge",
+   "zone": "nexus",
+   "kind": "nexus",
+   "equipe": "rouge",
+   "nom": "Nexus rouge",
+   "pos": [
+    13.25,
+    13.18
+   ]
+  },
+  {
+   "id": "fontaine-rouge",
+   "zone": "base-rouge",
+   "kind": "fontaine",
+   "equipe": "rouge",
+   "nom": "Fontaine rouge",
+   "pos": [
+    13.95,
+    13.95
+   ]
+  },
+  {
+   "id": "buff-bleu-rouge",
+   "zone": "buff-bleu",
+   "kind": "buff-bleu",
+   "equipe": "rouge",
+   "nom": "Buff bleu (Sentinelle bleue) – jungle rouge",
+   "pos": [
+    10.93,
+    6.9
+   ]
+  },
+  {
+   "id": "buff-rouge-rouge",
+   "zone": "buff-rouge",
+   "kind": "buff-rouge",
+   "equipe": "rouge",
+   "nom": "Buff rouge (Ronce-dos rouge) – jungle rouge",
+   "pos": [
+    6.94,
+    10.79
+   ]
+  },
+  {
+   "id": "gromp-rouge",
+   "zone": "jungle",
+   "kind": "gromp",
+   "equipe": "rouge",
+   "nom": "Grompf – jungle rouge",
+   "pos": [
+    12.69,
+    6.35
+   ]
+  },
+  {
+   "id": "loups-rouge",
+   "zone": "jungle",
+   "kind": "loups",
+   "equipe": "rouge",
+   "nom": "Loups – jungle rouge",
+   "pos": [
+    11.02,
+    8.36
+   ]
+  },
+  {
+   "id": "raptors-rouge",
+   "zone": "jungle",
+   "kind": "raptors",
+   "equipe": "rouge",
+   "nom": "Raptors – jungle rouge",
+   "pos": [
+    7.85,
+    9.34
+   ]
+  },
+  {
+   "id": "krugs-rouge",
+   "zone": "jungle",
+   "kind": "krugs",
+   "equipe": "rouge",
+   "nom": "Krugs – jungle rouge",
+   "pos": [
+    6.4,
+    12.1
+   ]
+  },
+  {
+   "id": "brousse-riviere-mid-rouge",
+   "zone": "brousses",
+   "kind": "brousse",
+   "equipe": "rouge",
+   "nom": "Brousse de rivière près du mid – moitié rouge",
+   "pos": [
+    8.35,
+    6.45
+   ]
+  },
+  {
+   "id": "brousse-pixel-rouge",
+   "zone": "brousses",
+   "kind": "brousse",
+   "equipe": "rouge",
+   "nom": "Brousse « pixel » (rivière) – moitié rouge",
+   "pos": [
+    9.25,
+    5.75
+   ]
+  },
+  {
+   "id": "brousse-tri-rouge",
+   "zone": "brousses",
+   "kind": "brousse",
+   "equipe": "rouge",
+   "nom": "Tri-brousse – moitié rouge",
+   "pos": [
+    12.25,
+    3.85
+   ]
+  },
+  {
+   "id": "brousse-top-lane-1-rouge",
+   "zone": "brousses",
+   "kind": "brousse",
+   "equipe": "rouge",
+   "nom": "Brousse de voie (top) – moitié rouge",
+   "pos": [
+    14.25,
+    2.45
+   ]
+  },
+  {
+   "id": "brousse-top-lane-2-rouge",
+   "zone": "brousses",
+   "kind": "brousse",
+   "equipe": "rouge",
+   "nom": "Brousse de voie (top) – moitié rouge",
+   "pos": [
+    13.45,
+    1.25
+   ]
+  },
+  {
+   "id": "brousse-mid-cote-rouge",
+   "zone": "brousses",
+   "kind": "brousse",
+   "equipe": "rouge",
+   "nom": "Brousse de côté du mid – moitié rouge",
+   "pos": [
+    9.45,
+    7.55
+   ]
+  },
+  {
+   "id": "brousse-buff-bleu-rouge",
+   "zone": "brousses",
+   "kind": "brousse",
+   "equipe": "rouge",
+   "nom": "Brousse près du buff bleu – moitié rouge",
+   "pos": [
+    11.5,
+    5.75
+   ]
+  },
+  {
+   "id": "brousse-raptors-rouge",
+   "zone": "brousses",
+   "kind": "brousse",
+   "equipe": "rouge",
+   "nom": "Brousse près des raptors – moitié rouge",
+   "pos": [
+    8.45,
+    10.1
+   ]
+  },
+  {
+   "id": "brousse-buff-rouge-rouge",
+   "zone": "brousses",
+   "kind": "brousse",
+   "equipe": "rouge",
+   "nom": "Brousse près du buff rouge – moitié rouge",
+   "pos": [
+    5.95,
+    11.15
+   ]
+  },
+  {
+   "id": "brousse-dragon-entree-rouge",
+   "zone": "brousses",
+   "kind": "brousse",
+   "equipe": "rouge",
+   "nom": "Brousse à l’entrée du dragon – moitié rouge",
+   "pos": [
+    5.85,
+    9.2
+   ]
+  },
+  {
+   "id": "brousse-krugs-rouge",
+   "zone": "brousses",
+   "kind": "brousse",
+   "equipe": "rouge",
+   "nom": "Brousse des krugs – moitié rouge",
+   "pos": [
+    5.6,
+    12.75
+   ]
+  },
+  {
+   "id": "baron",
+   "zone": "fosse-baron",
+   "kind": "baron",
+   "nom": "Baron Nashor",
+   "pos": [
+    5.01,
+    10.47
+   ]
+  },
+  {
+   "id": "dragon",
+   "zone": "fosse-dragon",
+   "kind": "dragon",
+   "nom": "Dragon élémentaire",
+   "pos": [
+    9.79,
+    4.33
+   ]
+  },
+  {
+   "id": "larves-du-neant",
+   "zone": "larves",
+   "kind": "larves",
+   "nom": "Larves du Néant",
+   "pos": [
+    4.45,
+    10.95
+   ]
+  },
+  {
+   "id": "heraut-de-la-faille",
+   "zone": "heraut",
+   "kind": "heraut",
+   "nom": "Héraut de la Faille",
+   "pos": [
+    5.55,
+    10.95
+   ]
+  },
+  {
+   "id": "carapateur-haut",
+   "zone": "carapateur",
+   "kind": "carapateur",
+   "nom": "Carapateur (rivière du haut)",
+   "pos": [
+    4.4,
+    9.6
+   ]
+  },
+  {
+   "id": "carapateur-bas",
+   "zone": "carapateur",
+   "kind": "carapateur",
+   "nom": "Carapateur (rivière du bas)",
+   "pos": [
+    10.4,
+    5.2
+   ]
+  }
+ ]
+}

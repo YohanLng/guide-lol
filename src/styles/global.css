@@ -215,6 +215,17 @@ button.tuile { text-align: left; width: 100%; cursor: pointer; }
 .zone-svg:hover, .zone-svg.active { filter: brightness(1.45) drop-shadow(0 0 6px rgba(240,213,149,.6)); }
 .disposition-carte { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; align-items: start; }
 @media (max-width: 860px) { .disposition-carte { grid-template-columns: 1fr; } }
+.bascule-carte { gap: 6px; margin: 2px 4px 10px; }
+.bascule-carte .puce-filtre { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font: inherit; }
+.carte-3d { position: relative; width: 100%; aspect-ratio: 1 / 0.92; border-radius: var(--rayon); overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 40%, #1b2a33 0%, #0b1118 70%); }
+.carte-3d canvas { display: block; width: 100%; height: 100%; touch-action: manipulation; }
+.carte-3d-attente { position: absolute; inset: 0; display: grid; place-items: center; color: var(--texte-3); font-size: .9rem; }
+.carte-3d-etiquette { position: absolute; transform: translate(-50%, calc(-100% - 14px)); pointer-events: none; white-space: nowrap;
+  padding: 5px 10px; border-radius: 999px; font-size: .8rem; background: rgba(9,12,20,.86); border: 1px solid rgba(216,180,106,.45); color: #f3e6c4; }
+.etiquette.equipe-bleue { color: #8cc8ff; border-color: rgba(71,184,255,.45); }
+.etiquette.equipe-rouge { color: #ff9a85; border-color: rgba(255,90,60,.45); }
+@media (max-width: 860px) { .carte-3d { aspect-ratio: 1 / 1.05; } }
 
 /* ---------- accueil ---------- */
 .heros { position: relative; isolation: isolate; padding: 30px 0 34px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 30px; align-items: center; }
