@@ -14,7 +14,7 @@ interface Props {
 }
 
 const TAILLE = 14.8
-const URL_MODELE = `${import.meta.env.BASE_URL}carte/faille.glb`
+const URL_MODELE = `${import.meta.env.BASE_URL}carte/faille.json`
 const SURBRILLANCE = new THREE.Color('#ffd27a')
 
 interface Cliquable {

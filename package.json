@@ -12,7 +12,7 @@
     "preview": "vite preview",
     "carte:elements": "python3 blender/generer_elements.py",
     "carte:construire": "python3 blender/construire_carte.py",
-    "carte:compresser": "gltfpack -i blender/sortie/faille-brut.glb -o public/carte/faille.glb -cc -kn -ke",
+    "carte:compresser": "gltfpack -i blender/sortie/faille-brut.glb -o public/carte/faille.gltf -cc -kn -ke && node blender/embarquer_gltf.mjs",
     "carte": "npm run carte:construire && npm run carte:compresser"
   },
   "dependencies": {
