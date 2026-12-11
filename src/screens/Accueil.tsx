@@ -6,7 +6,8 @@ import { useAvancement } from './Progression'
 import { useProgression } from '../lib/stockage'
 import { CarteFaille } from '../ui/CarteFaille'
 import { aller } from '../lib/router'
-import { useRef } from 'react'
+import { lazy, Suspense, useRef, useState } from 'react'
+import { elementsCarte, ficheCarte } from '../data/carte3d'
 import { useHalo } from '../ui/effets'
 import { Apparition, BoutonAimant } from '../ui/animes'
 import { catalogue, variantes } from '../data/guides'
@@ -16,9 +17,26 @@ export const SECTIONS = [
   { id: 'guides', nom: 'Guides', icone: Swords, texte: `Les ${catalogue.length} champions par rôle, des guides détaillés et leurs matchups.` },
   { id: 'dictionnaire', nom: 'Dictionnaire', icone: BookOpen, texte: `${dictionnaire.length} termes du jargon expliqués simplement.` },
   { id: 'catalogue', nom: 'Catalogue', icone: Library, texte: `${objets.length} objets, les runes et les sorts d'invocateur.` },
-  { id: 'carte', nom: 'Carte', icone: Map, texte: `${zones.length} zones cliquables de la Faille.` },
+  { id: 'carte', nom: 'Carte', icone: Map, texte: `La Faille en 3D : ${elementsCarte.length} éléments et ${zones.length} zones cliquables.` },
   { id: 'progression', nom: 'Progression', icone: TrendingUp, texte: `${progression.length} étapes, des exercices et des scénarios de macro.` },
 ] as const
+
+const Carte3D = lazy(() => import('../ui/Carte3D'))
+const nomDe = (id: string) => ficheCarte(id)?.nom ?? id
+
+/** Visuel de l'accueil : la carte 3D (un clic ouvre la fiche dans la section Carte), en 2D si WebGL manque. */
+function CarteAccueil() {
+  const [indisponible, setIndisponible] = useState(false)
+  // Le visuel est masqué sur mobile (≤ 860 px) : inutile d'y télécharger la 3D.
+  const [grandEcran] = useState(() => typeof window === 'undefined' || window.matchMedia('(min-width: 861px)').matches)
+  if (!grandEcran) return null
+  if (indisponible) return <CarteFaille onSelect={(id) => aller('carte', id)} nomZone={nomDe} />
+  return (
+    <Suspense fallback={<div className="carte-3d"><div className="carte-3d-attente">Chargement de la carte 3D…</div></div>}>
+      <Carte3D onSelect={(id) => aller('carte', id)} nomDe={nomDe} onErreur={() => setIndisponible(true)} />
+    </Suspense>
+  )
+}
 
 const guidesDetailles = catalogue.filter((c) => variantes.some((v) => v.champion === c.id))
 
@@ -53,7 +71,7 @@ export function Accueil() {
         </div>
         <div className="heros-visuel carte-verre" style={{ padding: 10 }}>
           <Coins />
-          <CarteFaille onSelect={(id) => aller('carte', id)} nomZone={(id) => zones.find((z) => z.id === id)?.nom ?? id} />
+          <CarteAccueil />
         </div>
       </section>
 
