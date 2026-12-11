@@ -21,6 +21,7 @@ interface Cliquable {
   objet: THREE.Object3D
   id: string
   zone: string
+  sol: boolean
   materiaux: { m: THREE.MeshStandardMaterial; emissif: THREE.Color; force: number }[]
 }
 
@@ -100,7 +101,8 @@ export default function Carte3D({ active, onSelect, nomDe, onErreur }: Props) {
       const { active: a, survolId } = rappels.current
       for (const c of cliquables) {
         const choisi = !!a && (c.id === a || c.zone === a)
-        const niveau = choisi ? 0.55 : c.id === survolId ? 0.3 : 0
+        // Le sol (grandes surfaces) s'allume moins fort que les objets posés dessus.
+        const niveau = (choisi ? 0.55 : c.id === survolId ? 0.3 : 0) * (c.sol ? 0.35 : 1)
         for (const { m, emissif, force } of c.materiaux) {
           if (niveau) {
             m.emissive.copy(emissif).lerp(SURBRILLANCE, Math.min(1, niveau * 1.6))
@@ -171,7 +173,7 @@ export default function Carte3D({ active, onSelect, nomDe, onErreur }: Props) {
             m.material = Array.isArray(m.material) ? liste : liste[0]
             for (const x of liste) materiaux.push({ m: x, emissif: x.emissive.clone(), force: x.emissiveIntensity })
           })
-          cliquables.push({ objet: o, id: o.userData.id, zone: String(o.userData.zone ?? o.userData.id), materiaux })
+          cliquables.push({ objet: o, id: o.userData.id, zone: String(o.userData.zone ?? o.userData.id), sol: /^(terrain|eau)/.test(o.name), materiaux })
         })
         scene.add(gltf.scene)
         setEtat('pret')
